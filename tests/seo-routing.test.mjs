@@ -63,3 +63,33 @@ test('valid API responses retain their status, body, cookies and payment behavio
     assert.match(response.headers.get('X-Robots-Tag'), /noindex/);
   }
 });
+
+const site = await import(`data:text/javascript;base64,${Buffer.from(read('functions/_middleware.js')).toString('base64')}`);
+const visit = (url, method = 'GET') => {
+  let served = false;
+  const next = async () => { served = true; return new Response('ok'); };
+  return site.onRequest({ request: new Request(url, { method }), env: { ADMIN_PASS: 'test-only' }, data: {}, next })
+    .then((response) => ({ response, served }));
+};
+
+test('the production pages.dev host redirects to the real domain, except API calls', async () => {
+  const { response } = await visit('https://balatrocalc.pages.dev/balatro-seeds?a=1');
+  assert.equal(response.status, 301);
+  assert.equal(response.headers.get('Location'), 'https://balatrocalc.com/balatro-seeds?a=1');
+  assert.equal((await visit('https://balatrocalc.pages.dev/api/x')).response.status, 200);
+  assert.equal((await visit('https://balatrocalc.pages.dev/x', 'POST')).response.status, 200);
+  const live = await visit('https://balatrocalc.com/balatro-seeds');
+  assert.equal(live.response.status, 200);
+  assert.equal(live.response.headers.get('X-Robots-Tag'), null);
+});
+
+test('preview deployments are noindexed and still require the admin password', async () => {
+  const page = await visit('https://abc123.balatrocalc.pages.dev/');
+  assert.equal(page.response.status, 200);
+  assert.match(page.response.headers.get('X-Robots-Tag'), /noindex/);
+  for (const path of ['/admin/', '/api/admin/search', '/%61dmin/']) {
+    const { response, served } = await visit(`https://abc123.balatrocalc.pages.dev${path}`);
+    assert.equal(response.status, 401, path);
+    assert.equal(served, false, path);
+  }
+});

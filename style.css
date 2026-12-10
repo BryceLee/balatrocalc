@@ -2377,6 +2377,18 @@ body.seed-analyzer-page #titleBar .titleBarBrand {
   letter-spacing: 1.6px;
 }
 
+@media (max-width: 600px) {
+  body.seed-analyzer-page #titleBar {
+    min-width: 0;
+    flex: 1 1 100%;
+  }
+
+  body.seed-analyzer-page #titleBar h1 {
+    font-size: 20px;
+    letter-spacing: 1px;
+  }
+}
+
 body.seed-analyzer-page #titleBar .subtitle {
   margin-top: -2px;
   font-size: 12px;

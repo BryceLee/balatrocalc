@@ -6,20 +6,20 @@
   <meta charset="utf-8">
   <base href="/">
   <meta name="robots" content="index, follow">
-  <title>Balatro Plasma Deck Guide - Chips, Mult, and Blind Planning</title>
+  <title>Balatro Plasma Deck: How It Works, Strategy &amp; Blind Targets</title>
   <link rel="stylesheet" href="style.css?v=20261108-gsc-1">
   <meta name="description"
-    content="Plasma Deck scoring explained with worked examples: compare Chips and Mult purchases, plan doubled blinds, and verify your hand in BalatroCalc.">
+    content="How the Balatro Plasma Deck works: Chips and Mult are balanced after scoring and base blinds are doubled. Learn what Balanced means, the blind targets, and a strategy for each ante.">
   <meta name="keywords"
     content="balatro plasma deck, plasma deck balatro, balatro plasma deck guide, balatro deck tips, balatro chips mult">
-  <meta property="og:title" content="Balatro Plasma Deck Guide">
+  <meta property="og:title" content="Balatro Plasma Deck: How It Works and How to Play It">
   <meta property="og:description"
     content="Plan Plasma Deck runs using worked scoring examples, doubled blinds, and repeatable hands.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://balatrocalc.com/blog/balatro-plasma-deck-guide/">
   <meta property="og:image" content="https://balatrocalc.com/assets/favicon.png">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Balatro Plasma Deck Guide">
+  <meta name="twitter:title" content="Balatro Plasma Deck: How It Works and How to Play It">
   <meta name="twitter:description" content="Compare Plasma Deck purchases using the final sum of Chips and Mult.">
   <meta name="theme-color" content="#2b3b34">
   <link rel="canonical" href="https://balatrocalc.com/blog/balatro-plasma-deck-guide/">
@@ -32,7 +32,7 @@
       "@graph": [
         {
           "@type": "Article",
-          "headline": "Balatro Plasma Deck Guide: Chips, Mult, and Blind Planning",
+          "headline": "Balatro Plasma Deck: How It Works, Strategy, and Blind Targets",
           "description": "A practical guide to Plasma Deck scoring, doubled blind pressure, joker role choices, and BalatroCalc score checks.",
           "mainEntityOfPage": "https://balatrocalc.com/blog/balatro-plasma-deck-guide/",
           "author": {
@@ -48,7 +48,7 @@
             }
           },
           "datePublished": "2026-05-28",
-          "dateModified": "2026-09-28"
+          "dateModified": "2026-12-24"
         },
         {
           "@type": "BreadcrumbList",
@@ -64,6 +64,43 @@
               "position": 2,
               "name": "Balatro Plasma Deck Guide",
               "item": "https://balatrocalc.com/blog/balatro-plasma-deck-guide/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How does the Plasma Deck work in Balatro?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "After every card and Joker effect has scored, Plasma Deck adds Chips and Mult together and splits the total evenly between them, rounding down. Score = floor((Chips + Mult) / 2)\u00b2. In exchange, the base size of every blind is doubled."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why does Balatro say Balanced?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Balanced is the Plasma Deck effect firing. It appears at the end of scoring, when the game replaces your Chips and Mult with their average. It is not an error, and it happens on every hand you play with Plasma Deck."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do you unlock the Plasma Deck?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Win a run on Blue Stake with any deck."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is the best strategy for Plasma Deck?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Raise the sum of Chips and Mult rather than one side. Early on, flat Chips are often the cheapest way to grow that sum; later, multiplicative Mult adds more once Mult is already large. Always plan for blinds that are twice the normal size."
+              }
             }
           ]
         }
@@ -99,8 +136,37 @@
   <main id="mainContainer">
     <div class="contentPageWrap">
       <article class="contentCard">
-<h1 class="contentTitle">Balatro Plasma Deck: Score the Sum, Then Plan the Blind</h1>
-<p class="contentLead">Plasma Deck balances Chips and Mult at the end of scoring and doubles the base blind size. The important decision is how much a purchase adds to the final sum of Chips and Mult. You do not need to keep those two numbers close before the balancing step. This guide uses explicit arithmetic to compare options and separate a strong scoring example from a hand you can actually draw.</p>
+<h1 class="contentTitle">Balatro Plasma Deck: How It Works and How to Play It</h1>
+<p class="contentLead"><strong>Plasma Deck does two things.</strong> At the end of scoring it adds your Chips and Mult together and splits the total evenly between them, so the score is floor((Chips + Mult) / 2)². And every blind's base size is doubled. That is why the game flashes <strong>Balanced</strong> after each hand. The practical rule: grow the <em>sum</em> of Chips and Mult, and plan for blinds that are twice as large as usual.</p>
+<h2>How does Plasma Deck work?</h2>
+<ul>
+<li><strong>Balancing happens last.</strong> Cards, enhancements, Jokers, and retriggers all score normally first. Only then does Plasma replace Chips and Mult with their average (rounded down).</li>
+<li><strong>Score = average².</strong> 100 Chips and 20 Mult would score 2,000 on a normal deck. On Plasma the total of 120 becomes 60 × 60 = 3,600.</li>
+<li><strong>Blinds are ×2.</strong> On White and Red Stake, Ante 1 asks for 600 / 900 / 1,200 instead of 300 / 450 / 600.</li>
+<li><strong>Unlock:</strong> win a run on Blue Stake with any deck.</li>
+</ul>
+<h2>Why does Balatro say Balanced?</h2>
+<p>"Balanced" is the Plasma Deck effect firing. It appears at the end of every scored hand, when the game swaps your Chips and Mult for their average. It is not a bug or a Joker trigger. If your score looks different from what you expected, check the sum of Chips and Mult just before the Balanced step: that sum, halved and squared, is your score.</p>
+<h2>Plasma Deck blind targets (White and Red Stake)</h2>
+<p>Values are the game's base blind amounts doubled by Plasma Deck. Most Boss Blinds are ×2 the base; The Wall and Violet Vessel are larger. Green Stake and higher grow faster, so always trust the target shown in your run.</p>
+<div class="auditTableWrap"><table class="auditTable"><caption>Plasma Deck score required per blind, White and Red Stake</caption><thead><tr><th scope="col">Ante</th><th scope="col">Small Blind</th><th scope="col">Big Blind</th><th scope="col">Boss Blind</th></tr></thead><tbody>
+<tr><th scope="row">1</th><td>600</td><td>900</td><td>1,200</td></tr>
+<tr><th scope="row">2</th><td>1,600</td><td>2,400</td><td>3,200</td></tr>
+<tr><th scope="row">3</th><td>4,000</td><td>6,000</td><td>8,000</td></tr>
+<tr><th scope="row">4</th><td>10,000</td><td>15,000</td><td>20,000</td></tr>
+<tr><th scope="row">5</th><td>22,000</td><td>33,000</td><td>44,000</td></tr>
+<tr><th scope="row">6</th><td>40,000</td><td>60,000</td><td>80,000</td></tr>
+<tr><th scope="row">7</th><td>70,000</td><td>105,000</td><td>140,000</td></tr>
+<tr><th scope="row">8</th><td>100,000</td><td>150,000</td><td>200,000</td></tr>
+</tbody></table></div>
+<h2>How to play Plasma Deck: the short version</h2>
+<ol>
+<li><strong>Ante 1–2:</strong> buy cheap flat Chips or +Mult that raise the sum right away. Doubled blinds punish slow economy starts.</li>
+<li><strong>Ante 3–5:</strong> swap decaying sources (such as Ice Cream) for something that keeps growing, but only once the replacement already scores.</li>
+<li><strong>Ante 6–8:</strong> add ×Mult. Once Mult is large, doubling it adds far more to the sum than any flat Chips.</li>
+<li><strong>Every shop:</strong> test the purchase in the <a href="/">calculator</a> with Plasma Deck enabled before you buy.</li>
+</ol>
+<p>The sections below show the arithmetic behind these rules and how to check a real hand.</p>
 <h2>The scoring rule, with its assumptions visible</h2>
 <p>For the ordinary integer examples here, add the final Chips and Mult, divide by two, round down, then square the result: score = floor((Chips + Mult) / 2)². Perform the card and Joker effects first, including additions, multipliers, and retriggers. Plasma balancing happens after those effects. These examples exclude boss effects that change the scoring situation; compare against the target displayed in your actual run.</p>
 <p>With 100 Chips and 20 Mult, an ordinary deck scores 2,000. Plasma balances the sum of 120 to 60 on each side and scores 3,600. With 200 Chips and 20 Mult, the balanced value is 110 and the score is 12,100. The larger imbalance before balancing is not a penalty. A split of 110 Chips and 110 Mult has the same sum of 220 and therefore produces the same Plasma score.</p>
@@ -121,6 +187,8 @@
 <p>Open the <a href="/">calculator</a>, enable Plasma Deck, and enter the hand level, played cards, held cards, enhancements, and Jokers. Set any counters used by your Jokers. Read Breakdown to confirm that balancing occurs after the ordinary scoring effects. Compare one purchase or one ordering change at a time, keeping every other input fixed. If you cannot represent a special boss or mod interaction, state that limitation in your notes rather than treating the result as exact.</p>
 <p>For practice, replay the same seed with the same game version, deck, and stake, and record your choices. A seed does not make different decisions equivalent. Note where the first scoring shortfall appeared and whether your failed purchase addressed it. Use the <a href="/blog/balatro-score-troubleshooting/">score troubleshooting guide</a> to isolate a mismatch before drawing conclusions about the entire build.</p>
 <h2>FAQ</h2>
+<h3>How do you unlock the Plasma Deck?</h3><p>Win a run on Blue Stake with any deck.</p>
+<h3>Why does my score show Balanced?</h3><p>That is the Plasma Deck averaging Chips and Mult at the end of scoring. It fires on every hand you play with this deck.</p>
 <h3>Should I make Chips and Mult equal myself?</h3><p>No. Plasma performs the balancing step. At a fixed final sum, the starting split has no effect on the examples above. Choose the improvement that produces the strongest reachable final sum while preserving a playable hand.</p>
 <h3>Is a chip strategy always best?</h3><p>No. Chips can give efficient immediate gains, while multiplicative Mult can eventually add much more to the sum. Compare the current effects, purchase cost, and reliability rather than applying one rule to every stage.</p>
 <h3>Does a high calculator result guarantee a win?</h3><p>No. It describes the configured state. Draw probability, remaining hands, boss conditions, game version, and unsupported interactions still determine whether that state is reachable and sufficient.</p>

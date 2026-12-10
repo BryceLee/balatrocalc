@@ -1,3 +1,4 @@
+const PRODUCTION_ALIAS = 'balatrocalc.pages.dev';
 const DEFAULT_ADMIN_EMAIL = 'bryceleezx@gmail.com';
 
 function normalizeEmail(value) {
@@ -59,10 +60,30 @@ async function withBehaviorTracker(request, env, next) {
   return new Response(rewritten.body, { status: rewritten.status, statusText: rewritten.statusText, headers });
 }
 
-export async function onRequest({ request, next, env, data }) {
+export async function onRequest(context) {
+  const response = await handleRequest(context);
+  // Keep preview deployments (<hash>.balatrocalc.pages.dev) out of the index. This wraps
+  // the whole handler so previews still go through the admin check below.
+  const { hostname } = new URL(context.request.url);
+  if (!hostname.endsWith('.pages.dev') || hostname === PRODUCTION_ALIAS) return response;
+  const headers = new Headers(response.headers);
+  headers.set('X-Robots-Tag', 'noindex, nofollow');
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+}
+
+async function handleRequest({ request, next, env, data }) {
   const url = new URL(request.url);
   if (url.hostname === 'www.balatrocalc.com' && (request.method === 'GET' || request.method === 'HEAD')) {
     url.hostname = 'balatrocalc.com';
+    return Response.redirect(url.toString(), 301);
+  }
+
+  // Search engines (Bing in particular) index the Pages default domain despite the
+  // canonical tag, so send it to the real domain.
+  if (url.hostname === PRODUCTION_ALIAS && (request.method === 'GET' || request.method === 'HEAD') && !url.pathname.startsWith('/api/')) {
+    url.hostname = 'balatrocalc.com';
+    url.protocol = 'https:';
+    url.port = '';
     return Response.redirect(url.toString(), 301);
   }
 
