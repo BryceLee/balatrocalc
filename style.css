@@ -4087,3 +4087,22 @@ html[lang="en"] .nav-link {
     transition: none;
   }
 }
+
+.scoreExamples {
+  scroll-margin-top: 7rem;
+  font-family: system-ui, sans-serif;
+  text-shadow: none;
+  background: rgba(12, 22, 29, .92);
+}
+.scoreExamples h2 { margin-top: 0; font-weight: 650; }
+.scoreExamples .scoreCases { list-style: none; padding: 0; margin: 0; }
+.scoreCases li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  border-top: 1px solid #415158;
+  padding: 14px 0;
+}
+.scoreCases a { align-self: center; font-weight: 600; text-underline-offset: 4px; }
+.scoreCases strong { color: #fff; font-size: 21px; font-variant-numeric: tabular-nums; }
+.scoreCases p { grid-column: 1 / -1; margin: 0; }

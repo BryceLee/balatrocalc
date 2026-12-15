@@ -23,6 +23,9 @@
   // Ads are off for these countries (window.bcCountry is set by functions/_middleware.js).
   // When the country is unknown, no ad is shown either.
   const NO_AD_COUNTRIES = new Set(['US']);
+  // Paused for the AdSense review: no slot, no Adsterra frame and no
+  // experiment events. PayPal returns for Remove Ads still finish. Restore the frame document before resuming.
+  const ADS_PAUSED = true;
 
   const initialParams = new URLSearchParams(window.location.search);
   const memory = new Map();
@@ -133,6 +136,11 @@
   function renderSlot() {
     const slot = document.getElementById(SLOT_ID);
     if (!slot) return;
+    if (ADS_PAUSED) {
+      slot.hidden = true;
+      slot.innerHTML = '';
+      return;
+    }
     const country = typeof window.bcCountry === 'string' ? window.bcCountry : '';
     const geoOff = !country || NO_AD_COUNTRIES.has(country);
     // Geo-excluded visitors are their own group so they never enter the ads/holdout comparison.

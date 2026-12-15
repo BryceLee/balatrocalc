@@ -8,11 +8,9 @@
     crossorigin="anonymous"></script>
   <meta name="google-adsense-account" content="ca-pub-1275876891096923">
   <title>Balatro Calculator - Hand Score Calculator, Joker Optimizer & Solver</title>
-  <link rel="stylesheet" href="style.css?v=20261121-ads">
+  <link rel="stylesheet" href="style.css?v=20261215-examples">
   <meta name="description"
-    content="Free Balatro calculator to calculate hand scores, optimize joker order, and solve poker hands. Includes hand calculator, score calculator, and joker optimizer tools.">
-  <meta name="keywords"
-    content="Balatro calculator,joker,wiki, chips, score, seeds, tool, card, mods, balatulator, balatrolator,balatro 攻略">
+    content="Calculate Balatro hand scores, optimize Joker order and inspect each scoring step. Load example hands to compare Glass, Steel and Plasma Deck effects.">
   <meta name="author" content="@EFHIII">
   <meta property="og:title" content="Balatro Calculator">
   <meta property="og:description" content="Calculate the score of any Balatro hand">
@@ -93,10 +91,11 @@
     <a href="/balatro-hand-levels" class="nav-link">hand levels</a>
     <a href="/balatro-seeds" class="nav-link">seeds</a>
     <a href="/balatro-ai-assistant" class="nav-link nav-link--proper-case">AI Advisor</a>
-    <a href="/blog/" class="nav-link">blog</a>
+    <a href="#how-it-works" class="nav-link">examples</a>
+    <a href="/blog/" class="nav-link">guides</a>
     <a href="/balatro-mod-manager" class="nav-link nav-link--proper-case">Balatro Mod Manager</a>
     <a href="/balatro-save-editor" class="nav-link nav-link--proper-case">Balatro Save Editor</a>
-    <a href="/solitaire/" class="nav-link nav-link--proper-case">Solitaire</a>
+
     <a href="/support" class="nav-link">support</a>
     <a href="/feedback/" class="nav-link nav-link--feedback">feedback</a>
     <div class="language-switcher">
@@ -578,174 +577,38 @@
   <!-- I18N_SEO_BLOCK_START -->
   <div id="seoContent" class="contentPageWrapBelow">
     <aside id="sideAdSlot" class="sideAdSlot" aria-label="Advertisement" hidden></aside>
-    <script src="/ad-slot.js?v=20261121d"></script>
-    <div class="seoTabs">
-      <button id="seoTabHow" class="seoTabBtn active" type="button">how it works</button>
-      <button id="seoTabGuide" class="seoTabBtn" type="button">guide</button>
-    </div>
-
-
-    <!-- Calculator Tools Feature Section -->
-    <div class="contentCard" style="margin-top: 20px;">
-      <h2 class="contentTitle">Balatro Calculator Tools</h2>
-      <p class="contentLead">Free online tools to optimize your Balatro gameplay. Calculate scores, optimize joker
-        order, and find the best plays.</p>
-
-      <div
-        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 20px;">
-
-        <div
-          style="padding: 16px; background: rgba(0,0,0,0.2); border-radius: 8px; border: 1px solid rgba(255,215,0,0.2);">
-          <h3 style="color: #ffd700; margin-top: 0;">Balatro Hand Calculator</h3>
-          <p style="color: #bfc7d5; font-size: 15px; line-height: 1.6;">Calculate the exact score of any poker hand in
-            Balatro. See how chips and mult combine for your final score.</p>
-        </div>
-
-        <div
-          style="padding: 16px; background: rgba(0,0,0,0.2); border-radius: 8px; border: 1px solid rgba(255,215,0,0.2);">
-          <h3 style="color: #ffd700; margin-top: 0;">Balatro Score Calculator</h3>
-          <p style="color: #bfc7d5; font-size: 15px; line-height: 1.6;">Get detailed score breakdowns showing exactly
-            how chips × mult is calculated with your cards and jokers.</p>
-        </div>
-
-        <div
-          style="padding: 16px; background: rgba(0,0,0,0.2); border-radius: 8px; border: 1px solid rgba(255,215,0,0.2);">
-          <h3 style="color: #ffd700; margin-top: 0;">Balatro Joker Calculator</h3>
-          <p style="color: #bfc7d5; font-size: 15px; line-height: 1.6;">Test different joker combinations and see their
-            effects on your hand scores in real-time.</p>
-        </div>
-
-        <div
-          style="padding: 16px; background: rgba(0,0,0,0.2); border-radius: 8px; border: 1px solid rgba(255,215,0,0.2);">
-          <h3 style="color: #ffd700; margin-top: 0;">Balatro Joker Order Calculator</h3>
-          <p style="color: #bfc7d5; font-size: 15px; line-height: 1.6;">Optimize joker positioning. The calculator shows
-            how different joker orders affect your final score.</p>
-        </div>
-
-        <div
-          style="padding: 16px; background: rgba(0,0,0,0.2); border-radius: 8px; border: 1px solid rgba(255,215,0,0.2);">
-          <h3 style="color: #ffd700; margin-top: 0;">Balatro Optimizer</h3>
-          <p style="color: #bfc7d5; font-size: 15px; line-height: 1.6;">Automatically find the best hand to play and
-            optimal joker arrangement for maximum scores.</p>
-        </div>
-
-        <div
-          style="padding: 16px; background: rgba(0,0,0,0.2); border-radius: 8px; border: 1px solid rgba(255,215,0,0.2);">
-          <h3 style="color: #ffd700; margin-top: 0;">Balatro Solver</h3>
-          <p style="color: #bfc7d5; font-size: 15px; line-height: 1.6;">Solve complex Balatro scenarios and find the
-            mathematically optimal play for any situation.</p>
-        </div>
-
-      </div>
-
-      <p style="margin-top: 24px; text-align: center; color: #bfc7d5;">
-        Comparing Planet upgrades? Open the <a href="/balatro-hand-levels"
-          style="color: #ffd700; text-decoration: underline;">Balatro hand levels chart</a> for every hand's
-        base Chips, Mult, and per-level scaling.
-      </p>
-
-      <p style="margin-top: 12px; text-align: center; color: #bfc7d5;">
-        Planning more cards in hand? Use the <a href="/balatro-max-hand-size"
-          style="color: #ffd700; text-decoration: underline;">Balatro max hand size builder</a> to combine
-        deck bonuses, Jokers, vouchers, and penalties.
-      </p>
-
-      <p style="margin-top: 12px; text-align: center; color: #bfc7d5;">
-        Looking for specific joker combinations? Try our <a href="/balatro-seeds"
-          style="color: #ffd700; text-decoration: underline;">Balatro seed generator</a> to find seeds with Blueprint,
-        DNA, and other powerful jokers.
-      </p>
-
-      <p style="margin-top: 12px; text-align: center; color: #bfc7d5;">
-        Need mod help instead of score math? Read the <a href="/balatro-mod-manager"
-          style="color: #ffd700; text-decoration: underline;">Balatro Mod Manager guide</a> for the clean Steam-first setup path.
-      </p>
-    </div>
-
-    <div id="how-it-works" class="contentCard">
-      <h2 class="contentTitle">How Balatro scoring works (Chips × Mult)</h2>
-      <p class="contentLead">Balatro’s final score for a hand is always <code>Score = Chips × Mult</code>. The tricky
-        part is that lots of effects modify <em>current</em> Chips/Mult in a specific order—especially Jokers—so
-        swapping Joker order can change your result.</p>
-
-      <h2>Core terms</h2>
-      <ul>
-        <li><strong>Chips</strong>: your “base points”. Usually added up (+Chips).</li>
-        <li><strong>Mult</strong>: your “multiplier”. Often added up (+Mult).</li>
-        <li><strong>XMult</strong>: a multiplier applied to Mult (×Mult). This is why order matters.</li>
-      </ul>
-
-      <h2>Typical scoring order (mental model)</h2>
-      <ol>
-        <li>Pick the hand type (Pair / Flush / Straight…) and its level → gives base Chips &amp; base Mult.</li>
-        <li>Score the played cards (enhancements/editions can add Chips or Mult/XMult).</li>
-        <li>Trigger Jokers (usually left → right), each reading/modifying the current values.</li>
-        <li>Compute final <code>Chips × Mult</code>.</li>
+    <script src="/ad-slot.js?v=20261215-paused"></script>
+    <section id="how-it-works" class="contentCard scoreExamples">
+      <h2 class="contentTitle">Can a pair of tens clear 650 points?</h2>
+      <p>Play two tens at Pair level 1 with Jolly Joker and The Duo. The Pair starts at 10 Chips and 2 Mult. Both tens score, bringing you to 30 Chips. To reach 650 in one hand you need at least 21⅔ Mult. Which change gets you there?</p>
+      <p>Open any hand in a new tab to see its Breakdown. Each variation changes one thing from the first hand. All other cards are plain, with no boss effects or retriggers.</p>
+      <ol class="scoreCases">
+        <li><a href="/?h=QAAEBUEAAQIIQA" target="_blank" rel="noopener">Jolly Joker → The Duo</a><strong>600</strong>
+          <p>Jolly adds 8 Mult for the Pair. The Duo doubles all 10 Mult, giving 30 × 20. You still need 50 points.</p></li>
+        <li><a href="/?h=QAAqAIEAAQIIQA" target="_blank" rel="noopener">The Duo → Jolly Joker</a><strong>360</strong>
+          <p>The Duo doubles only the starting 2 Mult. Jolly adds 8 afterward, giving 30 × 12. The missed doubling costs 8 Mult, or 240 points.</p></li>
+        <li><a href="/?h=QAAEBUEAAQJIQA" target="_blank" rel="noopener">Make one ten Glass</a><strong>720</strong>
+          <p>Glass doubles 2 to 4 while the ten scores. Jolly adds 8 and The Duo doubles 12 to 24. This clears by 70, but the Glass card can break after scoring.</p></li>
+        <li><a href="/?h=QAAEBUMAAQIIQIKA" target="_blank" rel="noopener">Hold a Steel two</a><strong>660</strong>
+          <p>Keep the two in hand. Steel multiplies 2 by 1.5 before Jolly triggers. The result is 30 × (3 + 8) × 2. You clear by 10 without risking a ten.</p></li>
+        <li><a href="/?h=QAAEBUEAAQIIQIA" target="_blank" rel="noopener">Switch to Plasma Deck</a><strong>625</strong>
+          <p>The original 30 Chips and 20 Mult balance to 25 each. That gives 25 × 25, still short of our fixed target. In a run, Plasma also doubles the base blind size.</p></li>
       </ol>
-
-      <h2>Why Joker order changes your score</h2>
-      <p>If you have both “+Mult” and “XMult” effects, putting XMult later often yields a higher Mult.</p>
-      <p><strong>Example:</strong> start at <code>Chips=100</code>, <code>Mult=10</code>. Joker A gives
-        <code>+10 Mult</code>, Joker B gives <code>X2 Mult</code>.
-      </p>
-      <ul>
-        <li>A → B: Mult 10 → 20 → 40 ⇒ Score = 100 × 40 = 4000</li>
-        <li>B → A: Mult 10 → 20 → 30 ⇒ Score = 100 × 30 = 3000</li>
-      </ul>
-
-      <div class="contentNote">
-        <strong>Tip:</strong> Use the in-app <strong>Breakdown</strong> view to see the exact step-by-step changes to
-        Chips and Mult, then swap Joker order and compare.
-      </div>
-    </div>
-
-    <div id="guide" class="contentCard" style="display:none;">
-      <h2 class="contentTitle">Balatro guide: Jokers, Chips, Hands (terms)</h2>
-      <p class="contentLead">A practical way to improve is to separate your build into: (1) a main hand type, (2)
-        reliable Chips sources, (3) reliable Mult/XMult sources, and (4) a plan for consistency (deck shaping / economy
-        / utility).</p>
-
-      <h2>Joker categories (quick build thinking)</h2>
-      <ul>
-        <li><strong>Chips / Mult / XMult payoffs</strong>: direct scoring power.</li>
-        <li><strong>Scaling</strong>: grows over time; earlier is better.</li>
-        <li><strong>Trigger / Copy</strong>: repeats or copies another Joker; depends on your best target.</li>
-        <li><strong>Economy</strong>: money/discounts to reach key pieces faster.</li>
-        <li><strong>Utility</strong>: consistency tools (draw, discards, deck shaping).</li>
-      </ul>
-
-      <h2>Chip sources (common)</h2>
-      <ul>
-        <li>Base hand values (and planet upgrades)</li>
-        <li>Scored cards (ranks/suits) + enhancements/editions</li>
-        <li>Jokers that add Chips or convert conditions into Chips</li>
-      </ul>
-
-      <h2>Hand types (common)</h2>
-      <p>High Card, Pair, Two Pair, Three of a Kind, Straight, Flush, Full House, Four of a Kind, Straight Flush…
-        (late-game builds can reach Five of a Kind / Flush Five / etc.)</p>
-
-      <h2>Beginner checklist</h2>
+      <p>Why does Glass add only 120 points? It doubles the Mult available when the card scores. Moving The Duo to the right lets it double Jolly’s bonus too. Moving Glass to the rightmost played position still leaves it in the card scoring phase.</p>
+    </section>
+    <section id="guide" class="contentCard scoreExamples">
+      <h2>Check your own hand</h2>
       <ol>
-        <li>Pick one “main hand” direction early (Flush / Straight / High Card scaling…).</li>
-        <li>Balance Chips and Mult: stacking only one often caps your score.</li>
-        <li>When you get XMult/copy Jokers, think about order (left → right).</li>
+        <li>Start with the cards you actually played. Match the <a href="/balatro-hand-levels">hand level</a> and compare base Chips and Mult before adding any Jokers.</li>
+        <li>Add enhancements and held cards. If the first difference appears before your Jokers, check for a missing Steel card, Red Seal or debuffed card.</li>
+        <li>Match the original Joker order before optimizing. Compare the first step that changes in Breakdown with the <a href="/blog/balatro-score-troubleshooting/">score troubleshooting guide</a>.</li>
       </ol>
-    </div>
+      <p>The optimizer compares the hand you entered. It cannot predict the next draw or decide whether to save a Glass card for a later blind. For those decisions, check <a href="/balatro-builds">build planning</a> and <a href="/blog/balatro-plasma-deck-guide/">Plasma purchase examples</a>.</p>
+      <p>Planning a run? <a href="/balatro-max-hand-size">Calculate hand size</a>, <a href="/balatro-seeds">find a seed</a> or <a href="/balatro-seed-analyzer">analyze a seed</a>.</p>
+      <p>Found a mismatch? <a href="/feedback/">Send the hand link</a> with your expected score, deck, boss and game version. See <a href="/about/">how we check examples and credit the original calculator</a>.</p>
+    </section>
   </div>
   <!-- I18N_SEO_BLOCK_END -->
-
-  <aside class="ambientRecommendation" aria-labelledby="ambientRecommendationTitle">
-    <svg class="ambientRecommendationIcon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
-      <path d="M5 19v-5a11 11 0 0 1 22 0v5M5 17h5v11H5zM22 17h5v11h-5z" />
-    </svg>
-    <div class="ambientRecommendationCopy">
-      <h2 id="ambientRecommendationTitle">Find your focus, in game or at work</h2>
-      <p>Create a calm atmosphere with rain, rainforest, and ocean sounds to help you stay focused while gaming or working.</p>
-      <small>Another project by the creator of BalatroCalc.</small>
-    </div>
-    <a class="ambientRecommendationLink" href="https://noisesphere.com/" target="_blank" rel="noopener">Explore NoiseSphere <span aria-hidden="true">↗</span><span class="ambientRecommendationSrOnly"> (opens in a new tab)</span></a>
-  </aside>
 
   <div id="footer">
     <a href='https://www.playbalatro.com/' alt='Balatro Website'><img src='assets/Balatro logo-new.png'
@@ -753,16 +616,17 @@
     <!-- <a href='https://www.github.com/EFHIII/balatro-calculator'>view code on GitHub</a> -->
     <div id="footerLinks">
       <a href="/contact/" lang="en">Contact</a>
-      <a href="/#how-it-works">how it works</a>
+      <a href="#how-it-works">how it works</a>
       <a href="/balatro-hand-levels">hand levels</a>
-      <a href="/#guide">guide</a>
+      <a href="#guide">guide</a>
       <a href="/about/">about</a>
       <a href="/privacy-policy/">privacy</a>
       <a href="/terms/">terms</a>
+      <a href="/solitaire/">Solitaire</a>
+      <a href="https://ko-fi.com/imlzx" target="_blank" rel="noopener">Support me on Ko-fi</a>
     </div>
     <p class="siteTrustNotice" lang="en">BalatroCalc is an unofficial fan tool, not affiliated with or endorsed by LocalThunk or Playstack. Balatro and related game assets belong to their respective rights holders.</p>
   </div>
-  <a class="kofiSupportBtn" href="https://ko-fi.com/imlzx" target="_blank" rel="noopener">Support me</a>
   <script type="text/javascript" src="hoverCard.js"></script>
   <script type="text/javascript" src="cards.js"></script>
   <script type="text/javascript" src="breakdown.js"></script>
