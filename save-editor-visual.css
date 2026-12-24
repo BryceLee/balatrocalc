@@ -4,6 +4,13 @@
   gap: 8px;
 }
 
+.save-visual-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.save-visual-tabs .save-editor-btn[aria-pressed="false"],
 .save-editor-views .save-editor-btn[aria-pressed="false"] {
   background: rgba(0, 0, 0, 0.45);
   border-color: rgba(255, 255, 255, 0.25);
@@ -116,7 +123,7 @@
 }
 
 .save-visual-sprite.is-polychrome {
-  background-blend-mode: color, normal, normal !important;
+  background-blend-mode: color, normal, normal, normal !important;
 }
 
 .save-visual-sprite.is-unknown {
@@ -165,4 +172,82 @@
   grid-template-columns: 1fr minmax(140px, 200px);
   gap: 10px;
   margin-bottom: 14px;
+}
+
+.save-visual-tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  align-items: end;
+  gap: 10px;
+}
+
+.save-visual-field {
+  display: grid;
+  gap: 4px;
+  color: #d1dbd7;
+  font-size: 15px;
+}
+
+.save-visual-field .save-editor-select {
+  width: 100%;
+  min-width: 0;
+}
+
+.save-visual-bar .save-editor-btn:disabled,
+.save-visual-tools .save-editor-select:disabled {
+  opacity: 0.4;
+  cursor: default;
+  transform: none;
+}
+
+.save-visual-hint {
+  margin: 12px 0 4px;
+  color: #bfcbd0;
+  font-size: 15px;
+}
+
+.save-visual-suit {
+  margin: 12px 0 6px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: #fff0bc;
+  font: inherit;
+  font-size: 17px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.save-visual-suit[aria-pressed="true"] {
+  color: #ffd700;
+}
+
+.save-visual-deck {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.save-visual-tile {
+  padding: 3px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: none;
+  cursor: pointer;
+}
+
+.save-visual-tile:hover {
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.save-visual-tile:focus-visible,
+.save-visual-suit:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 1px;
+}
+
+.save-visual-tile[aria-pressed="true"] {
+  border-color: #ffd700;
+  background: rgba(255, 215, 0, 0.3);
 }

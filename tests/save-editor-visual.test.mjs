@@ -120,3 +120,85 @@ test('only offers itself for run saves', () => {
   assert.equal(editor.isRunSave({ MEMORY: {} }), false);
   assert.equal(editor.isRunSave(null), false);
 });
+
+function deckSave() {
+  const save = newSave();
+  save.cardAreas.deck.cards = {};
+  for (const suit of 'SHCD') for (const rank of 'AKQJT98765432') editor.addCard(save, suit, rank);
+  return save;
+}
+const deckCards = (save) => editor.getDeck(save).map((entry) => entry.card);
+const find = (save, key) => deckCards(save).find((card) => card.save_fields.card === key);
+
+test('builds a standard deck with unique ids and the matching limit', () => {
+  const save = deckSave();
+  const cards = deckCards(save);
+  assert.equal(cards.length, 52);
+  assert.equal(save.cardAreas.deck.config.card_limit, 52);
+  assert.equal(new Set(cards.map((card) => card.sort_id)).size, 52);
+  assert.equal(new Set(cards.map((card) => card.playing_card)).size, 52);
+  const { name, id, nominal, face_nominal: face, suit_nominal: suit } = find(save, 'S_K').base;
+  assert.deepEqual([name, id, nominal, face, suit], ['King of Spades', 13, 10, 0.3, 0.04]);
+});
+
+test('enhancement changes replace the effect but keep earned chips', () => {
+  const save = deckSave();
+  const card = find(save, 'H_9');
+  card.ability.perma_bonus = 15;
+  editor.setEnhancement(save, card, 'm_glass');
+  assert.equal(card.ability.x_mult, 2);
+  editor.setEnhancement(save, card, 'm_steel');
+  assert.equal(card.ability.x_mult, 1);
+  assert.equal(card.ability.h_x_mult, 1.5);
+  assert.equal(card.ability.extra, undefined);
+  assert.equal(card.ability.perma_bonus, 15);
+  assert.equal(card.label, 'Steel Card');
+  editor.setEnhancement(save, card, 'c_base');
+  assert.equal(card.ability.set, 'Default');
+  assert.equal(card.ability.order, undefined);
+});
+
+test('rank, suit, edition and seal can be set and cleared', () => {
+  const save = deckSave();
+  const card = find(save, 'D_2');
+  editor.setFace(save, card, 'C', 'T');
+  assert.deepEqual([card.save_fields.card, card.base.value, card.base.suit, card.base.id], ['C_T', '10', 'Clubs', 10]);
+  editor.setCardEdition(save, card, 'polychrome');
+  editor.setSeal(card, 'Red');
+  assert.deepEqual([card.edition.x_mult, card.seal, card.cost], [1.5, 'Red', 6]);
+  editor.setCardEdition(save, card, '');
+  editor.setSeal(card, '');
+  assert.equal('edition' in card || 'seal' in card, false);
+  assert.equal(card.cost, 1);
+});
+
+test('duplicates are independent and removal works across piles', () => {
+  const save = deckSave();
+  const card = find(save, 'S_A');
+  editor.setEnhancement(save, card, 'm_glass');
+  const copy = editor.duplicateCard(save, card);
+  editor.setEnhancement(save, copy, 'm_steel');
+  assert.equal(card.ability.name, 'Glass Card');
+  assert.equal(save.cardAreas.deck.config.card_limit, 53);
+  save.cardAreas.hand.cards = [save.cardAreas.deck.cards.pop()];
+  const inHand = save.cardAreas.hand.cards[0];
+  assert.equal(editor.removeCards(save, [inHand, copy]), true);
+  assert.equal(save.cardAreas.hand.cards.length, 0);
+  assert.equal(save.cardAreas.deck.config.card_limit, 51);
+  assert.deepEqual(plain(deckCards(save).map((c) => c.playing_card).sort((a, b) => a - b)), Array.from({ length: 51 }, (_, i) => i + 1));
+  assert.equal(editor.removeCards(save, deckCards(save)), false);
+  assert.equal(deckCards(save).length, 51);
+});
+
+test('edits during a boss blind refresh the debuff flag', () => {
+  const save = deckSave();
+  save.BLIND = { name: 'The Goad', debuff: { suit: 'Spades' } };
+  const card = find(save, 'H_A');
+  editor.setFace(save, card, 'S', 'A');
+  assert.equal(card.debuff, true);
+  editor.setEnhancement(save, card, 'm_stone');
+  assert.equal(card.debuff, false);
+  save.BLIND.disabled = true;
+  editor.setEnhancement(save, card, 'm_wild');
+  assert.equal(card.debuff, false);
+});

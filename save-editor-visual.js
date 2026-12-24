@@ -1,6 +1,6 @@
-// Visual Joker editor for run saves. The model half mirrors how Balatro 1.0.1o itself
-// adds and removes Jokers (Card:set_ability, set_cost, add_to_deck, remove_from_deck),
-// because the game does not re-apply those effects when it loads a save.
+// Visual Joker and deck editor for run saves. The model half mirrors how Balatro 1.0.1o
+// itself builds and changes cards (Card:set_ability, set_base, set_cost, add_to_deck,
+// remove_from_deck), because the game does not re-apply those effects when it loads a save.
 (function () {
   const JOKERS = window.BALATRO_SAVE_JOKERS || {};
   const EDITIONS = {
@@ -9,6 +9,38 @@
     polychrome: { label: 'Polychrome', cost: 5, data: { x_mult: 1.5, polychrome: true, type: 'polychrome' } },
     negative: { label: 'Negative (+1 slot)', cost: 5, data: { negative: true, type: 'negative' } },
   };
+  const CARD_EDITIONS = ['foil', 'holo', 'polychrome'];
+  const ENHANCEMENTS = {
+    c_base: { name: 'Default Base', label: 'Base Card', effect: 'Base', set: 'Default', pos: [1, 0], config: {} },
+    m_bonus: { name: 'Bonus', label: 'Bonus Card', order: 2, pos: [1, 1], config: { bonus: 30 } },
+    m_mult: { name: 'Mult', label: 'Mult Card', order: 3, pos: [2, 1], config: { mult: 4 } },
+    m_wild: { name: 'Wild Card', label: 'Wild Card', order: 4, pos: [3, 1], config: {} },
+    m_glass: { name: 'Glass Card', label: 'Glass Card', order: 5, pos: [5, 1], config: { Xmult: 2, extra: 4 } },
+    m_steel: { name: 'Steel Card', label: 'Steel Card', order: 6, pos: [6, 1], config: { h_x_mult: 1.5 } },
+    m_stone: { name: 'Stone Card', label: 'Stone Card', order: 7, pos: [5, 0], config: { bonus: 50 } },
+    m_gold: { name: 'Gold Card', label: 'Gold Card', order: 8, pos: [6, 0], config: { h_dollars: 3 } },
+    m_lucky: { name: 'Lucky Card', label: 'Lucky Card', order: 9, pos: [4, 1], config: { mult: 20, p_dollars: 20 } },
+  };
+  // `row` is the art row; colours are the game's default (not high-contrast) palette.
+  const SUITS = {
+    S: { name: 'Spades', row: 3, nominal: 4, colour: '403995' },
+    H: { name: 'Hearts', row: 0, nominal: 3, colour: 'f03464' },
+    C: { name: 'Clubs', row: 1, nominal: 2, colour: '235955' },
+    D: { name: 'Diamonds', row: 2, nominal: 1, colour: 'f06b3f' },
+  };
+  const RANKS = {
+    A: { name: 'Ace', id: 14, nominal: 11, face: 0.4 },
+    K: { name: 'King', id: 13, nominal: 10, face: 0.3 },
+    Q: { name: 'Queen', id: 12, nominal: 10, face: 0.2 },
+    J: { name: 'Jack', id: 11, nominal: 10, face: 0.1 },
+    T: { name: '10', id: 10, nominal: 10, face: 0 },
+  };
+  for (let n = 9; n >= 2; n -= 1) RANKS[n] = { name: String(n), id: n, nominal: n, face: 0 };
+  // Object keys that look like numbers sort first, so keep the display order separately.
+  const RANK_ORDER = 'AKQJT98765432'.split('');
+  const SEALS = { Gold: [2, 0], Red: [5, 4], Blue: [6, 4], Purple: [4, 4] };
+  const PLAYING_AREAS = ['deck', 'hand', 'discard', 'play'];
+  const MAX_DECK = 500;
   const RARITIES = { 1: 'Common', 2: 'Uncommon', 3: 'Rare', 4: 'Legendary' };
 
   const clone = (value) => JSON.parse(JSON.stringify(value));
@@ -120,12 +152,12 @@
     return max + 1;
   }
 
-  function buildAbility(save, key) {
-    const def = JOKERS[key];
+  // Fields every card gets from Card:set_ability.
+  function baseAbility(save, def, set) {
     const config = def.config;
     const ability = {
       name: def.name,
-      set: 'Joker',
+      set,
       mult: config.mult || 0,
       h_mult: config.h_mult || 0,
       h_x_mult: config.h_x_mult || 0,
@@ -138,13 +170,19 @@
       d_size: config.d_size || 0,
       extra_value: 0,
       type: config.type || '',
-      order: def.order,
       perma_bonus: 0,
       bonus: config.bonus || 0,
       hands_played_at_create: num(save.GAME.hands_played, 0),
     };
+    if (def.order !== undefined) ability.order = def.order;
     if (def.effect !== null) ability.effect = def.effect;
     if (config.extra !== undefined) ability.extra = clone(config.extra);
+    return ability;
+  }
+
+  function buildAbility(save, key) {
+    const def = JOKERS[key];
+    const ability = baseAbility(save, def, 'Joker');
 
     if (def.name === 'Invisible Joker') ability.invis_rounds = 0;
     if (def.name === 'To Do List') ability.to_do_poker_hand = 'High Card';
@@ -250,6 +288,159 @@
     updateCost(save, card);
   }
 
+  // ---- Playing cards ----
+
+  // Every playing card in the run as { card, area }. Mid-round some are outside the deck pile.
+  function getDeck(save) {
+    const found = [];
+    for (const area of PLAYING_AREAS) {
+      const pile = save.cardAreas[area];
+      if (!pile) continue;
+      if (!Array.isArray(pile.cards)) pile.cards = Object.values(pile.cards || {});
+      for (const card of pile.cards) if (card && card.playing_card) found.push({ card, area });
+    }
+    return found;
+  }
+
+  function cardKey(card) {
+    return (card.save_fields && card.save_fields.card) || '';
+  }
+
+  function matchesSuit(save, card, suit) {
+    const name = card.ability && card.ability.name;
+    if (name === 'Stone Card') return false;
+    if (name === 'Wild Card') return true;
+    const isRed = (value) => value === 'Hearts' || value === 'Diamonds';
+    if (getJokers(save).some((joker) => centerOf(joker) === 'j_smeared' && !joker.debuff)) {
+      return isRed(card.base.suit) === isRed(suit);
+    }
+    return card.base.suit === suit;
+  }
+
+  // The debuff flag is stored per card, so an edit during a boss blind has to refresh it.
+  function updateDebuff(save, card) {
+    const blind = save.BLIND || {};
+    const rule = blind.debuff || {};
+    const isStone = card.ability.name === 'Stone Card';
+    const isFace = getJokers(save).some((joker) => centerOf(joker) === 'j_pareidolia' && !joker.debuff)
+      || (!isStone && card.base.id >= 11 && card.base.id <= 13);
+    card.debuff = !blind.disabled && Boolean(
+      (rule.suit && matchesSuit(save, card, rule.suit))
+      || (rule.is_face === 'face' && isFace)
+      || (blind.name === 'The Pillar' && card.ability.played_this_ante)
+      || (rule.value && rule.value === card.base.value)
+      || (rule.nominal && rule.nominal === card.base.nominal)
+      || blind.name === 'Verdant Leaf'
+    );
+  }
+
+  function suitColour(save, suit) {
+    const same = getDeck(save).find(({ card }) => card.base && card.base.suit === suit.name && card.base.colour);
+    if (same) return clone(same.card.base.colour);
+    return [0, 2, 4].map((at) => parseInt(suit.colour.slice(at, at + 2), 16) / 255).concat(1);
+  }
+
+  function setFace(save, card, suitKey, rankKey) {
+    const suit = SUITS[suitKey];
+    const rank = RANKS[rankKey];
+    if (!suit || !rank) throw new Error(`Unknown playing card: ${suitKey}_${rankKey}`);
+    if (cardKey(card) === `${suitKey}_${rankKey}`) return;
+    const old = card.base;
+    card.save_fields.card = `${suitKey}_${rankKey}`;
+    card.base = {
+      name: `${rank.name} of ${suit.name}`,
+      suit: suit.name,
+      value: rank.name,
+      nominal: rank.nominal,
+      id: rank.id,
+      suit_nominal: suit.nominal / 100,
+      suit_nominal_original: num(old && old.suit_nominal_original, suit.nominal / 1000),
+      face_nominal: rank.face,
+      colour: suitColour(save, suit),
+      times_played: 0,
+    };
+    if (!old) card.base.original_value = rank.name;
+    updateDebuff(save, card);
+  }
+
+  function setEnhancement(save, card, key) {
+    const def = ENHANCEMENTS[key];
+    if (!def) throw new Error(`Unknown enhancement: ${key}`);
+    if (centerOf(card) === key) return;
+    const old = card.ability || {};
+    card.save_fields.center = key;
+    card.ability = baseAbility(save, { effect: def.label, ...def }, def.set || 'Enhanced');
+    card.ability.perma_bonus = num(old.perma_bonus, 0);
+    if (old.forced_selection) card.ability.forced_selection = true;
+    card.label = def.label;
+    card.base_cost = 1;
+    updateCost(save, card);
+    updateDebuff(save, card);
+  }
+
+  function setCardEdition(save, card, type) {
+    delete card.edition;
+    if (CARD_EDITIONS.includes(type)) card.edition = clone(EDITIONS[type].data);
+    updateCost(save, card);
+  }
+
+  function setSeal(card, seal) {
+    if (SEALS[seal]) card.seal = seal;
+    else delete card.seal;
+  }
+
+  function putInDeck(save, card) {
+    const cards = getDeck(save);
+    if (cards.length >= MAX_DECK) return null;
+    card.sort_id = nextSortId(save);
+    card.playing_card = cards.reduce((max, entry) => Math.max(max, num(entry.card.playing_card, 0)), 0) + 1;
+    card.params = { ...card.params, playing_card: card.playing_card };
+    card.facing = 'back';
+    card.sprite_facing = 'back';
+    save.cardAreas.deck.cards.unshift(card);
+    updateDeckSize(save);
+    return card;
+  }
+
+  // The game keeps the deck limit equal to the number of cards in the run.
+  function updateDeckSize(save) {
+    const { deck } = save.cardAreas;
+    deck.cards.forEach((card, index) => { card.rank = index + 1; });
+    deck.config = deck.config || {};
+    deck.config.card_limit = getDeck(save).length;
+  }
+
+  function addCard(save, suitKey, rankKey) {
+    getDeck(save);
+    const card = { save_fields: {}, params: {}, debuff: false, base_cost: 1, ability: {} };
+    setFace(save, card, suitKey, rankKey);
+    setEnhancement(save, card, 'c_base');
+    return putInDeck(save, card);
+  }
+
+  function duplicateCard(save, card) {
+    const copy = clone(card);
+    delete copy.ability.forced_selection;
+    delete copy.ability.wheel_flipped;
+    delete copy.highlighted;
+    return putInDeck(save, copy);
+  }
+
+  // Returns false instead of emptying the deck, which would end the run.
+  function removeCards(save, cards) {
+    const gone = new Set(cards);
+    if (getDeck(save).every(({ card }) => gone.has(card))) return false;
+    for (const area of PLAYING_AREAS) {
+      const pile = save.cardAreas[area];
+      if (!pile) continue;
+      pile.cards = pile.cards.filter((card) => !gone.has(card));
+      pile.cards.forEach((card, index) => { card.rank = index + 1; });
+    }
+    getDeck(save).forEach(({ card }, index) => { card.playing_card = index + 1; });
+    updateDeckSize(save);
+    return true;
+  }
+
   // ---- View ----
 
   function el(tag, className, text) {
@@ -291,6 +482,40 @@
     return node;
   }
 
+  // Layers from top to bottom: edition, seal, suit and rank, enhancement.
+  function cardSprite(card) {
+    const edition = (card.edition && card.edition.type) || '';
+    const node = el('span', `save-visual-sprite${edition ? ` is-${edition}` : ''}`);
+    node.setAttribute('aria-hidden', 'true');
+    const [suit, rank] = cardKey(card).split('_');
+    const enhancement = ENHANCEMENTS[centerOf(card)] || ENHANCEMENTS.c_base;
+    const at = ([x, y]) => `${-71 * x}px ${-95 * y}px`;
+    const layers = [];
+    const overlay = { foil: 71, holo: 142, polychrome: 213 }[edition];
+    if (overlay) layers.push(`url(assets/Editions.png) -${overlay}px 0`);
+    if (SEALS[card.seal]) layers.push(`url(assets/Enhancers.png) ${at(SEALS[card.seal])}`);
+    if (SUITS[suit] && RANKS[rank] && centerOf(card) !== 'm_stone') {
+      layers.push(`url(assets/8BitDeck.png) ${at([RANKS[rank].id - 2, SUITS[suit].row])}`);
+    }
+    layers.push(`url(assets/Enhancers.png) ${at(enhancement.pos)}`);
+    node.style.background = layers.join(', ');
+    const shape = `url(assets/Enhancers.png) ${at(enhancement.pos)}`;
+    node.style.webkitMask = shape;
+    node.style.mask = shape;
+    return node;
+  }
+
+  function describeCard(card, area) {
+    const parts = [(card.base && card.base.name) || cardKey(card) || 'Unknown card'];
+    const center = centerOf(card);
+    if (center !== 'c_base') parts.push(ENHANCEMENTS[center] ? ENHANCEMENTS[center].label : center);
+    const edition = card.edition && card.edition.type;
+    if (edition) parts.push(EDITIONS[edition] ? EDITIONS[edition].label.replace(/ \(.*/, '') : edition);
+    if (card.seal) parts.push(`${card.seal} Seal`);
+    if (area && area !== 'deck') parts.push(area === 'hand' ? 'in hand' : area === 'play' ? 'in play' : 'discarded');
+    return parts.join(', ');
+  }
+
   function titleOf(card) {
     const def = JOKERS[centerOf(card)];
     return def ? def.title : (card.ability && card.ability.name) || card.label || centerOf(card) || 'Unknown Joker';
@@ -300,6 +525,8 @@
     let picker = null; // null, or { index } where index is undefined when adding
     let query = '';
     let rarity = '';
+    let tab = 'jokers';
+    let selected = new Set();
 
     function commit(change) {
       change();
@@ -390,11 +617,136 @@
       return item;
     }
 
+    function drawTabs() {
+      const tabs = el('div', 'save-visual-tabs');
+      tabs.setAttribute('role', 'group');
+      tabs.setAttribute('aria-label', 'Choose what to edit');
+      for (const [id, label] of [['jokers', 'Jokers'], ['deck', 'Deck']]) {
+        const node = button('save-editor-btn', label, '', () => { tab = id; picker = null; draw(); });
+        node.setAttribute('aria-pressed', String(tab === id));
+        tabs.appendChild(node);
+      }
+      container.appendChild(tabs);
+    }
+
+    // One dropdown that shows the shared value of the selected cards and changes them all.
+    function drawField(label, cards, options, read, write) {
+      const wrap = el('label', 'save-visual-field', label);
+      const select = el('select', 'save-editor-select');
+      select.disabled = cards.length === 0;
+      const values = new Set(cards.map(read));
+      const [value] = values;
+      if (values.size !== 1) select.add(new Option(cards.length ? 'Mixed' : '-', '__none'));
+      for (const [id, text] of options) select.add(new Option(text, id));
+      // Keep a modded value visible instead of silently showing the first option.
+      if (values.size === 1 && !options.some(([id]) => id === value)) select.add(new Option(value || 'Unknown', value));
+      select.value = values.size === 1 ? value : '__none';
+      select.addEventListener('change', () => {
+        if (select.value === '__none') return;
+        commit(() => cards.forEach((card) => write(card, select.value)));
+        const again = container.querySelector(`[data-field="${label}"]`);
+        if (again) again.focus();
+      });
+      select.dataset.field = label;
+      wrap.appendChild(select);
+      return wrap;
+    }
+
+    function drawDeck() {
+      const deck = getDeck(save);
+      if (deck.length === 0) {
+        container.appendChild(el('p', 'save-editor-empty', 'No playing cards were found in this save.'));
+        return;
+      }
+      const chosen = deck.map((entry) => entry.card).filter((card) => selected.has(card));
+
+      const bar = el('div', 'save-visual-bar');
+      bar.appendChild(el('h3', 'save-visual-heading', `Deck ${deck.length} cards, ${chosen.length} selected`));
+      const all = button('save-editor-btn secondary', chosen.length ? 'Clear selection' : 'Select all', '', () => {
+        selected = new Set(chosen.length ? [] : deck.map((entry) => entry.card));
+        draw();
+      });
+      const add = button('save-editor-btn', 'Add card', '', () => commit(() => {
+        selected = new Set([addCard(save, 'S', 'A')]);
+      }));
+      add.disabled = deck.length >= MAX_DECK;
+      const duplicate = button('save-editor-btn', 'Duplicate', '', () => commit(() => {
+        selected = new Set(chosen.map((card) => duplicateCard(save, card)).filter(Boolean));
+      }));
+      duplicate.disabled = chosen.length === 0 || deck.length + chosen.length > MAX_DECK;
+      const remove = button('save-editor-btn', 'Remove', '', () => commit(() => {
+        removeCards(save, chosen);
+        selected = new Set();
+      }));
+      remove.disabled = chosen.length === 0 || chosen.length === deck.length;
+      bar.append(all, duplicate, remove, add);
+      container.appendChild(bar);
+
+      const tools = el('div', 'save-visual-tools');
+      const face = (card) => cardKey(card).split('_');
+      tools.append(
+        drawField('Rank', chosen, RANK_ORDER.map((id) => [id, RANKS[id].name]),
+          (card) => face(card)[1] || '', (card, rank) => setFace(save, card, SUITS[face(card)[0]] ? face(card)[0] : 'S', rank)),
+        drawField('Suit', chosen, Object.entries(SUITS).map(([id, suit]) => [id, suit.name]),
+          (card) => face(card)[0], (card, suit) => setFace(save, card, suit, RANKS[face(card)[1]] ? face(card)[1] : 'A')),
+        drawField('Enhancement', chosen, Object.entries(ENHANCEMENTS).map(([id, def]) => [id, id === 'c_base' ? 'None' : def.label]),
+          centerOf, (card, key) => setEnhancement(save, card, key)),
+        drawField('Edition', chosen, [['', 'None'], ...CARD_EDITIONS.map((id) => [id, EDITIONS[id].label])],
+          (card) => (card.edition && card.edition.type) || '', (card, type) => setCardEdition(save, card, type)),
+        drawField('Seal', chosen, [['', 'None'], ...Object.keys(SEALS).map((id) => [id, id])],
+          (card) => card.seal || '', setSeal)
+      );
+      container.appendChild(tools);
+
+      container.appendChild(el('p', 'save-visual-hint', chosen.length === deck.length
+        ? 'A run needs at least one card, so you cannot remove the whole deck.'
+        : 'Click cards to select them, or a suit name to select the whole suit. Changes apply to every selected card.'));
+
+      const groups = [...Object.entries(SUITS).map(([id, suit]) => [id, suit.name]), ['', 'Other']];
+      for (const [id, name] of groups) {
+        const cards = deck.filter(({ card }) => {
+          const suit = face(card)[0];
+          return id ? suit === id : !SUITS[suit];
+        }).sort((a, b) => RANK_ORDER.indexOf(face(a.card)[1]) - RANK_ORDER.indexOf(face(b.card)[1]));
+        if (cards.length === 0) continue;
+        const isWhole = cards.every(({ card }) => selected.has(card));
+        const head = button('save-visual-suit', `${name} ${cards.length}`, '', () => {
+          for (const { card } of cards) {
+            if (isWhole) selected.delete(card);
+            else selected.add(card);
+          }
+          draw();
+        });
+        head.setAttribute('aria-pressed', String(isWhole));
+        const row = el('div', 'save-visual-deck');
+        for (const { card, area } of cards) {
+          const text = describeCard(card, area);
+          const tile = button('save-visual-tile', undefined, text, () => {
+            if (selected.has(card)) selected.delete(card);
+            else selected.add(card);
+            const index = [...container.querySelectorAll('.save-visual-tile')].indexOf(tile);
+            draw();
+            container.querySelectorAll('.save-visual-tile')[index].focus({ preventScroll: true });
+          });
+          tile.title = text;
+          tile.setAttribute('aria-pressed', String(selected.has(card)));
+          tile.appendChild(cardSprite(card));
+          row.appendChild(tile);
+        }
+        container.append(head, row);
+      }
+    }
+
     function draw() {
       container.textContent = '';
       if (!isRunSave(save)) {
         container.appendChild(el('p', 'save-editor-empty',
           'The visual editor needs a run in progress: open save.jkr from your profile folder (1, 2 or 3). For this file, use the classic editor.'));
+        return;
+      }
+      drawTabs();
+      if (tab === 'deck') {
+        drawDeck();
         return;
       }
       if (picker) {
@@ -441,6 +793,7 @@
   }
 
   window.BalatroSaveVisual = {
-    isRunSave, getJokers, getSlots, setSlots, addJoker, removeJoker, replaceJoker, moveJoker, setEdition, render,
+    isRunSave, getJokers, getSlots, setSlots, addJoker, removeJoker, replaceJoker, moveJoker, setEdition,
+    getDeck, setFace, setEnhancement, setCardEdition, setSeal, addCard, duplicateCard, removeCards, render,
   };
 })();
