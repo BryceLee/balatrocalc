@@ -8,6 +8,12 @@
   const downloadBtn = document.getElementById('saveEditorDownload');
   const downloadBtnBottom = document.getElementById('saveEditorDownloadBottom');
 
+  const rowEl = document.getElementById('saveEditorRow');
+  const visualEl = document.getElementById('saveEditorVisual');
+  const visualBtn = document.getElementById('saveEditorViewVisual');
+  const classicBtn = document.getElementById('saveEditorViewClassic');
+  const visualEditor = window.BalatroSaveVisual;
+
   if (!fileInput || !controls || !statusEl || !noteEl || !panelEl || !modeSelect || !downloadBtn || !downloadBtnBottom) {
     return;
   }
@@ -21,6 +27,7 @@
     fileType: null,
     fileData: null,
     editorMode: 'normal',
+    view: 'classic',
     openState: new Map(),
     editCount: 0,
   };
@@ -527,7 +534,37 @@
     panelEl.appendChild(textarea);
   }
 
+  function countEdit() {
+    state.editCount += 1;
+    if (state.editCount === 1) trackEvent('save_edited', { file_type: state.fileType, mode: currentMode() });
+  }
+
+  function currentMode() {
+    return state.view === 'visual' ? 'visual' : state.editorMode;
+  }
+
+  function setView(view) {
+    state.view = view;
+    renderMode();
+  }
+
   function renderMode() {
+    const isVisual = state.view === 'visual';
+    visualBtn.setAttribute('aria-pressed', String(isVisual));
+    classicBtn.setAttribute('aria-pressed', String(!isVisual));
+    rowEl.classList.toggle('is-visual', isVisual);
+    modeSelect.hidden = isVisual;
+    panelEl.hidden = isVisual;
+    visualEl.hidden = !isVisual;
+
+    if (isVisual) {
+      panelEl.textContent = '';
+      noteEl.textContent = 'Back up save.jkr and close Balatro before you replace it. Built for the unmodded game, version 1.0.1o.';
+      visualEditor.render(visualEl, state.fileData, countEdit);
+      return;
+    }
+
+    visualEl.textContent = '';
     updateNote();
 
     if (!state.fileData) {
@@ -571,7 +608,8 @@
       trackEvent('save_file_loaded', { file_type: state.fileType, size_kb: Math.round(file.size / 1024) });
       controls.hidden = false;
       setStatus('');
-      renderMode();
+      // Runs open in the visual editor; other files have no Jokers to show.
+      setView(visualEditor.isRunSave(json) ? 'visual' : 'classic');
     } catch (err) {
       controls.hidden = true;
       trackEvent('save_file_failed', { reason: 'parse_error', file_type: state.fileType });
@@ -599,7 +637,7 @@
       link.download = state.file.name;
       link.click();
       URL.revokeObjectURL(url);
-      trackEvent('save_downloaded', { file_type: state.fileType, mode: state.editorMode, edits: state.editCount });
+      trackEvent('save_downloaded', { file_type: state.fileType, mode: currentMode(), edits: state.editCount });
       setStatus('');
       showPremiumPrompt();
     } catch (err) {
@@ -647,10 +685,9 @@
   }
 
   // One event per loaded file when the visitor first edits a value; later edits only bump the counter.
-  panelEl.addEventListener('change', () => {
-    state.editCount += 1;
-    if (state.editCount === 1) trackEvent('save_edited', { file_type: state.fileType, mode: state.editorMode });
-  });
+  panelEl.addEventListener('change', countEdit);
+  visualBtn.addEventListener('click', () => setView('visual'));
+  classicBtn.addEventListener('click', () => setView('classic'));
 
   modeSelect.addEventListener('change', () => {
     state.editorMode = modeSelect.value;

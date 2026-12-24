@@ -8,6 +8,7 @@
   <meta name="robots" content="index, follow">
   <title>Balatro Save Editor - Open, Edit, and Download .jkr Save Files</title>
   <link rel="stylesheet" href="style.css?v=20261110-se-1">
+  <link rel="stylesheet" href="save-editor-visual.css?v=20261224-1">
   <meta name="description"
     content="Balatro Save Editor for .jkr files. Open settings, meta, profile, and save files in the browser, edit safely, and download your updated Balatro save.">
   <meta name="keywords" content="balatro save editor, balatro save file editor, balatro jkr, balatro profile save, balatro meta save">
@@ -185,7 +186,12 @@
         <div id="saveEditorStatus" class="save-editor-status" role="status" aria-live="polite"></div>
 
         <div id="saveEditorControls" class="save-editor-controls" hidden>
-          <div class="save-editor-row">
+          <div class="save-editor-views" role="group" aria-label="Choose an editor">
+            <button id="saveEditorViewVisual" class="save-editor-btn" type="button" aria-pressed="false">Visual Joker editor (new)</button>
+            <button id="saveEditorViewClassic" class="save-editor-btn" type="button" aria-pressed="true">Classic editor</button>
+          </div>
+
+          <div id="saveEditorRow" class="save-editor-row">
             <select id="saveEditorMode" class="save-editor-select" aria-label="Editor mode">
               <option value="normal">Normal</option>
               <option value="json">JSON</option>
@@ -196,6 +202,7 @@
 
           <div id="saveEditorNote" class="save-editor-note"></div>
           <div id="saveEditorPanel" class="save-editor-panel"></div>
+          <div id="saveEditorVisual" class="save-editor-panel" hidden></div>
           <button id="saveEditorDownloadBottom" class="save-editor-btn" type="button">Download</button>
         </div>
       </section>
@@ -211,7 +218,7 @@
           <div class="save-guide-card">
             <span class="save-guide-step">2</span>
             <h3>Open the cleanest mode you need</h3>
-            <p><strong>Normal</strong> is safest. <strong>JSON</strong> is good for structured edits. <strong>Raw</strong> is only for advanced users.</p>
+            <p>To change Jokers in a run, use the <strong>visual editor</strong>. In the classic editor, <strong>Normal</strong> is safest, <strong>JSON</strong> is good for structured edits, and <strong>Raw</strong> is only for advanced users.</p>
           </div>
           <div class="save-guide-card">
             <span class="save-guide-step">3</span>
@@ -266,6 +273,15 @@
             </button>
             <div class="faqAnswer faqAnswer--open">
               <p>Common locations are listed above for Windows, Linux / Steam Deck, and macOS. If you use Proton, make sure you are editing the file inside the Balatro compatdata AppData path rather than a different Steam prefix.</p>
+            </div>
+          </article>
+          <article class="faqItem">
+            <button class="faqBtn" type="button" aria-expanded="false">
+              <span>How do I choose which Jokers are in my run?</span>
+              <span class="faqIcon">+</span>
+            </button>
+            <div class="faqAnswer">
+              <p>Start a run, then quit to the main menu and close Balatro. Open <code>save.jkr</code> from your profile folder (<code>1</code>, <code>2</code> or <code>3</code>) and choose the visual Joker editor. You can add, replace, remove and reorder Jokers, set their edition, and change your Joker slots. Download the file, put it back in the same folder, and continue the run. Playing cards and consumables are not in the visual editor yet.</p>
             </div>
           </article>
           <article class="faqItem">
@@ -328,7 +344,9 @@
 
   <script type="text/javascript" src="balatro-background.js"></script>
   <script type="text/javascript" src="languageHandler.js"></script>
-  <script type="text/javascript" src="save-editor.js"></script>
+  <script type="text/javascript" src="save-editor-jokers.js?v=20261224-1"></script>
+  <script type="text/javascript" src="save-editor-visual.js?v=20261224-1"></script>
+  <script type="text/javascript" src="save-editor.js?v=20261224-1"></script>
   <script>
     document.querySelectorAll('.faqBtn').forEach((button) => {
       button.addEventListener('click', () => {
