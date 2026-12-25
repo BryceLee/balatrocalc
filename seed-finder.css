@@ -1,0 +1,96 @@
+.seed-finder {
+  max-width: 980px;
+  margin: 28px auto 40px;
+  padding: 24px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 215, 0, 0.35);
+  border-radius: 12px;
+  scroll-margin-top: 20px;
+}
+
+.seed-finder h2 { margin: 0 0 8px; color: #ffd700; font-size: 28px; }
+.seed-finder p { margin: 0 0 16px; font-size: 17px; line-height: 1.5; }
+
+.seed-finder-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.seed-finder-fields label { display: block; font-size: 16px; }
+
+.seed-finder-fields select {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 44px;
+  margin-top: 4px;
+  padding: 0 10px;
+  color: #fff;
+  font: inherit;
+  font-size: 17px;
+  background: #26332d;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 6px;
+}
+
+.seed-finder-start,
+.seed-finder-upsell button {
+  min-height: 46px;
+  padding: 0 24px;
+  color: #1c1c1c;
+  font: inherit;
+  font-size: 19px;
+  background: #ffd700;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.seed-finder-start { min-width: 150px; }
+.seed-finder-start:hover,
+.seed-finder-upsell button:hover { background: #ffe34d; }
+
+.seed-finder select:focus-visible,
+.seed-finder button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+.seed-finder .seed-finder-status { margin: 16px 0; min-height: 1.5em; font-variant-numeric: tabular-nums; }
+
+.seed-finder-upsell {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 14px 16px;
+  font-size: 17px;
+  line-height: 1.4;
+  background: rgba(255, 215, 0, 0.12);
+  border-radius: 8px;
+}
+
+.seed-finder-upsell[hidden] { display: none; }
+.seed-finder-upsell span { flex: 1 1 300px; }
+
+.seed-finder-results { margin: 0; padding: 0; list-style: none; }
+
+.seed-finder-result { padding: 14px 0; border-top: 1px solid rgba(255, 255, 255, 0.18); }
+
+.seed-finder-result-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+.seed-finder-result code { min-width: 130px; color: #ffd700; font-size: 22px; letter-spacing: 1px; }
+.seed-finder-result.is-locked code { color: rgba(255, 255, 255, 0.6); }
+.seed-finder-result .copyBtn { min-height: 36px; margin: 0; padding: 4px 14px; font-size: 16px; }
+.seed-finder-result ul { margin: 8px 0 0; padding: 0; list-style: none; font-size: 16px; line-height: 1.5; }
+
+.seed-finder .seed-finder-note { margin: 18px 0 0; color: rgba(255, 255, 255, 0.78); font-size: 15px; }
+
+@media (max-width: 640px) {
+  .seed-finder { padding: 18px 14px; }
+  .seed-finder-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .seed-finder-fields label:first-child { grid-column: 1 / -1; }
+  .seed-finder-start { width: 100%; }
+}

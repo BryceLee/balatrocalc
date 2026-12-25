@@ -23,6 +23,8 @@ const ALLOWED_EVENTS = new Set([
   'premium_library_unlocked',
   'seed_copied',
   'seed_library_analyze_clicked',
+  'seed_search_started',
+  'seed_search_finished',
   // Sitewide behavior events (bc-analytics.js)
   'page_view',
   'page_engagement',

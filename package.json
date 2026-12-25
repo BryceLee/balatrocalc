@@ -17,7 +17,7 @@
     "test:ai-paypal-risk": "node --experimental-vm-modules tests/ai-payment-risk.test.mjs",
     "test:hand-levels": "node tests/hand-levels-page.test.mjs",
     "test:max-hand-size": "node tests/max-hand-size-page.test.mjs",
-    "test:seed-analyzer-access": "node tests/seed-analyzer-access.test.mjs && node --experimental-vm-modules --test tests/retired-ads.test.mjs",
+    "test:seed-analyzer-access": "node tests/seed-analyzer-access.test.mjs && node --experimental-vm-modules --test tests/retired-ads.test.mjs tests/seed-finder.test.mjs",
     "test:save-editor": "node --test tests/save-editor-visual.test.mjs tests/save-to-calculator.test.mjs",
     "test:behavior": "node --experimental-sqlite --experimental-vm-modules --test tests/behavior-analytics.test.mjs"
   },

@@ -54,6 +54,8 @@
     checkout_started: '开始结账',
     payment_success: '付款成功',
     seed_copied: '复制种子',
+    seed_search_started: '种子：按小丑搜索',
+    seed_search_finished: '种子：小丑搜索结束（found）',
     ai_question_answered: 'AI：回答问题',
     ai_checkout_started: 'AI：开始购买',
     ai_credits_purchased: 'AI：购买额度'

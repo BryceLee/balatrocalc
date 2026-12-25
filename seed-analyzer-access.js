@@ -10,8 +10,11 @@
     sessionId: 'bc_session_id',
     usage: 'bc_usage_daily',
     paidEmail: 'bc_paid_email',
-    paidFeatures: 'bc_paid_features'
+    paidFeatures: 'bc_paid_features',
+    limitPaywallAt: 'bc_limit_paywall_at'
   };
+  // A visit ends after 30 minutes without a blocked analysis or a page load.
+  const VISIT_MS = 30 * 60 * 1000;
   const PLAN_LABELS = {
     monthly: 'Monthly',
     yearly: 'Yearly',
@@ -33,7 +36,8 @@
     'featured-joker',
     'seed-spotlight',
     'community-seed-library',
-    'seed-list'
+    'seed-list',
+    'seed-finder'
   ]);
   const storageFallback = {
     local: new Map(),
@@ -154,6 +158,7 @@
     updateQuotaUI();
     refreshSubscriptionState();
     trackPaidSessionStarted();
+    keepVisit();
     consumeSeedPageRedirect();
     setupPaywallActions();
     setupAnalyzeIntercept();
@@ -479,6 +484,25 @@
     track('paywall_viewed', { trigger });
   }
 
+  // The free limit opens the paywall by itself once per visit, across tabs. After that the visitor gets a
+  // short message; the quota button still opens the paywall at any time.
+  function showLimitPaywall() {
+    if (keepVisit()) {
+      showToast('No free analyses left today. Unlock, at the top, removes the limit.', 5000);
+      return;
+    }
+    writeStored('local', STORAGE_KEYS.limitPaywallAt, String(Date.now()));
+    showPaywall('free_limit_reached');
+  }
+
+  // True when the paywall already opened by itself in this visit. Keeps that visit going.
+  function keepVisit() {
+    const last = Number(readStored('local', STORAGE_KEYS.limitPaywallAt)) || 0;
+    if (!last || Date.now() - last > VISIT_MS) return false;
+    writeStored('local', STORAGE_KEYS.limitPaywallAt, String(Date.now()));
+    return true;
+  }
+
   function hidePaywall(reason = 'dismissed') {
     const wasActive = paywall.classList.contains('active');
     paywall.classList.remove('active');
@@ -574,7 +598,7 @@
         params.delete('seed');
         track('free_limit_reached', { source: `${source}-redirect` });
         setStatus(limitMessage(), true);
-        showPaywall('free_limit_reached');
+        showLimitPaywall();
       } else {
         recordUse();
         updateQuotaUI();
@@ -1158,7 +1182,7 @@
         if (event.stopImmediatePropagation) event.stopImmediatePropagation();
         track('free_limit_reached', { source: 'analyzer_button' });
         setStatus(limitMessage(), true);
-        showPaywall('free_limit_reached');
+        showLimitPaywall();
         return;
       }
 

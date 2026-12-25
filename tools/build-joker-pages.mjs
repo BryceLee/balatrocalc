@@ -14,6 +14,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 export const pages = [...first, ...second];
 const VERSION = '20261225-1';
+// Offered only when the run allows it, so the seed finder cannot search for them (seed-search.js).
+const RUN_DEPENDENT = new Set(['cavendish', 'steel-joker', 'glass-joker', 'lucky-cat']);
 const ORIGIN = 'https://balatrocalc.com';
 const RARITY = ['', 'Common', 'Uncommon', 'Rare', 'Legendary'];
 
@@ -151,7 +153,8 @@ ${paragraphs.map((p) => `      <p>${fill(p)}</p>`).join('\n')}
       <h2 class="contentTitle">Compare with</h2>
       <ul class="jokerRelated">
 ${page.related.map(([slug, why]) => `        <li><a href="/jokers/${slug}/">${escape(pages.find((p) => p.slug === slug).name)}</a>: ${escape(why)}</li>`).join('\n')}
-      </ul>
+      </ul>${RUN_DEPENDENT.has(page.slug) ? '' : `
+      <p>Want ${escape(page.name)} early? <a href="/balatro-seeds?joker=${page.slug}#seed-finder">Find a seed with it</a>.</p>`}
       <p>Scores use the rules of Balatro 1.0.1o. Different result in your game? <a href="/feedback/">Tell us</a>, or read <a href="/blog/balatro-score-troubleshooting/">why scores differ</a>.</p>
     </section>
   </main>

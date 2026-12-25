@@ -47,6 +47,7 @@
         },
         "featureList": [
           "Balatro Seed Generator",
+          "Find Balatro seeds by Joker",
           "Balatro Seed Finder Online",
           "Random Balatro Seed Maker",
           "Popular and challenge seed lists",
@@ -62,7 +63,7 @@
             "name": "Is this page a Balatro seed finder online?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. It works as both a Balatro seed generator and seed finder online. You can create random seeds and browse tested seeds by purpose."
+              "text": "Yes. It works as both a Balatro seed generator and seed finder online. You can search for seeds that contain up to three Jokers you choose, create random seeds, and browse tested seeds by purpose. A search for one Joker shows one free seed code, up to 3 codes a day. Seed Pro shows every code."
             }
           },
           {
@@ -1607,6 +1608,7 @@
     }
 
   </style>
+  <link rel="stylesheet" href="seed-finder.css?v=20261225">
 </head>
 
 <body class="seeds-page">
@@ -1668,8 +1670,8 @@
   <div id="mainContainer">
     <div style="max-width: 1200px; margin: 0 auto; padding: 40px 20px 20px;">
       <div class="seed-quick-links">
+        <a class="quick-link" href="/balatro-seeds#seed-finder">Find Seeds by Joker</a>
         <a class="quick-link" href="/balatro-seeds#seed-generator">Seed Generator</a>
-        <a class="quick-link" href="/balatro-seeds#seed-finder">Seed Finder Online</a>
         <a class="quick-link" href="/balatro-seeds#good-fun-seeds">Good or Fun Balatro Seeds</a>
         <a class="quick-link quick-link--pro" href="/balatro-seeds#community-seed-library">
           <span>VIP Seed Pro Library</span>
@@ -1678,6 +1680,48 @@
         <a class="quick-link" href="/balatro-seeds#seed-faq">Seed FAQ</a>
         <a class="quick-link" href="/balatro-seed-analyzer">Seed Checker &amp; Analyzer</a>
       </div>
+
+      <section class="seed-finder" id="seed-finder">
+        <h2>Find Balatro seeds by Joker</h2>
+        <p>Pick the Jokers you want. The finder tests random seeds and lists the ones where you can get them early, with
+          the shop card or pack each one is in.</p>
+        <div id="seedFinderTool">
+          <form>
+            <div class="seed-finder-fields">
+              <label>Joker <select data-finder-joker name="joker1"></select></label>
+              <label>And <select data-finder-joker name="joker2"></select></label>
+              <label>And <select data-finder-joker name="joker3"></select></label>
+              <label>By
+                <select name="ante">
+                  <option value="1">Ante 1</option>
+                  <option value="2">Ante 2</option>
+                  <option value="3">Ante 3</option>
+                  <option value="4">Ante 4</option>
+                </select>
+              </label>
+              <label>Rerolls per shop
+                <select name="rerolls">
+                  <option value="0">None</option>
+                  <option value="1">Up to 1</option>
+                  <option value="2">Up to 2</option>
+                  <option value="4">Up to 4</option>
+                </select>
+              </label>
+              <label>Deck <select name="deck"></select></label>
+            </div>
+            <button class="seed-finder-start" type="submit" data-finder-start>Find seeds</button>
+          </form>
+          <p class="seed-finder-status" data-finder-status role="status">One Joker: one free seed code per search, 3 a day. Seed Pro shows every code, including Joker combos.</p>
+          <div class="seed-finder-upsell" data-finder-upsell hidden>
+            <span data-finder-upsell-text></span>
+            <button type="button" data-finder-pro>Get Seed Pro, from $5</button>
+          </div>
+          <ol class="seed-finder-results" data-finder-results></ol>
+        </div>
+        <p class="seed-finder-note">For Balatro 1.0.1o with every Joker unlocked, and no blind skipped. Skipping a blind
+          skips its shop, and the first shop of Antes 2 to 4 is the one right after the last boss. Vouchers or tags that change the shop can move cards. You still need the money to buy what you find. Stone Joker, Steel Joker, Glass
+          Joker, Golden Ticket, Lucky Cat and Cavendish depend on your run, so they cannot be searched.</p>
+      </section>
 
 <div class="seed-grid" id="seed-generator">
 
@@ -1777,7 +1821,7 @@
 
       <!-- Featured Joker Seeds Section -->
       
-      <p class="featured-joker-intro">Looking for a seed with a specific Joker? Here are some popular seeds featuring
+      <p class="featured-joker-intro">Looking for a seed with a specific Joker? <a href="#seed-finder">Search for it above</a>, or start with some popular seeds featuring
         powerful Jokers from the first round!</p>
 
       <div class="featured-joker-grid" id="good-fun-seeds">
@@ -2075,7 +2119,7 @@
         </p>
       </div>
 
-      <section class="seed-intro" id="seed-finder">
+      <section class="seed-intro">
         <h2>Balatro Seed Finder Online</h2>
         <p>
           Use this page as your <strong>Balatro seed generator</strong>, <strong>seed finder</strong>, and
@@ -2091,7 +2135,7 @@
         </p>
         <ul>
           <li>Generate unlimited random Balatro seeds with one click.</li>
-          <li>Find community-tested seeds by joker type and run style.</li>
+          <li><a href="#seed-finder">Find seeds by Joker</a>: up to three Jokers together, by ante and deck.</li>
           <li>Jump from seed discovery to analysis and scoring tools quickly.</li>
         </ul>
       </section>
@@ -2186,7 +2230,7 @@
   <div id="seedLibraryPaywall" class="seed-library-paywall" aria-hidden="true">
     <div class="seed-library-paywall-content" role="dialog" aria-modal="true" aria-labelledby="seedLibraryPaywallTitle">
       <button id="seedLibraryPaywallClose" class="seed-library-paywall-close" type="button" aria-label="Close">&times;</button>
-      <h2 id="seedLibraryPaywallTitle">Unlock the VIP Seed Pro Library</h2>
+      <h2 id="seedLibraryPaywallTitle">Find any Joker combo with Seed Pro</h2>
       <div id="seedLibraryPaywallMember" class="seed-library-paywall-member" aria-live="polite">
         <div class="seed-library-paywall-member-badge">Seed Pro</div>
         <div class="seed-library-paywall-member-meta">
@@ -2201,8 +2245,8 @@
         </div>
       </div>
       <p data-paywall-purchase>
-        Unlock the full VIP seed library. Seed Pro is shared with
-        <a href="/balatro-seed-analyzer">Balatro Seed Analyzer</a>.
+        See every seed code the <a href="#seed-finder" data-paywall-finder>Joker search</a> finds, with up to three Jokers together and no daily limit.
+        Also included: unlimited runs in the <a href="/balatro-seed-analyzer">Seed Analyzer</a> and the full VIP seed library.
       </p>
       <p class="seed-library-paywall-note" data-paywall-purchase>Monthly and yearly plans auto-renew. Cancel anytime. To cancel your subscription, <a href="https://www.paypal.com/myaccount/autopay/" target="_blank" rel="noopener" data-paypal-manage-link>cancel it in PayPal</a>.</p>
       <p class="seed-library-paywall-support">
@@ -2378,10 +2422,10 @@
     // Auto-generate a seed on page load
     window.addEventListener('DOMContentLoaded', generateSeed);
 
-    function copySeed(text, btn) {
+    function copySeed(text, btn, source) {
       navigator.clipboard.writeText(text).then(() => {
         trackSeedAnalytics('seed_copied', {
-          source: btn?.closest?.('.seed-library-item') ? 'community-seed-library' : 'seed-generator',
+          source: source ? source : btn?.closest?.('.seed-library-item') ? 'community-seed-library' : 'seed-generator',
           seedLength: String(text || '').trim().length
         });
         const originalText = btn.innerText;
@@ -2394,7 +2438,7 @@
       });
     }
 
-    function analyzeSeed(seed, source = 'seed-list') {
+    function analyzeSeed(seed, source = 'seed-list', { deck } = {}) {
       const normalizedSeed = (seed || '').trim();
       if (!normalizedSeed) return;
       trackSeedAnalytics('seed_library_analyze_clicked', {
@@ -2403,6 +2447,7 @@
       });
       const analyzerUrl = new URL('/balatro-seed-analyzer', window.location.origin);
       analyzerUrl.searchParams.set('seed', normalizedSeed);
+      if (deck) analyzerUrl.searchParams.set('deck', deck);
       analyzerUrl.searchParams.set('source', source);
       analyzerUrl.searchParams.set('sourceToken', `${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`);
       window.location.href = analyzerUrl.toString();
@@ -7366,6 +7411,7 @@
         }
 
         updatePaywallMemberBox(paid);
+        window.dispatchEvent(new Event("seedpro:change"));
       }
 
       function updateTrackGrid() {
@@ -7770,6 +7816,8 @@
       }
 
       function bindEvents() {
+        window.openSeedProPaywall = openPaywall;
+        document.querySelector("[data-paywall-finder]").addEventListener("click", () => closePaywall("finder_link"));
         unlockBtn.addEventListener("click", () => openPaywall("unlock_button"));
         overlayUnlockBtn.addEventListener("click", () => openPaywall("locked_overlay"));
         overlayCheckBtn.addEventListener("click", () => {
@@ -7902,6 +7950,8 @@
       }
     })();
   </script>
+  <script src="seed-search.js?v=20261225"></script>
+  <script src="seed-finder.js?v=20261225"></script>
 
   <!-- Balatro Background Shader -->
   <script id="vertex-shader" type="x-shader/x-vertex">
