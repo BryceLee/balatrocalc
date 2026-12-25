@@ -35,6 +35,9 @@ they go in a second parameter, "g". For each card, in the same order:
 gold card - 1 bit
 gold seal - 1 bit
 
+save-to-calculator.js writes the same format, plus "best=1" (pick the best hand
+from the cards) and "eye=1" (The Eye); both are dropped once the page has loaded.
+
 */
 
 function editionBinary(modifiers) {
@@ -271,6 +274,8 @@ function compileHand() {
   }
   else {
     let queryParams = new URLSearchParams(window.location.search);
+    queryParams.delete('best');
+    queryParams.delete('eye');
     queryParams.set("h", toUrlSafe(bitsToBase64(binary)));
     if(gold.includes(1)) {
       queryParams.set("g", toUrlSafe(bitsToBase64(gold)));
@@ -670,5 +675,8 @@ handParams.forEach((x, y) => {
   }
   else if(y === 'h') {
     parseHand(base64ToBits(fromUrlSafe(x)), base64ToBits(fromUrlSafe(handParams.get('g') || '')));
+    // From the save editor: the cards are the hand held in the save, not yet a play.
+    if(handParams.get('eye') === '1' && !theEye) toggleTheEye();
+    if(handParams.get('best') === '1' && !optimizeCards) toggleCard();
   }
 });

@@ -8,7 +8,7 @@
   <meta name="robots" content="index, follow">
   <title>Balatro Save Editor - Open, Edit, and Download .jkr Save Files</title>
   <link rel="stylesheet" href="style.css?v=20261110-se-1">
-  <link rel="stylesheet" href="save-editor-visual.css?v=20261224-2">
+  <link rel="stylesheet" href="save-editor-visual.css?v=20261225-1">
   <meta name="description"
     content="Balatro Save Editor for .jkr files. Open settings, meta, profile, and save files in the browser, edit safely, and download your updated Balatro save.">
   <meta name="keywords" content="balatro save editor, balatro save file editor, balatro jkr, balatro profile save, balatro meta save">
@@ -407,6 +407,7 @@
               <li>Meta files</li>
               <li>Profile files</li>
               <li>Full save files</li>
+              <li>Sending a run (<code>save.jkr</code>) to the score calculator</li>
             </ul>
             <div class="save-editor-sidepanel-note">
               Best workflow: duplicate the original file first, then edit the copy so rollback is trivial.
@@ -428,9 +429,11 @@
               <option value="json">JSON</option>
               <option value="raw">Raw</option>
             </select>
+            <a id="saveEditorToCalculator" class="save-editor-btn" href="/" target="_blank" hidden>Open in calculator</a>
             <button id="saveEditorDownload" class="save-editor-btn secondary" type="button">Download</button>
           </div>
 
+          <div id="saveEditorCalculatorNote" class="save-editor-note" role="status" hidden></div>
           <div id="saveEditorNote" class="save-editor-note"></div>
           <div id="saveEditorPanel" class="save-editor-panel"></div>
           <div id="saveEditorVisual" class="save-editor-panel" hidden></div>
@@ -565,7 +568,7 @@
           <a class="save-related-card" href="/">
             <span class="save-related-tag">Calculator</span>
             <h3>Balatro Calculator</h3>
-            <p>Use this when your question is score math, joker order, or hand optimization.</p>
+            <p>Load your <code>save.jkr</code> above and choose Open in calculator to bring in your Jokers, hand, and hand levels.</p>
           </a>
           <a class="save-related-card" href="/balatro-seeds">
             <span class="save-related-tag">Seeds</span>
@@ -584,9 +587,10 @@
 
   <script type="text/javascript" src="balatro-background.js"></script>
   <script type="text/javascript" src="languageHandler.js"></script>
-  <script type="text/javascript" src="save-editor-jokers.js?v=20261224-2"></script>
+  <script type="text/javascript" src="save-editor-jokers.js?v=20261225-1"></script>
   <script type="text/javascript" src="save-editor-visual.js?v=20261224-2"></script>
-  <script type="text/javascript" src="save-editor.js?v=20261224-2"></script>
+  <script type="text/javascript" src="save-to-calculator.js?v=20261225-1"></script>
+  <script type="text/javascript" src="save-editor.js?v=20261225-1"></script>
   <script>
     document.querySelectorAll('.faqBtn').forEach((button) => {
       button.addEventListener('click', () => {

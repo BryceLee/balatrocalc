@@ -12,6 +12,8 @@
   const visualEl = document.getElementById('saveEditorVisual');
   const visualBtn = document.getElementById('saveEditorViewVisual');
   const classicBtn = document.getElementById('saveEditorViewClassic');
+  const calculatorLink = document.getElementById('saveEditorToCalculator');
+  const calculatorNote = document.getElementById('saveEditorCalculatorNote');
   const visualEditor = window.BalatroSaveVisual;
 
   if (!fileInput || !controls || !statusEl || !noteEl || !panelEl || !modeSelect || !downloadBtn || !downloadBtnBottom) {
@@ -548,6 +550,22 @@
     renderMode();
   }
 
+  // The link is built on click, so it carries the edits made so far.
+  function openInCalculator(event) {
+    try {
+      const { url, jokers, cards, notes } = window.BalatroSaveToCalculator.build(state.fileData);
+      calculatorLink.href = url;
+      calculatorNote.textContent = `Sent ${jokers} Joker(s) and ${cards} card(s) to the calculator.${notes.length ? ` Note: ${notes.join('; ')}.` : ''}`;
+      calculatorNote.hidden = false;
+      trackEvent('save_to_calculator', { jokers, cards });
+    } catch (err) {
+      event.preventDefault();
+      setStatus('This save could not be read for the calculator.', 'error');
+      // eslint-disable-next-line no-console
+      console.error(err);
+    }
+  }
+
   function renderMode() {
     const isVisual = state.view === 'visual';
     visualBtn.setAttribute('aria-pressed', String(isVisual));
@@ -609,7 +627,10 @@
       controls.hidden = false;
       setStatus('');
       // Runs open in the visual editor; other files have no Jokers to show.
-      setView(visualEditor.isRunSave(json) ? 'visual' : 'classic');
+      const isRun = visualEditor.isRunSave(json);
+      calculatorLink.hidden = !isRun;
+      calculatorNote.hidden = true;
+      setView(isRun ? 'visual' : 'classic');
     } catch (err) {
       controls.hidden = true;
       trackEvent('save_file_failed', { reason: 'parse_error', file_type: state.fileType });
@@ -700,6 +721,7 @@
     handleFile(file);
   });
 
+  calculatorLink.addEventListener('click', openInCalculator);
   downloadBtn.addEventListener('click', download);
   downloadBtnBottom.addEventListener('click', download);
 

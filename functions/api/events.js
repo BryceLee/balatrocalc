@@ -37,6 +37,7 @@ const ALLOWED_EVENTS = new Set([
   'save_file_failed',
   'save_edited',
   'save_downloaded',
+  'save_to_calculator',
   'save_premium_prompt_shown',
   'save_premium_interest',
   'ai_conversation_opened',

@@ -18,7 +18,12 @@
 }
 
 .save-editor-row.is-visual {
-  grid-template-columns: 1fr;
+  grid-template-columns: 1fr 1fr;
+}
+
+#saveEditorToCalculator {
+  text-align: center;
+  text-decoration: none;
 }
 
 .save-editor-row [hidden],

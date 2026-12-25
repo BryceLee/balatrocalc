@@ -23,6 +23,9 @@ const toJson = (table) => JSON.parse(
     .replace(/,(\s*})/g, '$1')
 );
 
+// The site's Jokers.png places these two elsewhere than the game's sheet.
+const SITE_POSITIONS = { j_wee: [0, 4], j_scholar: [3, 6] };
+
 const jokers = {};
 for (const [, key, table] of lua.matchAll(/^\s+(j_\w+)\s*=\s*(\{.*\}),?\s*(?:--.*)?$/gm)) {
   const def = toJson(table);
@@ -35,7 +38,7 @@ for (const [, key, table] of lua.matchAll(/^\s+(j_\w+)\s*=\s*(\{.*\}),?\s*(?:--.
     rarity: def.rarity,
     cost: def.cost,
     effect: def.effect ?? null,
-    pos: [def.pos.x, def.pos.y],
+    pos: SITE_POSITIONS[key] || [def.pos.x, def.pos.y],
     ...(def.soul_pos ? { soul: [def.soul_pos.x, def.soul_pos.y] } : {}),
     config: def.config || {},
   };
