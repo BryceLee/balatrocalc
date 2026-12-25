@@ -18,6 +18,7 @@
   const button = form.querySelector('[data-finder-start]');
   const status = root.querySelector('[data-finder-status]');
   const list = root.querySelector('[data-finder-results]');
+  const output = root.querySelector('[data-finder-output]');
   const upsell = root.querySelector('[data-finder-upsell]');
   const upsellText = root.querySelector('[data-finder-upsell-text]');
 
@@ -130,8 +131,13 @@
 
   function renderUpsell() {
     const locked = isPro() ? 0 : search.results.filter((result) => !result.open).length;
-    upsell.hidden = !locked;
-    if (!locked) return;
+    // Shown from the click on, so it does not push the first result down when a locked seed turns up.
+    upsell.hidden = isPro() || (!locked && search.state !== 'running');
+    if (upsell.hidden) return;
+    if (!locked) {
+      upsellText.textContent = `Seed Pro shows every code this search finds. Free searches for one Joker show one code each, ${FREE_CODES_PER_DAY} a day.`;
+      return;
+    }
     upsellText.textContent = search.query.jokers.length > 1
       ? `${plural(locked, 'seed')} with ${search.query.jokers.join(' + ')} found. Seed Pro shows the codes.`
       : `${plural(locked, 'more seed')} with ${search.query.jokers[0]} found. Seed Pro shows every code. Free searches show one code each, ${FREE_CODES_PER_DAY} a day.`;
@@ -151,7 +157,9 @@
     if (!search || search.state !== 'running') return;
     search.state = state;
     write('sessionStorage', LAST_KEY, search);
+    output.classList.remove('is-searching');
     renderStatus();
+    renderUpsell();
     trackSeedAnalytics('seed_search_finished', {
       found: search.results.length, checked: search.checked, jokers: search.query.jokers.length, locked: search.results.filter((r) => !r.open).length,
     });
@@ -173,7 +181,8 @@
     stop();
     search = { query, results: [], checked: 0, state: 'running' };
     list.replaceChildren();
-    upsell.hidden = true;
+    output.classList.add('is-searching');
+    renderUpsell();
     button.textContent = 'Stop';
     renderStatus();
     trackSeedAnalytics('seed_search_started', { joker: query.jokers.map(slug).sort().join('+'), jokers: query.jokers.length, ante: query.ante, rerolls: query.rerolls, deck: query.deck });

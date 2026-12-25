@@ -72,6 +72,9 @@
   border-radius: 8px;
 }
 
+/* Results arrive over seconds. Holding a screen of space from the click keeps the page below still. */
+.seed-finder-output.is-searching { min-height: 100vh; }
+
 .seed-finder-upsell[hidden] { display: none; }
 .seed-finder-upsell span { flex: 1 1 300px; }
 
