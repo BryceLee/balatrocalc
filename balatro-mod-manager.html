@@ -85,417 +85,6 @@
     window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
     plausible.init();
   </script>
-</head>
-
-<body>
-  <canvas id="backgroundCanvas"></canvas>
-
-  <div id="titleBar">
-    <div class="titleBarBrand">balatro mods</div>
-    <span class="subtitle">mod manager guide &amp; setup path</span>
-  </div>
-
-  <nav id="topNav">
-    <a href="/" class="nav-link">calculator</a>
-    <a href="/balatro-hand-levels" class="nav-link">hand levels</a>
-    <a href="/balatro-seeds" class="nav-link">seeds</a>
-    <a href="/balatro-ai-assistant" class="nav-link nav-link--proper-case">AI Advisor</a>
-    <a href="/blog/" class="nav-link">blog</a>
-    <a href="/balatro-mod-manager" class="nav-link nav-link--active nav-link--proper-case">Balatro Mod Manager</a>
-    <a href="/balatro-save-editor" class="nav-link nav-link--proper-case">Balatro Save Editor</a>
-    <a href="/support" class="nav-link">support</a>
-    <a href="/feedback/" class="nav-link nav-link--feedback">feedback</a>
-    <div class="language-switcher">
-      <select id="langSelect" onchange="switchLanguage()">
-        <!-- I18N_LANG_OPTIONS_START -->
-        <option value="en" selected>EN</option>
-        <option value="cn">中文(简体)</option>
-        <option value="tw">中文(繁體)</option>
-        <option value="ja">日本語</option>
-        <option value="ko">한국어</option>
-        <option value="fr">Français</option>
-        <option value="de">Deutsch</option>
-        <option value="es">Español</option>
-        <option value="it">Italiano</option>
-        <option value="pt-br">Português (BR)</option>
-        <option value="pt-pt">Português (PT)</option>
-        <option value="ru">Русский</option>
-        <option value="uk">Українська</option>
-        <option value="pl">Polski</option>
-        <option value="nl">Nederlands</option>
-        <option value="sv">Svenska</option>
-        <option value="no">Norsk</option>
-        <option value="da">Dansk</option>
-        <option value="fi">Suomi</option>
-        <option value="tr">Türkçe</option>
-        <option value="ar">العربية</option>
-        <option value="he">עברית</option>
-        <option value="hi">हिन्दी</option>
-        <option value="id">Bahasa Indonesia</option>
-        <option value="vi">Tiếng Việt</option>
-        <option value="th">ไทย</option>
-        <option value="ms">Bahasa Melayu</option>
-        <option value="tl">Filipino</option>
-        <option value="ro">Română</option>
-        <option value="hu">Magyar</option>
-        <option value="cs">Čeština</option>
-        <option value="el">Ελληνικά</option>
-        <!-- I18N_LANG_OPTIONS_END -->
-      </select>
-    </div>
-  </nav>
-
-  <div id="mainContainer">
-    <div class="contentPageWrap modPageWrap">
-      <section class="modHero">
-        <div class="modHeroGlow"></div>
-        <div class="modHeroGrid">
-          <div class="modHeroCopy">
-            <div class="modEyebrow">Community-built desktop tool</div>
-            <h1 class="modHeroTitle">Balatro Mod Manager is the easiest on-ramp if you want to install Balatro mods without digging through folders by hand.</h1>
-            <p class="modHeroLead">
-              Short version: buy or install the normal <strong>Steam</strong> version of Balatro first, launch the
-              vanilla game once, then use the community Balatro Mod Manager if you want a cleaner workflow for mod
-              discovery, installation, and updates.
-            </p>
-
-            <div class="modHeroActions">
-              <a class="modPrimaryBtn" href="https://github.com/skyline69/balatro-mod-manager/releases" target="_blank"
-                rel="noopener nofollow">View latest releases</a>
-              <a class="modSecondaryBtn" href="https://store.steampowered.com/app/2379780/Balatro/" target="_blank"
-                rel="noopener nofollow">Get Balatro on Steam</a>
-              <a class="modTertiaryBtn" href="/balatro-seeds">Use seed tools instead</a>
-            </div>
-
-            <div class="modPillRow">
-              <span class="modPill">Windows / macOS / Linux</span>
-              <span class="modPill">Best with Steam copy</span>
-              <span class="modPill">Not the game itself</span>
-              <span class="modPill">Unofficial third-party project</span>
-            </div>
-          </div>
-
-          <aside class="modSnapshotCard">
-            <div class="modSnapshotHeader">
-              <span class="modSnapshotLabel">Compatibility snapshot</span>
-              <span class="modSnapshotDate">Updated March 17, 2026</span>
-            </div>
-
-            <div class="modSnapshotList">
-              <div class="modSnapshotItem modSnapshotItem--good">
-                <span class="modSnapshotKey">Steam copy</span>
-                <strong>Recommended</strong>
-              </div>
-              <div class="modSnapshotItem modSnapshotItem--neutral">
-                <span class="modSnapshotKey">Regular Balatro edition</span>
-                <strong>Enough</strong>
-              </div>
-              <div class="modSnapshotItem modSnapshotItem--warn">
-                <span class="modSnapshotKey">Xbox Game Pass</span>
-                <strong>Not supported</strong>
-              </div>
-              <div class="modSnapshotItem modSnapshotItem--neutral">
-                <span class="modSnapshotKey">Main use case</span>
-                <strong>Download, enable, update mods</strong>
-              </div>
-            </div>
-
-            <p class="modSnapshotNote">
-              This page is an independent guide. We do not own or maintain Balatro Mod Manager, and Balatro remains the
-              property of its respective owners.
-            </p>
-          </aside>
-        </div>
-      </section>
-
-      <section class="contentCard modDecisionCard">
-        <h2 class="contentTitle">What situation are you in?</h2>
-        <p class="contentLead">
-          Pick the closest match. This gives you the cleanest next step instead of forcing everyone into the same modding flow.
-        </p>
-
-        <div class="platformChooser" role="tablist" aria-label="Balatro modding scenarios">
-          <button class="platformBtn platformBtn--active" type="button" data-platform="no-game">I do not own Balatro yet</button>
-          <button class="platformBtn" type="button" data-platform="steam">I own Balatro on Steam</button>
-          <button class="platformBtn" type="button" data-platform="gamepass">I use Game Pass</button>
-          <button class="platformBtn" type="button" data-platform="console">I play on console</button>
-        </div>
-
-        <div id="platformResult" class="platformResult" aria-live="polite"></div>
-      </section>
-
-      <section class="modGrid">
-        <article class="contentCard modPanel">
-          <h2 class="contentTitle">What Balatro Mod Manager actually does</h2>
-          <div class="modFeatureList">
-            <div class="modFeature">
-              <span class="modFeatureStep">01</span>
-              <div>
-                <h3>Finds and organizes mods</h3>
-                <p>Instead of manually juggling archive files and folders, it centralizes common mod-management steps in one desktop tool.</p>
-              </div>
-            </div>
-            <div class="modFeature">
-              <span class="modFeatureStep">02</span>
-              <div>
-                <h3>Handles install flow more cleanly</h3>
-                <p>Good if you want a more guided process than downloading pieces one by one and guessing where each file belongs.</p>
-              </div>
-            </div>
-            <div class="modFeature">
-              <span class="modFeatureStep">03</span>
-              <div>
-                <h3>Helps with updates and profiles</h3>
-                <p>Useful when you start testing different mod combinations and do not want your setup to turn into a folder mess.</p>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="contentCard modPanel">
-          <h2 class="contentTitle">What it does not replace</h2>
-          <ul class="modCheckList">
-            <li>You still need the Balatro game itself.</li>
-            <li>You still need the version that works best with community modding, which is usually Steam.</li>
-            <li>It does not turn the browser into a local installer.</li>
-            <li>It is not the same thing as our calculator, seed tools, or save editor.</li>
-          </ul>
-          <div class="contentNote">
-            <strong>Practical split:</strong> use a desktop manager for local mod installs, and use web tools for score math,
-            route planning, seeds, and save utilities.
-          </div>
-        </article>
-      </section>
-
-      <section class="contentCard">
-        <h2 class="contentTitle">Balatro modding quick start</h2>
-        <p class="contentLead">If you want the shortest path that works for most players, follow this order.</p>
-
-        <div class="modTimeline">
-          <div class="modTimelineItem">
-            <div class="modTimelineNumber">1</div>
-            <div>
-              <h3>Install Balatro first</h3>
-              <p>Buy or install the normal Balatro PC version. The straightforward choice for modding is the Steam version.</p>
-            </div>
-          </div>
-          <div class="modTimelineItem">
-            <div class="modTimelineNumber">2</div>
-            <div>
-              <h3>Launch vanilla once</h3>
-              <p>Run the unmodded game first so the base install and save folders exist before you introduce anything extra.</p>
-            </div>
-          </div>
-          <div class="modTimelineItem">
-            <div class="modTimelineNumber">3</div>
-            <div>
-              <h3>Download Balatro Mod Manager</h3>
-              <p>Use the official GitHub releases page for your platform, then point the manager to your Balatro install directory.</p>
-            </div>
-          </div>
-          <div class="modTimelineItem">
-            <div class="modTimelineNumber">4</div>
-            <div>
-              <h3>Install mods and keep a backup</h3>
-              <p>Start with a small set, confirm the game boots correctly, and keep a backup of your saves before trying larger mod packs.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="contentCard">
-        <h2 class="contentTitle">Do you need to buy a special version?</h2>
-        <p class="contentLead">No deluxe version is required. What matters is the platform and distribution channel.</p>
-
-        <div class="modMatrix">
-          <div class="modMatrixHead">
-            <span>Version / platform</span>
-            <span>Good for mod manager?</span>
-            <span>Notes</span>
-          </div>
-          <div class="modMatrixRow">
-            <span>Steam PC / Mac / Linux</span>
-            <strong class="modMatrixStatus modMatrixStatus--good">Yes</strong>
-            <span>Best default path for players who want to mod.</span>
-          </div>
-          <div class="modMatrixRow">
-            <span>Xbox Game Pass</span>
-            <strong class="modMatrixStatus modMatrixStatus--bad">No</strong>
-            <span>The project documentation says it is not supported.</span>
-          </div>
-          <div class="modMatrixRow">
-            <span>Console versions</span>
-            <strong class="modMatrixStatus modMatrixStatus--bad">No</strong>
-            <span>Desktop mod managers are not the normal path for console installs.</span>
-          </div>
-          <div class="modMatrixRow">
-            <span>Web browser only</span>
-            <strong class="modMatrixStatus modMatrixStatus--bad">No</strong>
-            <span>Web tools help with planning, not with writing files into a game install.</span>
-          </div>
-        </div>
-      </section>
-
-      <section class="contentCard">
-        <h2 class="contentTitle">If you are not ready to install mods yet</h2>
-        <p class="contentLead">
-          You can still use Balatro tools immediately from the browser while deciding whether the local modding workflow is worth it for you.
-        </p>
-
-        <div class="modRelatedGrid">
-          <a class="modRelatedCard" href="/how-to-install-balatro-mods">
-            <span class="modRelatedTag">Guide</span>
-            <h3>How to Install Balatro Mods</h3>
-            <p>Use the longer step-by-step path if you want the install order, safety checks, and common mistakes spelled out.</p>
-          </a>
-          <a class="modRelatedCard" href="/">
-            <span class="modRelatedTag">Web tool</span>
-            <h3>Balatro Calculator</h3>
-            <p>Check hand score math, joker order, and score breakdown without touching your local game files.</p>
-          </a>
-          <a class="modRelatedCard" href="/balatro-seeds">
-            <span class="modRelatedTag">Web tool</span>
-            <h3>Balatro Seeds</h3>
-            <p>Find seed ideas, browse tested runs, and jump into route analysis before you commit to a build.</p>
-          </a>
-          <a class="modRelatedCard" href="/balatro-save-editor">
-            <span class="modRelatedTag">Desktop-adjacent utility</span>
-            <h3>Balatro Save Editor</h3>
-            <p>Use a dedicated tool when you need save manipulation, which is a different problem from installing mods.</p>
-          </a>
-        </div>
-      </section>
-
-      <section class="contentCard">
-        <h2 class="contentTitle">FAQ</h2>
-        <div class="faqList">
-          <article class="faqItem">
-            <button class="faqBtn" type="button" aria-expanded="true">
-              <span>Do I need to buy Balatro before using Balatro Mod Manager?</span>
-              <span class="faqIcon">+</span>
-            </button>
-            <div class="faqAnswer faqAnswer--open">
-              <p>Yes. The manager is not the game. You need Balatro installed first, and the easiest modding path is the regular Steam copy.</p>
-            </div>
-          </article>
-
-          <article class="faqItem">
-            <button class="faqBtn" type="button" aria-expanded="false">
-              <span>Do I need a special or deluxe edition of Balatro?</span>
-              <span class="faqIcon">+</span>
-            </button>
-            <div class="faqAnswer">
-              <p>No. A standard Steam copy is enough. The important choice is the platform, not a premium edition tier.</p>
-            </div>
-          </article>
-
-          <article class="faqItem">
-            <button class="faqBtn" type="button" aria-expanded="false">
-              <span>Can I use Balatro Mod Manager with Xbox Game Pass?</span>
-              <span class="faqIcon">+</span>
-            </button>
-            <div class="faqAnswer">
-              <p>No. The project documentation says the Game Pass version is not supported, so treat Steam as the safer default if modding is part of your plan.</p>
-            </div>
-          </article>
-
-          <article class="faqItem">
-            <button class="faqBtn" type="button" aria-expanded="false">
-              <span>Is Balatro Mod Manager official?</span>
-              <span class="faqIcon">+</span>
-            </button>
-            <div class="faqAnswer">
-              <p>No. It is a third-party community project. That does not make it useless, but you should think of it as an unofficial tool and keep backups before large changes.</p>
-            </div>
-          </article>
-
-          <article class="faqItem">
-            <button class="faqBtn" type="button" aria-expanded="false">
-              <span>Can I still use balatrocalc if I never install mods?</span>
-              <span class="faqIcon">+</span>
-            </button>
-            <div class="faqAnswer">
-              <p>Yes. Our calculator, seed tools, and other planning utilities work independently from Balatro Mod Manager.</p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <div id="footer">
-        <div id="footerLinks">
-      <a href="/contact/" lang="en">Contact</a>
-          <a href="/">calculator</a>
-          <a href="/balatro-seeds">seeds</a>
-          <a href="/blog/">blog</a>
-          <a href="/about/">about</a>
-          <a href="/privacy-policy/">privacy</a>
-          <a href="/terms/">terms</a>
-        </div>
-        <div id="credits">Independent guide page. Not affiliated with LocalThunk, Playstack, or the Balatro Mod Manager maintainers.</div>
-      </div>
-    </div>
-  </div>
-
-  <script type="text/javascript" src="balatro-background.js"></script>
-  <script type="text/javascript" src="languageHandler.js"></script>
-  <script>
-    const platformMessages = {
-      "no-game": `
-        <div class="platformResultCard platformResultCard--good">
-          <h3>Start with the game, not the manager</h3>
-          <p>Buy Balatro first. If modding matters to you, the safest recommendation is the normal <strong>Steam</strong> version. After that, you can install Balatro Mod Manager as a separate desktop tool.</p>
-          <a class="platformInlineLink" href="https://store.steampowered.com/app/2379780/Balatro/" target="_blank" rel="noopener nofollow">Open Steam page</a>
-        </div>
-      `,
-      steam: `
-        <div class="platformResultCard platformResultCard--good">
-          <h3>You are on the right platform</h3>
-          <p>If you already own Balatro on Steam, you have the cleanest path. Launch the vanilla game once, then grab the manager from GitHub releases and start with a small test mod set.</p>
-          <a class="platformInlineLink" href="https://github.com/skyline69/balatro-mod-manager/releases" target="_blank" rel="noopener nofollow">Open releases</a>
-        </div>
-      `,
-      gamepass: `
-        <div class="platformResultCard platformResultCard--warn">
-          <h3>Game Pass is the blocker</h3>
-          <p>The project says the Game Pass version is not supported. If your main goal is modding, treat a Steam copy as the practical route instead of forcing the wrong platform.</p>
-        </div>
-      `,
-      console: `
-        <div class="platformResultCard platformResultCard--warn">
-          <h3>Console is not the normal target for desktop mod managers</h3>
-          <p>Balatro Mod Manager is meant for desktop installs. If you stay on console, use browser tools like the calculator and seed pages instead of expecting one-click mod installs.</p>
-          <a class="platformInlineLink" href="/" rel="noopener">Open Balatro Calculator</a>
-        </div>
-      `
-    };
-
-    const chooserButtons = Array.from(document.querySelectorAll("[data-platform]"));
-    const platformResult = document.getElementById("platformResult");
-
-    function renderPlatformMessage(platform) {
-      platformResult.innerHTML = platformMessages[platform] || "";
-      chooserButtons.forEach((button) => {
-        const isActive = button.dataset.platform === platform;
-        button.classList.toggle("platformBtn--active", isActive);
-        button.setAttribute("aria-selected", isActive ? "true" : "false");
-      });
-    }
-
-    chooserButtons.forEach((button) => {
-      button.addEventListener("click", () => renderPlatformMessage(button.dataset.platform));
-    });
-    renderPlatformMessage("no-game");
-
-    document.querySelectorAll(".faqBtn").forEach((button) => {
-      button.addEventListener("click", () => {
-        const answer = button.nextElementSibling;
-        const isOpen = button.getAttribute("aria-expanded") === "true";
-        button.setAttribute("aria-expanded", isOpen ? "false" : "true");
-        answer.classList.toggle("faqAnswer--open", !isOpen);
-      });
-    });
-  </script>
-
   <style>
     .modPageWrap {
       max-width: 1160px;
@@ -1009,6 +598,417 @@
       }
     }
   </style>
+</head>
+
+<body>
+  <canvas id="backgroundCanvas"></canvas>
+
+  <div id="titleBar">
+    <div class="titleBarBrand">balatro mods</div>
+    <span class="subtitle">mod manager guide &amp; setup path</span>
+  </div>
+
+  <nav id="topNav">
+    <a href="/" class="nav-link">calculator</a>
+    <a href="/balatro-hand-levels" class="nav-link">hand levels</a>
+    <a href="/balatro-seeds" class="nav-link">seeds</a>
+    <a href="/balatro-ai-assistant" class="nav-link nav-link--proper-case">AI Advisor</a>
+    <a href="/blog/" class="nav-link">blog</a>
+    <a href="/balatro-mod-manager" class="nav-link nav-link--active nav-link--proper-case">Balatro Mod Manager</a>
+    <a href="/balatro-save-editor" class="nav-link nav-link--proper-case">Balatro Save Editor</a>
+    <a href="/support" class="nav-link">support</a>
+    <a href="/feedback/" class="nav-link nav-link--feedback">feedback</a>
+    <div class="language-switcher">
+      <select id="langSelect" onchange="switchLanguage()">
+        <!-- I18N_LANG_OPTIONS_START -->
+        <option value="en" selected>EN</option>
+        <option value="cn">中文(简体)</option>
+        <option value="tw">中文(繁體)</option>
+        <option value="ja">日本語</option>
+        <option value="ko">한국어</option>
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+        <option value="es">Español</option>
+        <option value="it">Italiano</option>
+        <option value="pt-br">Português (BR)</option>
+        <option value="pt-pt">Português (PT)</option>
+        <option value="ru">Русский</option>
+        <option value="uk">Українська</option>
+        <option value="pl">Polski</option>
+        <option value="nl">Nederlands</option>
+        <option value="sv">Svenska</option>
+        <option value="no">Norsk</option>
+        <option value="da">Dansk</option>
+        <option value="fi">Suomi</option>
+        <option value="tr">Türkçe</option>
+        <option value="ar">العربية</option>
+        <option value="he">עברית</option>
+        <option value="hi">हिन्दी</option>
+        <option value="id">Bahasa Indonesia</option>
+        <option value="vi">Tiếng Việt</option>
+        <option value="th">ไทย</option>
+        <option value="ms">Bahasa Melayu</option>
+        <option value="tl">Filipino</option>
+        <option value="ro">Română</option>
+        <option value="hu">Magyar</option>
+        <option value="cs">Čeština</option>
+        <option value="el">Ελληνικά</option>
+        <!-- I18N_LANG_OPTIONS_END -->
+      </select>
+    </div>
+  </nav>
+
+  <div id="mainContainer">
+    <div class="contentPageWrap modPageWrap">
+      <section class="modHero">
+        <div class="modHeroGlow"></div>
+        <div class="modHeroGrid">
+          <div class="modHeroCopy">
+            <div class="modEyebrow">Community-built desktop tool</div>
+            <h1 class="modHeroTitle">Balatro Mod Manager is the easiest on-ramp if you want to install Balatro mods without digging through folders by hand.</h1>
+            <p class="modHeroLead">
+              Short version: buy or install the normal <strong>Steam</strong> version of Balatro first, launch the
+              vanilla game once, then use the community Balatro Mod Manager if you want a cleaner workflow for mod
+              discovery, installation, and updates.
+            </p>
+
+            <div class="modHeroActions">
+              <a class="modPrimaryBtn" href="https://github.com/skyline69/balatro-mod-manager/releases" target="_blank"
+                rel="noopener nofollow">View latest releases</a>
+              <a class="modSecondaryBtn" href="https://store.steampowered.com/app/2379780/Balatro/" target="_blank"
+                rel="noopener nofollow">Get Balatro on Steam</a>
+              <a class="modTertiaryBtn" href="/balatro-seeds">Use seed tools instead</a>
+            </div>
+
+            <div class="modPillRow">
+              <span class="modPill">Windows / macOS / Linux</span>
+              <span class="modPill">Best with Steam copy</span>
+              <span class="modPill">Not the game itself</span>
+              <span class="modPill">Unofficial third-party project</span>
+            </div>
+          </div>
+
+          <aside class="modSnapshotCard">
+            <div class="modSnapshotHeader">
+              <span class="modSnapshotLabel">Compatibility snapshot</span>
+              <span class="modSnapshotDate">Updated March 17, 2026</span>
+            </div>
+
+            <div class="modSnapshotList">
+              <div class="modSnapshotItem modSnapshotItem--good">
+                <span class="modSnapshotKey">Steam copy</span>
+                <strong>Recommended</strong>
+              </div>
+              <div class="modSnapshotItem modSnapshotItem--neutral">
+                <span class="modSnapshotKey">Regular Balatro edition</span>
+                <strong>Enough</strong>
+              </div>
+              <div class="modSnapshotItem modSnapshotItem--warn">
+                <span class="modSnapshotKey">Xbox Game Pass</span>
+                <strong>Not supported</strong>
+              </div>
+              <div class="modSnapshotItem modSnapshotItem--neutral">
+                <span class="modSnapshotKey">Main use case</span>
+                <strong>Download, enable, update mods</strong>
+              </div>
+            </div>
+
+            <p class="modSnapshotNote">
+              This page is an independent guide. We do not own or maintain Balatro Mod Manager, and Balatro remains the
+              property of its respective owners.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="contentCard modDecisionCard">
+        <h2 class="contentTitle">What situation are you in?</h2>
+        <p class="contentLead">
+          Pick the closest match. This gives you the cleanest next step instead of forcing everyone into the same modding flow.
+        </p>
+
+        <div class="platformChooser" role="tablist" aria-label="Balatro modding scenarios">
+          <button class="platformBtn platformBtn--active" type="button" data-platform="no-game">I do not own Balatro yet</button>
+          <button class="platformBtn" type="button" data-platform="steam">I own Balatro on Steam</button>
+          <button class="platformBtn" type="button" data-platform="gamepass">I use Game Pass</button>
+          <button class="platformBtn" type="button" data-platform="console">I play on console</button>
+        </div>
+
+        <div id="platformResult" class="platformResult" aria-live="polite"></div>
+      </section>
+
+      <section class="modGrid">
+        <article class="contentCard modPanel">
+          <h2 class="contentTitle">What Balatro Mod Manager actually does</h2>
+          <div class="modFeatureList">
+            <div class="modFeature">
+              <span class="modFeatureStep">01</span>
+              <div>
+                <h3>Finds and organizes mods</h3>
+                <p>Instead of manually juggling archive files and folders, it centralizes common mod-management steps in one desktop tool.</p>
+              </div>
+            </div>
+            <div class="modFeature">
+              <span class="modFeatureStep">02</span>
+              <div>
+                <h3>Handles install flow more cleanly</h3>
+                <p>Good if you want a more guided process than downloading pieces one by one and guessing where each file belongs.</p>
+              </div>
+            </div>
+            <div class="modFeature">
+              <span class="modFeatureStep">03</span>
+              <div>
+                <h3>Helps with updates and profiles</h3>
+                <p>Useful when you start testing different mod combinations and do not want your setup to turn into a folder mess.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="contentCard modPanel">
+          <h2 class="contentTitle">What it does not replace</h2>
+          <ul class="modCheckList">
+            <li>You still need the Balatro game itself.</li>
+            <li>You still need the version that works best with community modding, which is usually Steam.</li>
+            <li>It does not turn the browser into a local installer.</li>
+            <li>It is not the same thing as our calculator, seed tools, or save editor.</li>
+          </ul>
+          <div class="contentNote">
+            <strong>Practical split:</strong> use a desktop manager for local mod installs, and use web tools for score math,
+            route planning, seeds, and save utilities.
+          </div>
+        </article>
+      </section>
+
+      <section class="contentCard">
+        <h2 class="contentTitle">Balatro modding quick start</h2>
+        <p class="contentLead">If you want the shortest path that works for most players, follow this order.</p>
+
+        <div class="modTimeline">
+          <div class="modTimelineItem">
+            <div class="modTimelineNumber">1</div>
+            <div>
+              <h3>Install Balatro first</h3>
+              <p>Buy or install the normal Balatro PC version. The straightforward choice for modding is the Steam version.</p>
+            </div>
+          </div>
+          <div class="modTimelineItem">
+            <div class="modTimelineNumber">2</div>
+            <div>
+              <h3>Launch vanilla once</h3>
+              <p>Run the unmodded game first so the base install and save folders exist before you introduce anything extra.</p>
+            </div>
+          </div>
+          <div class="modTimelineItem">
+            <div class="modTimelineNumber">3</div>
+            <div>
+              <h3>Download Balatro Mod Manager</h3>
+              <p>Use the official GitHub releases page for your platform, then point the manager to your Balatro install directory.</p>
+            </div>
+          </div>
+          <div class="modTimelineItem">
+            <div class="modTimelineNumber">4</div>
+            <div>
+              <h3>Install mods and keep a backup</h3>
+              <p>Start with a small set, confirm the game boots correctly, and keep a backup of your saves before trying larger mod packs.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="contentCard">
+        <h2 class="contentTitle">Do you need to buy a special version?</h2>
+        <p class="contentLead">No deluxe version is required. What matters is the platform and distribution channel.</p>
+
+        <div class="modMatrix">
+          <div class="modMatrixHead">
+            <span>Version / platform</span>
+            <span>Good for mod manager?</span>
+            <span>Notes</span>
+          </div>
+          <div class="modMatrixRow">
+            <span>Steam PC / Mac / Linux</span>
+            <strong class="modMatrixStatus modMatrixStatus--good">Yes</strong>
+            <span>Best default path for players who want to mod.</span>
+          </div>
+          <div class="modMatrixRow">
+            <span>Xbox Game Pass</span>
+            <strong class="modMatrixStatus modMatrixStatus--bad">No</strong>
+            <span>The project documentation says it is not supported.</span>
+          </div>
+          <div class="modMatrixRow">
+            <span>Console versions</span>
+            <strong class="modMatrixStatus modMatrixStatus--bad">No</strong>
+            <span>Desktop mod managers are not the normal path for console installs.</span>
+          </div>
+          <div class="modMatrixRow">
+            <span>Web browser only</span>
+            <strong class="modMatrixStatus modMatrixStatus--bad">No</strong>
+            <span>Web tools help with planning, not with writing files into a game install.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="contentCard">
+        <h2 class="contentTitle">If you are not ready to install mods yet</h2>
+        <p class="contentLead">
+          You can still use Balatro tools immediately from the browser while deciding whether the local modding workflow is worth it for you.
+        </p>
+
+        <div class="modRelatedGrid">
+          <a class="modRelatedCard" href="/how-to-install-balatro-mods">
+            <span class="modRelatedTag">Guide</span>
+            <h3>How to Install Balatro Mods</h3>
+            <p>Use the longer step-by-step path if you want the install order, safety checks, and common mistakes spelled out.</p>
+          </a>
+          <a class="modRelatedCard" href="/">
+            <span class="modRelatedTag">Web tool</span>
+            <h3>Balatro Calculator</h3>
+            <p>Check hand score math, joker order, and score breakdown without touching your local game files.</p>
+          </a>
+          <a class="modRelatedCard" href="/balatro-seeds">
+            <span class="modRelatedTag">Web tool</span>
+            <h3>Balatro Seeds</h3>
+            <p>Find seed ideas, browse tested runs, and jump into route analysis before you commit to a build.</p>
+          </a>
+          <a class="modRelatedCard" href="/balatro-save-editor">
+            <span class="modRelatedTag">Desktop-adjacent utility</span>
+            <h3>Balatro Save Editor</h3>
+            <p>Use a dedicated tool when you need save manipulation, which is a different problem from installing mods.</p>
+          </a>
+        </div>
+      </section>
+
+      <section class="contentCard">
+        <h2 class="contentTitle">FAQ</h2>
+        <div class="faqList">
+          <article class="faqItem">
+            <button class="faqBtn" type="button" aria-expanded="true">
+              <span>Do I need to buy Balatro before using Balatro Mod Manager?</span>
+              <span class="faqIcon">+</span>
+            </button>
+            <div class="faqAnswer faqAnswer--open">
+              <p>Yes. The manager is not the game. You need Balatro installed first, and the easiest modding path is the regular Steam copy.</p>
+            </div>
+          </article>
+
+          <article class="faqItem">
+            <button class="faqBtn" type="button" aria-expanded="false">
+              <span>Do I need a special or deluxe edition of Balatro?</span>
+              <span class="faqIcon">+</span>
+            </button>
+            <div class="faqAnswer">
+              <p>No. A standard Steam copy is enough. The important choice is the platform, not a premium edition tier.</p>
+            </div>
+          </article>
+
+          <article class="faqItem">
+            <button class="faqBtn" type="button" aria-expanded="false">
+              <span>Can I use Balatro Mod Manager with Xbox Game Pass?</span>
+              <span class="faqIcon">+</span>
+            </button>
+            <div class="faqAnswer">
+              <p>No. The project documentation says the Game Pass version is not supported, so treat Steam as the safer default if modding is part of your plan.</p>
+            </div>
+          </article>
+
+          <article class="faqItem">
+            <button class="faqBtn" type="button" aria-expanded="false">
+              <span>Is Balatro Mod Manager official?</span>
+              <span class="faqIcon">+</span>
+            </button>
+            <div class="faqAnswer">
+              <p>No. It is a third-party community project. That does not make it useless, but you should think of it as an unofficial tool and keep backups before large changes.</p>
+            </div>
+          </article>
+
+          <article class="faqItem">
+            <button class="faqBtn" type="button" aria-expanded="false">
+              <span>Can I still use balatrocalc if I never install mods?</span>
+              <span class="faqIcon">+</span>
+            </button>
+            <div class="faqAnswer">
+              <p>Yes. Our calculator, seed tools, and other planning utilities work independently from Balatro Mod Manager.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <div id="footer">
+        <div id="footerLinks">
+      <a href="/contact/" lang="en">Contact</a>
+          <a href="/">calculator</a>
+          <a href="/balatro-seeds">seeds</a>
+          <a href="/blog/">blog</a>
+          <a href="/about/">about</a>
+          <a href="/privacy-policy/">privacy</a>
+          <a href="/terms/">terms</a>
+        </div>
+        <div id="credits">Independent guide page. Not affiliated with LocalThunk, Playstack, or the Balatro Mod Manager maintainers.</div>
+      </div>
+    </div>
+  </div>
+
+  <script type="text/javascript" src="balatro-background.js"></script>
+  <script type="text/javascript" src="languageHandler.js"></script>
+  <script>
+    const platformMessages = {
+      "no-game": `
+        <div class="platformResultCard platformResultCard--good">
+          <h3>Start with the game, not the manager</h3>
+          <p>Buy Balatro first. If modding matters to you, the safest recommendation is the normal <strong>Steam</strong> version. After that, you can install Balatro Mod Manager as a separate desktop tool.</p>
+          <a class="platformInlineLink" href="https://store.steampowered.com/app/2379780/Balatro/" target="_blank" rel="noopener nofollow">Open Steam page</a>
+        </div>
+      `,
+      steam: `
+        <div class="platformResultCard platformResultCard--good">
+          <h3>You are on the right platform</h3>
+          <p>If you already own Balatro on Steam, you have the cleanest path. Launch the vanilla game once, then grab the manager from GitHub releases and start with a small test mod set.</p>
+          <a class="platformInlineLink" href="https://github.com/skyline69/balatro-mod-manager/releases" target="_blank" rel="noopener nofollow">Open releases</a>
+        </div>
+      `,
+      gamepass: `
+        <div class="platformResultCard platformResultCard--warn">
+          <h3>Game Pass is the blocker</h3>
+          <p>The project says the Game Pass version is not supported. If your main goal is modding, treat a Steam copy as the practical route instead of forcing the wrong platform.</p>
+        </div>
+      `,
+      console: `
+        <div class="platformResultCard platformResultCard--warn">
+          <h3>Console is not the normal target for desktop mod managers</h3>
+          <p>Balatro Mod Manager is meant for desktop installs. If you stay on console, use browser tools like the calculator and seed pages instead of expecting one-click mod installs.</p>
+          <a class="platformInlineLink" href="/" rel="noopener">Open Balatro Calculator</a>
+        </div>
+      `
+    };
+
+    const chooserButtons = Array.from(document.querySelectorAll("[data-platform]"));
+    const platformResult = document.getElementById("platformResult");
+
+    function renderPlatformMessage(platform) {
+      platformResult.innerHTML = platformMessages[platform] || "";
+      chooserButtons.forEach((button) => {
+        const isActive = button.dataset.platform === platform;
+        button.classList.toggle("platformBtn--active", isActive);
+        button.setAttribute("aria-selected", isActive ? "true" : "false");
+      });
+    }
+
+    chooserButtons.forEach((button) => {
+      button.addEventListener("click", () => renderPlatformMessage(button.dataset.platform));
+    });
+    renderPlatformMessage("no-game");
+
+    document.querySelectorAll(".faqBtn").forEach((button) => {
+      button.addEventListener("click", () => {
+        const answer = button.nextElementSibling;
+        const isOpen = button.getAttribute("aria-expanded") === "true";
+        button.setAttribute("aria-expanded", isOpen ? "false" : "true");
+        answer.classList.toggle("faqAnswer--open", !isOpen);
+      });
+    });
+  </script>
+
 </body>
 
 </html>

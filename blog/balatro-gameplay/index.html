@@ -31,6 +31,198 @@
     window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
     plausible.init();
   </script>
+  <style>
+    .gameplay-layout {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 110px 18px 42px;
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .toc-sidebar {
+      position: sticky;
+      top: 92px;
+      align-self: start;
+    }
+
+    .toc-card {
+      border-radius: 14px;
+      padding: 14px 12px;
+      background: rgba(7, 9, 10, 0.42);
+      border: 1px solid rgba(255, 215, 0, 0.28);
+      backdrop-filter: blur(2px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    .toc-kicker {
+      margin: 0;
+      color: #ffb347;
+      letter-spacing: 1px;
+      font-size: 14px;
+      text-transform: uppercase;
+    }
+
+    .toc-title {
+      margin: 4px 0 10px;
+      color: #ffd700;
+      font-size: 22px;
+      font-weight: normal;
+      letter-spacing: 0.8px;
+      line-height: 1.25;
+    }
+
+    .toc-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: calc(100dvh - 170px);
+      overflow: auto;
+      padding-right: 4px;
+    }
+
+    .toc-link {
+      display: block;
+      color: #c8d1dd;
+      text-decoration: none;
+      padding: 8px 9px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: rgba(20, 24, 27, 0.42);
+      transition: all 0.16s ease;
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
+    .toc-link:hover {
+      color: #ffffff;
+      border-color: rgba(255, 215, 0, 0.5);
+      transform: translateX(1px);
+    }
+
+    .toc-link.is-active {
+      color: #ffe8a3;
+      border-color: rgba(255, 215, 0, 0.72);
+      background: rgba(255, 215, 0, 0.13);
+      box-shadow: inset 0 0 0 1px rgba(255, 215, 0, 0.22);
+    }
+
+    .guide-article {
+      margin-top: 0;
+      padding: 18px 20px 20px;
+    }
+
+    .guide-header {
+      padding-bottom: 4px;
+      border-bottom: 1px solid rgba(255, 215, 0, 0.18);
+      margin-bottom: 6px;
+    }
+
+    .guide-badge {
+      margin: 0 0 8px;
+      display: inline-block;
+      border: 1px solid rgba(255, 179, 71, 0.45);
+      background: rgba(255, 179, 71, 0.12);
+      color: #ffcc85;
+      padding: 4px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      font-size: 12px;
+    }
+
+    .guide-section {
+      scroll-margin-top: 96px;
+      padding-top: 4px;
+      margin-top: 8px;
+    }
+
+    .guide-section h2 {
+      margin-top: 18px;
+    }
+
+    .guide-note {
+      border-radius: 10px;
+      background: rgba(0, 157, 255, 0.11);
+      border: 1px solid rgba(0, 157, 255, 0.3);
+      padding: 10px 12px;
+      color: #d9ecff;
+    }
+
+    .resource-table-wrap {
+      margin-top: 10px;
+      border-radius: 12px;
+      overflow: auto;
+      border: 1px solid rgba(255, 215, 0, 0.24);
+      background: rgba(0, 0, 0, 0.24);
+    }
+
+    .resource-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+    }
+
+    .resource-table th,
+    .resource-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 215, 0, 0.14);
+      color: #d3dbe7;
+      font-size: 15px;
+      line-height: 1.55;
+      vertical-align: top;
+    }
+
+    .resource-table th {
+      color: #ffe290;
+      background: rgba(255, 215, 0, 0.08);
+      letter-spacing: 0.4px;
+    }
+
+    .resource-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    @media (max-width: 1000px) {
+      .gameplay-layout {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        padding-top: 100px;
+      }
+
+      .toc-sidebar {
+        position: static;
+      }
+
+      .toc-card {
+        padding: 12px;
+      }
+
+      .toc-nav {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        max-height: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .guide-article {
+        padding: 14px 14px 16px;
+      }
+
+      .toc-title {
+        font-size: 20px;
+      }
+
+      .toc-link {
+        font-size: 14px;
+        padding: 7px 8px;
+      }
+    }
+  </style>
 </head>
 
 <body>
@@ -313,198 +505,6 @@
     }
   </script>
 
-  <style>
-    .gameplay-layout {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 110px 18px 42px;
-      display: grid;
-      grid-template-columns: 280px minmax(0, 1fr);
-      gap: 20px;
-      align-items: start;
-    }
-
-    .toc-sidebar {
-      position: sticky;
-      top: 92px;
-      align-self: start;
-    }
-
-    .toc-card {
-      border-radius: 14px;
-      padding: 14px 12px;
-      background: rgba(7, 9, 10, 0.42);
-      border: 1px solid rgba(255, 215, 0, 0.28);
-      backdrop-filter: blur(2px);
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
-    }
-
-    .toc-kicker {
-      margin: 0;
-      color: #ffb347;
-      letter-spacing: 1px;
-      font-size: 14px;
-      text-transform: uppercase;
-    }
-
-    .toc-title {
-      margin: 4px 0 10px;
-      color: #ffd700;
-      font-size: 22px;
-      font-weight: normal;
-      letter-spacing: 0.8px;
-      line-height: 1.25;
-    }
-
-    .toc-nav {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      max-height: calc(100dvh - 170px);
-      overflow: auto;
-      padding-right: 4px;
-    }
-
-    .toc-link {
-      display: block;
-      color: #c8d1dd;
-      text-decoration: none;
-      padding: 8px 9px;
-      border-radius: 8px;
-      border: 1px solid transparent;
-      background: rgba(20, 24, 27, 0.42);
-      transition: all 0.16s ease;
-      font-size: 15px;
-      line-height: 1.45;
-    }
-
-    .toc-link:hover {
-      color: #ffffff;
-      border-color: rgba(255, 215, 0, 0.5);
-      transform: translateX(1px);
-    }
-
-    .toc-link.is-active {
-      color: #ffe8a3;
-      border-color: rgba(255, 215, 0, 0.72);
-      background: rgba(255, 215, 0, 0.13);
-      box-shadow: inset 0 0 0 1px rgba(255, 215, 0, 0.22);
-    }
-
-    .guide-article {
-      margin-top: 0;
-      padding: 18px 20px 20px;
-    }
-
-    .guide-header {
-      padding-bottom: 4px;
-      border-bottom: 1px solid rgba(255, 215, 0, 0.18);
-      margin-bottom: 6px;
-    }
-
-    .guide-badge {
-      margin: 0 0 8px;
-      display: inline-block;
-      border: 1px solid rgba(255, 179, 71, 0.45);
-      background: rgba(255, 179, 71, 0.12);
-      color: #ffcc85;
-      padding: 4px 8px;
-      border-radius: 999px;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-      font-size: 12px;
-    }
-
-    .guide-section {
-      scroll-margin-top: 96px;
-      padding-top: 4px;
-      margin-top: 8px;
-    }
-
-    .guide-section h2 {
-      margin-top: 18px;
-    }
-
-    .guide-note {
-      border-radius: 10px;
-      background: rgba(0, 157, 255, 0.11);
-      border: 1px solid rgba(0, 157, 255, 0.3);
-      padding: 10px 12px;
-      color: #d9ecff;
-    }
-
-    .resource-table-wrap {
-      margin-top: 10px;
-      border-radius: 12px;
-      overflow: auto;
-      border: 1px solid rgba(255, 215, 0, 0.24);
-      background: rgba(0, 0, 0, 0.24);
-    }
-
-    .resource-table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 640px;
-    }
-
-    .resource-table th,
-    .resource-table td {
-      padding: 10px 12px;
-      text-align: left;
-      border-bottom: 1px solid rgba(255, 215, 0, 0.14);
-      color: #d3dbe7;
-      font-size: 15px;
-      line-height: 1.55;
-      vertical-align: top;
-    }
-
-    .resource-table th {
-      color: #ffe290;
-      background: rgba(255, 215, 0, 0.08);
-      letter-spacing: 0.4px;
-    }
-
-    .resource-table tbody tr:last-child td {
-      border-bottom: none;
-    }
-
-    @media (max-width: 1000px) {
-      .gameplay-layout {
-        grid-template-columns: 1fr;
-        gap: 14px;
-        padding-top: 100px;
-      }
-
-      .toc-sidebar {
-        position: static;
-      }
-
-      .toc-card {
-        padding: 12px;
-      }
-
-      .toc-nav {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        max-height: none;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .guide-article {
-        padding: 14px 14px 16px;
-      }
-
-      .toc-title {
-        font-size: 20px;
-      }
-
-      .toc-link {
-        font-size: 14px;
-        padding: 7px 8px;
-      }
-    }
-  </style>
 <footer class="siteTrustFooter" lang="en" aria-label="Site information">
   <nav aria-label="Site information links"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms</a></nav>
   <p>BalatroCalc is an unofficial fan tool, not affiliated with or endorsed by LocalThunk or Playstack. Balatro and related game assets belong to their respective rights holders.</p>

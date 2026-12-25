@@ -89,6 +89,377 @@
     window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
     plausible.init();
   </script>
+  <script>
+    // a shared seed opens straight into results, which fill the screen
+    if (new URLSearchParams(location.search).get('seed')) document.documentElement.classList.add('opens-seed');
+  </script>
+  <style>
+    /* Hold the analyzer's place until it renders, so the text below doesn't jump. */
+    body.seed-analyzer-page #root {
+      min-height: 540px;
+    }
+
+    .opens-seed body.seed-analyzer-page #root {
+      min-height: 100vh;
+    }
+
+    @media (max-width: 768px) {
+      body.seed-analyzer-page #root:empty {
+        min-height: 100vh;
+      }
+    }
+
+    #seedAnalyzerSeo {
+      position: relative;
+      z-index: 1;
+      padding: 28px 20px 84px;
+    }
+
+    #seedAnalyzerSeo::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: min(1180px, calc(100% - 40px));
+      height: 1px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.45), transparent);
+    }
+
+    .seedAnalyzerSeoWrap {
+      width: min(1080px, calc(100vw - var(--seed-blueprint-nav-width) - 72px));
+      max-width: none;
+      margin-left: calc(var(--seed-blueprint-nav-width) + 32px);
+      margin-right: 24px;
+      padding: 0 0 28px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .seedAnalyzerHeroCard {
+      background:
+        radial-gradient(circle at top right, rgba(255, 215, 0, 0.08), transparent 24%),
+        radial-gradient(circle at bottom left, rgba(0, 157, 255, 0.08), transparent 24%),
+        linear-gradient(180deg, rgba(7, 21, 17, 0.94), rgba(5, 14, 11, 0.82));
+      border-radius: 24px;
+      border-color: rgba(255, 215, 0, 0.18);
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      overflow: hidden;
+    }
+
+    .seedAnalyzerHeroLayout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.78fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .seedAnalyzerHeroMain {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .seedAnalyzerHeroRail {
+      display: grid;
+      gap: 12px;
+      padding: 16px 16px 14px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 215, 0, 0.16);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(0, 0, 0, 0.12));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    }
+
+    .seedAnalyzerHeroRailLabel {
+      color: #ffe38c;
+      font-family: 'm6x11Plus', monospace;
+      font-size: 13px;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+    }
+
+    .seedAnalyzerHeroChecklist {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .seedAnalyzerHeroChecklist li {
+      position: relative;
+      padding-left: 18px;
+      color: #d2dbd3;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .seedAnalyzerHeroChecklist li::before {
+      content: "";
+      position: absolute;
+      top: 8px;
+      left: 0;
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #ffd700;
+      box-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+    }
+
+    .seedAnalyzerHeroMiniNote {
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 215, 0, 0.12);
+      color: rgba(210, 219, 211, 0.82);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .seedAnalyzerHeroBadge,
+    .seedAnalyzerCompareTag {
+      display: inline-flex;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 215, 0, 0.1);
+      border: 1px solid rgba(255, 215, 0, 0.22);
+      color: #ffe38c;
+      font-size: 13px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .seedAnalyzerHeroBadge {
+      margin-bottom: 14px;
+    }
+
+    .seedAnalyzerActionRow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .seedAnalyzerAction {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 215, 0, 0.2);
+      background: rgba(11, 24, 19, 0.64);
+      color: #f6eab9;
+      text-decoration: none;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+
+    .seedAnalyzerAction--primary {
+      background: linear-gradient(180deg, rgba(74, 63, 16, 0.98), rgba(41, 34, 9, 0.98));
+      color: #ffe38c;
+      border-color: rgba(255, 215, 0, 0.4);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 249, 196, 0.08),
+        0 12px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    .seedAnalyzerAction:hover,
+    .seedAnalyzerCompareCard:hover {
+      transform: translateY(-2px);
+    }
+
+    .seedAnalyzerGrid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .seedAnalyzerLowerGrid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .seedAnalyzerSectionCard {
+      margin-top: 0;
+      padding: 18px 18px 16px;
+      border-radius: 22px;
+      background:
+        linear-gradient(180deg, rgba(8, 24, 19, 0.72), rgba(6, 15, 12, 0.58));
+      border: 1px solid rgba(255, 215, 0, 0.18);
+      backdrop-filter: blur(6px);
+      box-shadow:
+        0 18px 36px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    }
+
+    .seedAnalyzerFeatureList,
+    .seedAnalyzerTimeline {
+      display: grid;
+      gap: 14px;
+    }
+
+    .seedAnalyzerFeature,
+    .seedAnalyzerTimelineItem,
+    .seedAnalyzerCompareCard {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.02));
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02);
+    }
+
+    .seedAnalyzerFeatureStep {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, rgba(255, 215, 0, 0.16), rgba(255, 215, 0, 0.08));
+      border: 1px solid rgba(255, 215, 0, 0.22);
+      color: #ffd700;
+      font-size: 17px;
+      box-shadow: 0 8px 18px rgba(255, 215, 0, 0.08);
+    }
+
+    .seedAnalyzerFeature h3,
+    .seedAnalyzerTimelineItem h3,
+    .seedAnalyzerCompareCard h3 {
+      margin: 0 0 8px;
+      color: #fff0bc;
+      font-size: 18px;
+      font-weight: normal;
+    }
+
+    .seedAnalyzerFeature p,
+    .seedAnalyzerTimelineItem p,
+    .seedAnalyzerCompareCard p {
+      margin: 0;
+      color: #c8d3cf;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .seedAnalyzerCompare {
+      display: grid;
+      gap: 16px;
+    }
+
+    .seedAnalyzerCompareCard {
+      grid-template-columns: 1fr;
+    }
+
+    .seedAnalyzerFaqCard {
+      align-self: start;
+    }
+
+    .faqList {
+      display: grid;
+      gap: 14px;
+    }
+
+    .faqItem {
+      border-radius: 18px;
+      border: 1px solid rgba(255, 215, 0, 0.16);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(0, 0, 0, 0.08));
+      overflow: hidden;
+    }
+
+    .faqBtn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 18px;
+      background: transparent;
+      color: #fff2be;
+      border: 0;
+      font-family: 'm6x11Plus', monospace;
+      font-size: 16px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .faqIcon {
+      color: #ffd700;
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .faqAnswer {
+      display: none;
+      padding: 0 18px 18px;
+    }
+
+    .faqAnswer--open {
+      display: block;
+    }
+
+    .faqAnswer p {
+      margin: 0;
+      color: #cfdbd5;
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    @media (max-width: 1200px) {
+      .seedAnalyzerSeoWrap {
+        width: 100%;
+        margin: 0;
+        padding: 0 0 36px;
+      }
+    }
+
+    @media (max-width: 1080px) {
+      .seedAnalyzerHeroLayout,
+      .seedAnalyzerLowerGrid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 920px) {
+      .seedAnalyzerGrid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      #seedAnalyzerSeo {
+        padding: 18px 12px 64px;
+      }
+
+      .seedAnalyzerSeoWrap {
+        padding-bottom: 24px;
+      }
+
+      .seedAnalyzerSectionCard,
+      .seedAnalyzerHeroCard {
+        padding: 18px 18px 16px;
+      }
+
+      .seedAnalyzerActionRow {
+        flex-direction: column;
+      }
+
+      .seedAnalyzerAction {
+        width: 100%;
+      }
+
+      .seedAnalyzerHeroChecklist li,
+      .faqAnswer p,
+      .seedAnalyzerFeature p,
+      .seedAnalyzerTimelineItem p,
+      .seedAnalyzerCompareCard p {
+        font-size: 14px;
+      }
+    }
+  </style>
 </head>
 
 <body class="seed-analyzer-page">
@@ -517,358 +888,6 @@
     });
   </script>
 
-  <style>
-    #seedAnalyzerSeo {
-      position: relative;
-      z-index: 1;
-      padding: 28px 20px 84px;
-    }
-
-    #seedAnalyzerSeo::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 50%;
-      width: min(1180px, calc(100% - 40px));
-      height: 1px;
-      transform: translateX(-50%);
-      background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.45), transparent);
-    }
-
-    .seedAnalyzerSeoWrap {
-      width: min(1080px, calc(100vw - var(--seed-blueprint-nav-width) - 72px));
-      max-width: none;
-      margin-left: calc(var(--seed-blueprint-nav-width) + 32px);
-      margin-right: 24px;
-      padding: 0 0 28px;
-      display: grid;
-      gap: 20px;
-    }
-
-    .seedAnalyzerHeroCard {
-      background:
-        radial-gradient(circle at top right, rgba(255, 215, 0, 0.08), transparent 24%),
-        radial-gradient(circle at bottom left, rgba(0, 157, 255, 0.08), transparent 24%),
-        linear-gradient(180deg, rgba(7, 21, 17, 0.94), rgba(5, 14, 11, 0.82));
-      border-radius: 24px;
-      border-color: rgba(255, 215, 0, 0.18);
-      box-shadow:
-        0 18px 40px rgba(0, 0, 0, 0.2),
-        inset 0 1px 0 rgba(255, 255, 255, 0.04);
-      overflow: hidden;
-    }
-
-    .seedAnalyzerHeroLayout {
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.78fr);
-      gap: 20px;
-      align-items: stretch;
-    }
-
-    .seedAnalyzerHeroMain {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
-
-    .seedAnalyzerHeroRail {
-      display: grid;
-      gap: 12px;
-      padding: 16px 16px 14px;
-      border-radius: 18px;
-      border: 1px solid rgba(255, 215, 0, 0.16);
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(0, 0, 0, 0.12));
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
-    }
-
-    .seedAnalyzerHeroRailLabel {
-      color: #ffe38c;
-      font-family: 'm6x11Plus', monospace;
-      font-size: 13px;
-      letter-spacing: 0.7px;
-      text-transform: uppercase;
-    }
-
-    .seedAnalyzerHeroChecklist {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      display: grid;
-      gap: 10px;
-    }
-
-    .seedAnalyzerHeroChecklist li {
-      position: relative;
-      padding-left: 18px;
-      color: #d2dbd3;
-      font-size: 14px;
-      line-height: 1.6;
-    }
-
-    .seedAnalyzerHeroChecklist li::before {
-      content: "";
-      position: absolute;
-      top: 8px;
-      left: 0;
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-      background: #ffd700;
-      box-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
-    }
-
-    .seedAnalyzerHeroMiniNote {
-      padding-top: 14px;
-      border-top: 1px solid rgba(255, 215, 0, 0.12);
-      color: rgba(210, 219, 211, 0.82);
-      font-size: 13px;
-      line-height: 1.55;
-    }
-
-    .seedAnalyzerHeroBadge,
-    .seedAnalyzerCompareTag {
-      display: inline-flex;
-      padding: 8px 12px;
-      border-radius: 999px;
-      background: rgba(255, 215, 0, 0.1);
-      border: 1px solid rgba(255, 215, 0, 0.22);
-      color: #ffe38c;
-      font-size: 13px;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-    }
-
-    .seedAnalyzerHeroBadge {
-      margin-bottom: 14px;
-    }
-
-    .seedAnalyzerActionRow {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 18px;
-    }
-
-    .seedAnalyzerAction {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 44px;
-      padding: 11px 16px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 215, 0, 0.2);
-      background: rgba(11, 24, 19, 0.64);
-      color: #f6eab9;
-      text-decoration: none;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
-      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
-    }
-
-    .seedAnalyzerAction--primary {
-      background: linear-gradient(180deg, rgba(74, 63, 16, 0.98), rgba(41, 34, 9, 0.98));
-      color: #ffe38c;
-      border-color: rgba(255, 215, 0, 0.4);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 249, 196, 0.08),
-        0 12px 24px rgba(0, 0, 0, 0.12);
-    }
-
-    .seedAnalyzerAction:hover,
-    .seedAnalyzerCompareCard:hover {
-      transform: translateY(-2px);
-    }
-
-    .seedAnalyzerGrid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .seedAnalyzerLowerGrid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 18px;
-    }
-
-    .seedAnalyzerSectionCard {
-      margin-top: 0;
-      padding: 18px 18px 16px;
-      border-radius: 22px;
-      background:
-        linear-gradient(180deg, rgba(8, 24, 19, 0.72), rgba(6, 15, 12, 0.58));
-      border: 1px solid rgba(255, 215, 0, 0.18);
-      backdrop-filter: blur(6px);
-      box-shadow:
-        0 18px 36px rgba(0, 0, 0, 0.2),
-        inset 0 1px 0 rgba(255, 255, 255, 0.03);
-    }
-
-    .seedAnalyzerFeatureList,
-    .seedAnalyzerTimeline {
-      display: grid;
-      gap: 14px;
-    }
-
-    .seedAnalyzerFeature,
-    .seedAnalyzerTimelineItem,
-    .seedAnalyzerCompareCard {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 12px;
-      padding: 14px;
-      border-radius: 18px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.02));
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02);
-    }
-
-    .seedAnalyzerFeatureStep {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: linear-gradient(180deg, rgba(255, 215, 0, 0.16), rgba(255, 215, 0, 0.08));
-      border: 1px solid rgba(255, 215, 0, 0.22);
-      color: #ffd700;
-      font-size: 17px;
-      box-shadow: 0 8px 18px rgba(255, 215, 0, 0.08);
-    }
-
-    .seedAnalyzerFeature h3,
-    .seedAnalyzerTimelineItem h3,
-    .seedAnalyzerCompareCard h3 {
-      margin: 0 0 8px;
-      color: #fff0bc;
-      font-size: 18px;
-      font-weight: normal;
-    }
-
-    .seedAnalyzerFeature p,
-    .seedAnalyzerTimelineItem p,
-    .seedAnalyzerCompareCard p {
-      margin: 0;
-      color: #c8d3cf;
-      font-size: 14px;
-      line-height: 1.7;
-    }
-
-    .seedAnalyzerCompare {
-      display: grid;
-      gap: 16px;
-    }
-
-    .seedAnalyzerCompareCard {
-      grid-template-columns: 1fr;
-    }
-
-    .seedAnalyzerFaqCard {
-      align-self: start;
-    }
-
-    .faqList {
-      display: grid;
-      gap: 14px;
-    }
-
-    .faqItem {
-      border-radius: 18px;
-      border: 1px solid rgba(255, 215, 0, 0.16);
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(0, 0, 0, 0.08));
-      overflow: hidden;
-    }
-
-    .faqBtn {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 16px 18px;
-      background: transparent;
-      color: #fff2be;
-      border: 0;
-      font-family: 'm6x11Plus', monospace;
-      font-size: 16px;
-      text-align: left;
-      cursor: pointer;
-    }
-
-    .faqIcon {
-      color: #ffd700;
-      font-size: 22px;
-      line-height: 1;
-    }
-
-    .faqAnswer {
-      display: none;
-      padding: 0 18px 18px;
-    }
-
-    .faqAnswer--open {
-      display: block;
-    }
-
-    .faqAnswer p {
-      margin: 0;
-      color: #cfdbd5;
-      font-size: 15px;
-      line-height: 1.75;
-    }
-
-    @media (max-width: 1200px) {
-      .seedAnalyzerSeoWrap {
-        width: 100%;
-        margin: 0;
-        padding: 0 0 36px;
-      }
-    }
-
-    @media (max-width: 1080px) {
-      .seedAnalyzerHeroLayout,
-      .seedAnalyzerLowerGrid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 920px) {
-      .seedAnalyzerGrid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 640px) {
-      #seedAnalyzerSeo {
-        padding: 18px 12px 64px;
-      }
-
-      .seedAnalyzerSeoWrap {
-        padding-bottom: 24px;
-      }
-
-      .seedAnalyzerSectionCard,
-      .seedAnalyzerHeroCard {
-        padding: 18px 18px 16px;
-      }
-
-      .seedAnalyzerActionRow {
-        flex-direction: column;
-      }
-
-      .seedAnalyzerAction {
-        width: 100%;
-      }
-
-      .seedAnalyzerHeroChecklist li,
-      .faqAnswer p,
-      .seedAnalyzerFeature p,
-      .seedAnalyzerTimelineItem p,
-      .seedAnalyzerCompareCard p {
-        font-size: 14px;
-      }
-    }
-  </style>
 <footer class="siteTrustFooter" lang="en" aria-label="Site information">
   <nav aria-label="Site information links"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms</a></nav>
   <p>BalatroCalc is an unofficial fan tool, not affiliated with or endorsed by LocalThunk or Playstack. Balatro and related game assets belong to their respective rights holders.</p>

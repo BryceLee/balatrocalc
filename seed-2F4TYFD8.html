@@ -20,6 +20,215 @@
     window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
     plausible.init();
   </script>
+  <style>
+    .seed-detail-hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      padding: 24px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid rgba(255, 215, 0, 0.25);
+      margin-bottom: 24px;
+    }
+
+    .seed-detail-hero h2 {
+      margin: 0 0 8px;
+      color: #ffd700;
+      font-family: 'm6x11Plus', monospace;
+      font-size: 26px;
+    }
+
+    .seed-detail-hero p {
+      margin: 0;
+      color: #bfc7d5;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .seed-hero-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .seed-hero-actions code {
+      color: #ffd700;
+      font-family: 'm6x11Plus', monospace;
+      font-weight: bold;
+      font-size: 20px;
+      background: rgba(255, 215, 0, 0.1);
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 215, 0, 0.2);
+    }
+
+    .detailsBtn {
+      background: linear-gradient(135deg, #ffb347 0%, #ff7a00 100%);
+      border: none;
+      border-radius: 6px;
+      color: #1f1f1f;
+      padding: 6px 12px;
+      font-family: 'm6x11Plus', monospace;
+      font-size: 14px;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .detailsBtn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .seed-detail-section {
+      margin-bottom: 24px;
+      padding: 20px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 215, 0, 0.2);
+    }
+
+    .seed-detail-section h3 {
+      margin: 0 0 12px;
+      color: #ffd700;
+      font-family: 'm6x11Plus', monospace;
+      font-size: 20px;
+    }
+
+    .seed-guide h4 {
+      color: #ffd700;
+      font-family: 'm6x11Plus', monospace;
+      font-size: 16px;
+      margin: 18px 0 8px;
+    }
+
+    .seed-guide p,
+    .seed-guide li {
+      color: #bfc7d5;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .seed-guide ul {
+      margin: 10px 0 0 18px;
+    }
+
+    .seed-spotlight-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+    }
+
+    .seed-card-tile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 10px;
+      border: 1px solid rgba(255, 215, 0, 0.2);
+    }
+
+    .seed-card-tile span {
+      color: #bfc7d5;
+      font-size: 13px;
+    }
+
+    .seed-spotlight-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .seed-badge {
+      color: #ffd700;
+      border: 1px solid rgba(255, 215, 0, 0.35);
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      background: rgba(0, 0, 0, 0.25);
+    }
+
+    .joker-img-container {
+      flex-shrink: 0;
+      width: 71px;
+      height: 95px;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .joker-sprite {
+      width: 71px;
+      height: 95px;
+      background: url('assets/Jokers.png');
+      image-rendering: pixelated;
+      background-size: 710px 1520px;
+    }
+
+    .blueprint-joker {
+      background-position: 0px -285px;
+    }
+
+    .dna-joker {
+      background-position: -355px -950px;
+    }
+
+    .yorick-joker {
+      background-position: -355px -760px;
+    }
+
+    .brainstorm-joker {
+      background-position: -497px -665px;
+    }
+
+    .mime-joker {
+      background-position: -284px -95px;
+    }
+
+    .baron-joker {
+      background-position: -426px -1140px;
+    }
+
+    .seance-joker {
+      background-position: 0px -1140px;
+    }
+
+    .sixth-sense-joker {
+      background-position: -568px -950px;
+    }
+
+    .showman-joker {
+      background-position: -426px -475px;
+    }
+
+    .troubadour-joker {
+      background-position: 0px -190px;
+    }
+
+    .turtle-bean-joker {
+      background-position: -284px -1235px;
+    }
+
+    @media (max-width: 700px) {
+      .seed-detail-hero {
+        flex-direction: column;
+      }
+
+      .seed-hero-actions {
+        width: 100%;
+      }
+
+      .seed-card-tile {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
 </head>
 
 <body>
@@ -237,215 +446,6 @@
 
   <script type="text/javascript" src="balatro-background.js"></script>
 
-  <style>
-    .seed-detail-hero {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 24px;
-      padding: 24px;
-      border-radius: 14px;
-      background: rgba(0, 0, 0, 0.32);
-      border: 1px solid rgba(255, 215, 0, 0.25);
-      margin-bottom: 24px;
-    }
-
-    .seed-detail-hero h2 {
-      margin: 0 0 8px;
-      color: #ffd700;
-      font-family: 'm6x11Plus', monospace;
-      font-size: 26px;
-    }
-
-    .seed-detail-hero p {
-      margin: 0;
-      color: #bfc7d5;
-      font-size: 15px;
-      line-height: 1.6;
-    }
-
-    .seed-hero-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      align-items: flex-start;
-    }
-
-    .seed-hero-actions code {
-      color: #ffd700;
-      font-family: 'm6x11Plus', monospace;
-      font-weight: bold;
-      font-size: 20px;
-      background: rgba(255, 215, 0, 0.1);
-      padding: 8px 12px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 215, 0, 0.2);
-    }
-
-    .detailsBtn {
-      background: linear-gradient(135deg, #ffb347 0%, #ff7a00 100%);
-      border: none;
-      border-radius: 6px;
-      color: #1f1f1f;
-      padding: 6px 12px;
-      font-family: 'm6x11Plus', monospace;
-      font-size: 14px;
-      text-decoration: none;
-      cursor: pointer;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .detailsBtn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
-    }
-
-    .seed-detail-section {
-      margin-bottom: 24px;
-      padding: 20px;
-      border-radius: 12px;
-      background: rgba(0, 0, 0, 0.3);
-      border: 1px solid rgba(255, 215, 0, 0.2);
-    }
-
-    .seed-detail-section h3 {
-      margin: 0 0 12px;
-      color: #ffd700;
-      font-family: 'm6x11Plus', monospace;
-      font-size: 20px;
-    }
-
-    .seed-guide h4 {
-      color: #ffd700;
-      font-family: 'm6x11Plus', monospace;
-      font-size: 16px;
-      margin: 18px 0 8px;
-    }
-
-    .seed-guide p,
-    .seed-guide li {
-      color: #bfc7d5;
-      font-size: 15px;
-      line-height: 1.7;
-    }
-
-    .seed-guide ul {
-      margin: 10px 0 0 18px;
-    }
-
-    .seed-spotlight-cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 12px;
-    }
-
-    .seed-card-tile {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px;
-      background: rgba(0, 0, 0, 0.3);
-      border-radius: 10px;
-      border: 1px solid rgba(255, 215, 0, 0.2);
-    }
-
-    .seed-card-tile span {
-      color: #bfc7d5;
-      font-size: 13px;
-    }
-
-    .seed-spotlight-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .seed-badge {
-      color: #ffd700;
-      border: 1px solid rgba(255, 215, 0, 0.35);
-      padding: 4px 8px;
-      border-radius: 8px;
-      font-size: 12px;
-      background: rgba(0, 0, 0, 0.25);
-    }
-
-    .joker-img-container {
-      flex-shrink: 0;
-      width: 71px;
-      height: 95px;
-      border-radius: 6px;
-      overflow: hidden;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-    }
-
-    .joker-sprite {
-      width: 71px;
-      height: 95px;
-      background: url('assets/Jokers.png');
-      image-rendering: pixelated;
-      background-size: 710px 1520px;
-    }
-
-    .blueprint-joker {
-      background-position: 0px -285px;
-    }
-
-    .dna-joker {
-      background-position: -355px -950px;
-    }
-
-    .yorick-joker {
-      background-position: -355px -760px;
-    }
-
-    .brainstorm-joker {
-      background-position: -497px -665px;
-    }
-
-    .mime-joker {
-      background-position: -284px -95px;
-    }
-
-    .baron-joker {
-      background-position: -426px -1140px;
-    }
-
-    .seance-joker {
-      background-position: 0px -1140px;
-    }
-
-    .sixth-sense-joker {
-      background-position: -568px -950px;
-    }
-
-    .showman-joker {
-      background-position: -426px -475px;
-    }
-
-    .troubadour-joker {
-      background-position: 0px -190px;
-    }
-
-    .turtle-bean-joker {
-      background-position: -284px -1235px;
-    }
-
-    @media (max-width: 700px) {
-      .seed-detail-hero {
-        flex-direction: column;
-      }
-
-      .seed-hero-actions {
-        width: 100%;
-      }
-
-      .seed-card-tile {
-        flex-direction: column;
-        text-align: center;
-      }
-    }
-  </style>
 <footer class="siteTrustFooter" lang="en" aria-label="Site information">
   <nav aria-label="Site information links"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms</a></nav>
   <p>BalatroCalc is an unofficial fan tool, not affiliated with or endorsed by LocalThunk or Playstack. Balatro and related game assets belong to their respective rights holders.</p>

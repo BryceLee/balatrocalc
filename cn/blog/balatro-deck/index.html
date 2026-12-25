@@ -32,6 +32,150 @@
     window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
     plausible.init();
   </script>
+  <style>
+    .deck-page-wrap {
+      max-width: 1420px;
+      padding-top: 120px;
+      padding-bottom: 42px;
+    }
+
+    .deck-card-wrap {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 215, 0, 0.28);
+      overflow: hidden;
+    }
+
+    .deck-table-scroller {
+      overflow-x: auto;
+      border: 1px solid rgba(148, 170, 178, 0.25);
+      border-radius: 8px;
+    }
+
+    .deck-table {
+      width: 100%;
+      min-width: 960px;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .deck-table th,
+    .deck-table td {
+      border: 1px solid rgba(148, 170, 178, 0.3);
+      padding: 10px 12px;
+      vertical-align: middle;
+      background: rgba(58, 68, 73, 0.72);
+    }
+
+    .deck-table th {
+      background: rgba(1, 10, 16, 0.95);
+      color: #e8edf4;
+      font-size: 38px;
+      font-weight: normal;
+      text-transform: none;
+      letter-spacing: 0.4px;
+    }
+
+    .col-nr {
+      width: 60px;
+      text-align: center;
+    }
+
+    .col-deck {
+      width: 150px;
+      text-align: left;
+    }
+
+    .col-desc {
+      width: 470px;
+    }
+
+    .col-unlock {
+      width: 360px;
+    }
+
+    .cell-nr {
+      text-align: center;
+      font-size: 38px;
+      color: #ecf0f6;
+    }
+
+    .deck-cell-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .deck-sprite {
+      width: 71px;
+      height: 95px;
+      border-radius: 8px;
+      background-image: url('images/Enhancers.png');
+      background-repeat: no-repeat;
+      background-size: 497px 475px;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+      image-rendering: pixelated;
+      display: inline-block;
+    }
+
+    .deck-name {
+      font-size: 42px;
+      color: #ffd700;
+      line-height: 1.2;
+      text-transform: none;
+    }
+
+    .deck-name-zh {
+      font-size: 34px;
+      color: #d8dee7;
+      line-height: 1.2;
+    }
+
+    .cell-desc,
+    .cell-unlock {
+      font-size: 38px;
+      line-height: 1.55;
+      color: #e3e8ef;
+    }
+
+    .desc-zh {
+      margin-top: 6px;
+      color: #cad4e2;
+    }
+
+    .up {
+      color: #ff5454;
+    }
+
+    .down {
+      color: #76b0ff;
+    }
+
+    .gold {
+      color: #ffac33;
+    }
+
+    @media (max-width: 900px) {
+      .deck-page-wrap {
+        padding-top: 108px;
+      }
+
+      .deck-table {
+        min-width: 840px;
+      }
+
+      .deck-table th,
+      .deck-table td,
+      .cell-desc,
+      .cell-unlock,
+      .deck-name,
+      .deck-name-zh,
+      .cell-nr {
+        font-size: 26px;
+      }
+    }
+  </style>
 </head>
 
 <body>
@@ -337,150 +481,6 @@
 
   <script type="text/javascript" src="balatro-background.js"></script>
 
-  <style>
-    .deck-page-wrap {
-      max-width: 1420px;
-      padding-top: 120px;
-      padding-bottom: 42px;
-    }
-
-    .deck-card-wrap {
-      background: rgba(0, 0, 0, 0.3);
-      border: 1px solid rgba(255, 215, 0, 0.28);
-      overflow: hidden;
-    }
-
-    .deck-table-scroller {
-      overflow-x: auto;
-      border: 1px solid rgba(148, 170, 178, 0.25);
-      border-radius: 8px;
-    }
-
-    .deck-table {
-      width: 100%;
-      min-width: 960px;
-      border-collapse: collapse;
-      table-layout: fixed;
-    }
-
-    .deck-table th,
-    .deck-table td {
-      border: 1px solid rgba(148, 170, 178, 0.3);
-      padding: 10px 12px;
-      vertical-align: middle;
-      background: rgba(58, 68, 73, 0.72);
-    }
-
-    .deck-table th {
-      background: rgba(1, 10, 16, 0.95);
-      color: #e8edf4;
-      font-size: 38px;
-      font-weight: normal;
-      text-transform: none;
-      letter-spacing: 0.4px;
-    }
-
-    .col-nr {
-      width: 60px;
-      text-align: center;
-    }
-
-    .col-deck {
-      width: 150px;
-      text-align: left;
-    }
-
-    .col-desc {
-      width: 470px;
-    }
-
-    .col-unlock {
-      width: 360px;
-    }
-
-    .cell-nr {
-      text-align: center;
-      font-size: 38px;
-      color: #ecf0f6;
-    }
-
-    .deck-cell-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 6px;
-    }
-
-    .deck-sprite {
-      width: 71px;
-      height: 95px;
-      border-radius: 8px;
-      background-image: url('images/Enhancers.png');
-      background-repeat: no-repeat;
-      background-size: 497px 475px;
-      border: 2px solid rgba(255, 255, 255, 0.45);
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
-      image-rendering: pixelated;
-      display: inline-block;
-    }
-
-    .deck-name {
-      font-size: 42px;
-      color: #ffd700;
-      line-height: 1.2;
-      text-transform: none;
-    }
-
-    .deck-name-zh {
-      font-size: 34px;
-      color: #d8dee7;
-      line-height: 1.2;
-    }
-
-    .cell-desc,
-    .cell-unlock {
-      font-size: 38px;
-      line-height: 1.55;
-      color: #e3e8ef;
-    }
-
-    .desc-zh {
-      margin-top: 6px;
-      color: #cad4e2;
-    }
-
-    .up {
-      color: #ff5454;
-    }
-
-    .down {
-      color: #76b0ff;
-    }
-
-    .gold {
-      color: #ffac33;
-    }
-
-    @media (max-width: 900px) {
-      .deck-page-wrap {
-        padding-top: 108px;
-      }
-
-      .deck-table {
-        min-width: 840px;
-      }
-
-      .deck-table th,
-      .deck-table td,
-      .cell-desc,
-      .cell-unlock,
-      .deck-name,
-      .deck-name-zh,
-      .cell-nr {
-        font-size: 26px;
-      }
-    }
-  </style>
 <footer class="siteTrustFooter" lang="en" aria-label="Site information">
   <nav aria-label="Site information links"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms</a></nav>
   <p>BalatroCalc is an unofficial fan tool, not affiliated with or endorsed by LocalThunk or Playstack. Balatro and related game assets belong to their respective rights holders.</p>

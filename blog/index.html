@@ -23,6 +23,56 @@
     window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
     plausible.init();
   </script>
+  <style>
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .blog-card {
+      display: block;
+      padding: 16px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+      color: #d8dee7;
+      text-decoration: none;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .blog-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 215, 0, 0.7);
+    }
+
+    .blog-card h3 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      color: #ffd700;
+      font-weight: normal;
+      text-transform: none;
+    }
+
+    .blog-card p {
+      margin: 0 0 10px;
+      font-size: 16px;
+      line-height: 1.55;
+      color: #c9d2df;
+    }
+
+    .blog-path {
+      display: inline-block;
+      font-size: 14px;
+      color: #ffb347;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 179, 71, 0.35);
+      padding: 5px 8px;
+      border-radius: 8px;
+    }
+  </style>
 </head>
 
 <body>
@@ -155,56 +205,6 @@
   <script type="text/javascript" src="balatro-background.js"></script>
   <script type="text/javascript" src="languageHandler.js"></script>
 
-  <style>
-    .blog-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 14px;
-      margin-top: 8px;
-    }
-
-    .blog-card {
-      display: block;
-      padding: 16px;
-      border-radius: 12px;
-      background: rgba(0, 0, 0, 0.28);
-      border: 1px solid rgba(255, 215, 0, 0.3);
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
-      color: #d8dee7;
-      text-decoration: none;
-      transition: transform 0.16s ease, border-color 0.16s ease;
-    }
-
-    .blog-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(255, 215, 0, 0.7);
-    }
-
-    .blog-card h3 {
-      margin: 0 0 8px;
-      font-size: 22px;
-      color: #ffd700;
-      font-weight: normal;
-      text-transform: none;
-    }
-
-    .blog-card p {
-      margin: 0 0 10px;
-      font-size: 16px;
-      line-height: 1.55;
-      color: #c9d2df;
-    }
-
-    .blog-path {
-      display: inline-block;
-      font-size: 14px;
-      color: #ffb347;
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(255, 179, 71, 0.35);
-      padding: 5px 8px;
-      border-radius: 8px;
-    }
-  </style>
 <footer class="siteTrustFooter" lang="en" aria-label="Site information">
   <nav aria-label="Site information links"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms</a></nav>
   <p>BalatroCalc is an unofficial fan tool, not affiliated with or endorsed by LocalThunk or Playstack. Balatro and related game assets belong to their respective rights holders.</p>

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { test } from 'node:test';
 
@@ -51,4 +51,15 @@ test('touch and reduced-motion backgrounds stay static; desktop animation can re
   context.document.hidden = true;
   bg.updateAnimationState();
   assert.equal(stopped, 2);
+});
+
+test('page styles load before the content they lay out', () => {
+  const root = new URL('../', import.meta.url);
+  const skip = /^(node_modules|blueprint|blueprint-dist|balatrolator-module|solitaire|admin)\//;
+  const pages = readdirSync(root, { recursive: true }).filter(file => file.endsWith('.html') && !skip.test(file) && !file.startsWith('.'));
+  assert.ok(pages.length > 100);
+  for (const page of pages) {
+    const html = readFileSync(new URL(page, root), 'utf8');
+    assert.doesNotMatch(html.slice(html.indexOf('<body')), /<style[\s>]/, `${page} should keep <style> in <head>, or the page jumps when it arrives`);
+  }
 });

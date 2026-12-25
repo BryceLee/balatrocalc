@@ -62,6 +62,8 @@ export interface InitialState {
     }
 }
 
+let pendingAnalysis: ReturnType<typeof setTimeout> | undefined;
+
 const initialState: InitialState = {
     immolateState: {
         seed: '',
@@ -362,7 +364,10 @@ export const useCardStore = create(
                         setHasSettingsChanged: (hasSettingsChanged: boolean) => set((prev: InitialState) => {
                             prev.applicationState.hasSettingsChanged = hasSettingsChanged
                         }, undefined, 'Global/SetHasSettingsChanged'),
-                        analyzeSeed: () => set((prev: InitialState) => {
+                        analyzeSeed: () => {
+                            // Let the click that asked for it paint first, and work once for several quick changes
+                            clearTimeout(pendingAnalysis);
+                            pendingAnalysis = setTimeout(() => set((prev: InitialState) => {
                             const analyzeState = get().immolateState;
                             const buys = get().shoppingState.buys;
                             const sells = get().shoppingState.sells;
@@ -383,7 +388,8 @@ export const useCardStore = create(
                             }
                             prev.applicationState.analyzedResults = analyzeSeed(analyzeState, options);
                             prev.applicationState.hasSettingsChanged = false; // Reset flag after analyzing
-                        }, undefined, 'Global/AnalyzeSeed'),
+                        }, undefined, 'Global/AnalyzeSeed'), 100);
+                        },
                         lockCard: (cardId: string, card: any) => set((prev: InitialState) => {
                             prev.lockState.lockedCards[cardId] = card;
                             prev.applicationState.hasSettingsChanged = true;
@@ -436,6 +442,7 @@ export const useCardStore = create(
                             return prev;
                         }, undefined, 'Cards/ClearLockedCards'),
                         reset: () => {
+                            clearTimeout(pendingAnalysis);
                             clearImmolateStateFromUrl();
                             const viewMode = get().applicationState.viewMode;
                             set({
