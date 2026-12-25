@@ -544,7 +544,9 @@ function bigNumberWithCommas(num, whole = false) {
     return `${Math.floor(num[0] * 10000) / 10000}e${num[1]}`;
   }
 
-  const x = num[0] * (10 ** num[1]);
+  let x = num[0] * (10 ** num[1]);
+  // 9.2 * 10 ** 2 is 919.9999999999999: don't lose a point to that.
+  if(Math.abs(x - Math.round(x)) <= 1e-13 * Math.abs(x)) x = Math.round(x);
   if((Math.floor(x * 10000) / 10000) % 1 !== 0) {
     if(whole) {
       return Math.floor(x).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");

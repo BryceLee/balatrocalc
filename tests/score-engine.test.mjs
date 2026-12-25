@@ -303,3 +303,14 @@ test('joker sell values follow the edition prices of the game', () => {
     assert.equal(sell(5, { polychrome: true }), 5);
   }
 });
+
+test('scores are not shown one point low because of floating point', () => {
+  const source = read('manageWorkers.js');
+  const { show } = vm.runInNewContext(`${source.slice(source.indexOf('function bigNumberWithCommas'))}\n;({ show: bigNumberWithCommas })`);
+  assert.equal(show([9.2, 2], true), '920');
+  assert.equal(show([9.199, 2], true), '919');
+  for (let n = 1; n < 20000; n += 1) {
+    const exponent = Math.floor(Math.log10(n));
+    assert.equal(show([n / 10 ** exponent, exponent], true).replace(/,/g, ''), String(n));
+  }
+});

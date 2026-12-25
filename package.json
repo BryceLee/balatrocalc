@@ -1,7 +1,7 @@
 {
   "private": true,
   "scripts": {
-    "test:seo": "node --test tests/seo-routing.test.mjs tests/calculator-performance.test.mjs tests/localized-ui.test.mjs",
+    "test:seo": "node --test tests/seo-routing.test.mjs tests/calculator-performance.test.mjs tests/localized-ui.test.mjs tests/joker-pages.test.mjs",
     "test:ai-video": "node --experimental-sqlite --experimental-vm-modules --test tests/ai-video.test.mjs",
     "video:dev": "CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV=false wrangler pages dev . --ip 127.0.0.1 --port 8791 --compatibility-date 2026-10-08 --d1 DB --r2 AI_VIDEO_BUCKET --binding ADMIN_ALLOWED_EMAILS=admin@example.test --binding ADMIN_PASS=local-preview-only --binding AI_VIDEO_ENABLED=false",
     "video:db:local": "wrangler d1 execute DB --config wrangler.video-local.jsonc --local --file docs/ai-video-d1.sql",
