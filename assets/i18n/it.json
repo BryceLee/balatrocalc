@@ -130,7 +130,7 @@
       "j_brainstorm": {
         "name": "Raccolta di idee",
         "text": [
-          "Copia l",
+          "Copia l'abilità",
           "del {C:attention}Jolly{} più a sinistra"
         ],
         "en_name": "Brainstorm"
@@ -243,7 +243,7 @@
       "j_certificate": {
         "name": "Certificato",
         "text": [
-          "All",
+          "All'inizio del round,",
           "aggiungi una {C:attention}carta",
           "{C:attention}giocata{} casuale con un",
           "{C:attention}Sigillo{} casuale alla tua mano"
@@ -261,7 +261,7 @@
       "j_chicot": {
         "name": "Chicot",
         "text": [
-          "Disattiva l",
+          "Disattiva l'effetto di",
           "ogni {C:attention}buio boss"
         ],
         "en_name": "Chicot"
@@ -366,7 +366,7 @@
           "carte potenziate",
           "{C:inactive}(Attualmente {C:attention}#2#{C:inactive})"
         ],
-        "en_name": "Driver"
+        "en_name": "Driver's License"
       },
       "j_droll": {
         "name": "Jolly divertente",
@@ -638,7 +638,7 @@
         "en_name": "Ice Cream"
       },
       "j_idol": {
-        "name": "L",
+        "name": "L'idolo",
         "text": [
           "Ogni {C:attention}#2#",
           "di {V:1}#3#{} che giochi dà",
@@ -693,7 +693,7 @@
         "name": "Luchador",
         "text": [
           "Vendi questa carta per",
-          "disattivare l",
+          "disattivare l'attuale",
           "{C:attention}buio boss{}"
         ],
         "en_name": "Luchador"
@@ -759,7 +759,7 @@
         "text": [
           "Guadagni {C:money}$#1#{} se la mano",
           "giocata attiva",
-          "l"
+          "l'abilità del {C:attention}buio boss{}."
         ],
         "en_name": "Matador"
       },
@@ -857,7 +857,7 @@
         "en_name": "Oops! All 6s"
       },
       "j_order": {
-        "name": "L",
+        "name": "L'ordine",
         "text": [
           "{X:mult,C:white} X#1# {} Molt se la mano",
           "giocata include",
@@ -941,7 +941,7 @@
         "en_name": "Reserved Parking"
       },
       "j_ride_the_bus": {
-        "name": "Giro sull",
+        "name": "Giro sull'autobus",
         "text": [
           "Questo Jolly ottiene {C:mult}+#1#{} Molt",
           "per ogni mano {C:attention}consecutiva{}",
@@ -1147,10 +1147,10 @@
         "en_name": "Square Joker"
       },
       "j_steel_joker": {
-        "name": "Jolly d",
+        "name": "Jolly d'acciaio",
         "text": [
           "Dà {X:mult,C:white} X#1# {} Molt",
-          "per ogni {C:attention}carta d",
+          "per ogni {C:attention}carta d'acciaio",
           "nel tuo {C:attention}mazzo completo",
           "{C:inactive}(Attualmente {X:mult,C:white} X#2# {C:inactive} Molt)"
         ],
@@ -1408,14 +1408,14 @@
         ]
       },
       "bl_eye": {
-        "name": "L",
+        "name": "L'occhio",
         "text": [
           "Niente tipi di mani",
           "ripetuti in questo round"
         ]
       },
       "bl_final_acorn": {
-        "name": "Ghianda d",
+        "name": "Ghianda d'ambra",
         "text": [
           "Gira e mischia",
           "tutti i Jolly"
@@ -1477,7 +1477,7 @@
         ]
       },
       "bl_hook": {
-        "name": "L",
+        "name": "L'uncino",
         "text": [
           "Scarta 2 carte",
           "casuali per mano giocata"
@@ -1511,7 +1511,7 @@
         ]
       },
       "bl_needle": {
-        "name": "L",
+        "name": "L'ago",
         "text": [
           "Giochi solo 1 mano"
         ]
@@ -1568,7 +1568,7 @@
         ]
       },
       "bl_water": {
-        "name": "L",
+        "name": "L'acqua",
         "text": [
           "Inizi con",
           "0 scarti"
@@ -1794,7 +1794,7 @@
         ]
       },
       "m_steel": {
-        "name": "Carta d",
+        "name": "Carta d'acciaio",
         "text": [
           "{X:mult,C:white} X#1# {} Molt",
           "mentre questa carta",
@@ -1843,7 +1843,7 @@
         ]
       },
       "c_emperor": {
-        "name": "L",
+        "name": "L'imperatore",
         "text": [
           "Crea fino a {C:attention}#1#",
           "{C:tarot}Tarocchi{} casuali",
@@ -1851,7 +1851,7 @@
         ]
       },
       "c_empress": {
-        "name": "L",
+        "name": "L'imperatrice",
         "text": [
           "Potenzia {C:attention}#1#",
           "carte selezionate a",
@@ -1861,14 +1861,14 @@
       "c_fool": {
         "name": "Il matto",
         "text": [
-          "Crea l",
+          "Crea l'ultima",
           "carta {C:planet}Pianeta{} o {C:tarot}Tarocco{}",
           "che hai usato in questa sessione",
           "Escluso {s:0.8,C:tarot}Il matto{s:0.8}"
         ]
       },
       "c_hanged_man": {
-        "name": "L",
+        "name": "L'appeso",
         "text": [
           "Distrugge fino a",
           "{C:attention}#1#{} carte selezionate"
@@ -1883,7 +1883,7 @@
         ]
       },
       "c_hermit": {
-        "name": "L",
+        "name": "L'eremita",
         "text": [
           "Raddoppia i soldi",
           "{C:inactive}(Massimo {C:money}$#1#{C:inactive})"
@@ -1982,7 +1982,7 @@
         "name": "La ruota della fortuna",
         "text": [
           "{C:green}#1# probabilità su #2#{} di applicare",
-          "un",
+          "un'edizione {C:dark_edition}foil{}, {C:dark_edition}olografica{} o",
           "{C:dark_edition}policroma{}",
           "a un {C:attention}Jolly{} casuale"
         ]
@@ -2234,7 +2234,7 @@
       "c_talisman": {
         "name": "Talismano",
         "text": [
-          "Applica un {C:attention}Sigillo d",
+          "Applica un {C:attention}Sigillo d'oro{}",
           "a {C:attention}1{} carta",
           "selezionata nella tua mano"
         ]
@@ -2327,7 +2327,7 @@
         "text": [
           "Le {C:attention}carte da gioco{} nel negozio",
           "possono avere un {C:enhanced}potenziamento{},",
-          "un"
+          "un'{C:dark_edition}edizione{} e/o un {C:attention}Sigillo{}"
         ]
       },
       "v_liquidation": {

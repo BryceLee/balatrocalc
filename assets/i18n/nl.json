@@ -366,7 +366,7 @@
           "verbeterde kaarten heeft",
           "{C:inactive}(Nu {C:attention}#2#{C:inactive})"
         ],
-        "en_name": "Driver"
+        "en_name": "Driver's License"
       },
       "j_droll": {
         "name": "Grappige Joker",
@@ -848,7 +848,7 @@
         "en_name": "Onyx Agate"
       },
       "j_oops": {
-        "name": "Oeps! Allemaal 6",
+        "name": "Oeps! Allemaal 6'en",
         "text": [
           "Verdubbelt alle {C:attention}vermelde",
           "{C:green,E:1,S:1.1}mogelijkheden",
@@ -2283,7 +2283,7 @@
         ]
       },
       "v_directors_cut": {
-        "name": "Director",
+        "name": "Director's Cut",
         "text": [
           "Ververs blind van een baas",
           "{C:attention}1{} keer per ante opnieuw,",

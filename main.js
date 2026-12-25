@@ -193,7 +193,7 @@ function incrementLevel(inc, handIndex) {
   if (hand.level < 0) hand.level = 0;
   hand.mult = Math.max(1, hand.s_mult + (hand.level - 1) * hand.l_mult);
   hand.chips = Math.max(0, hand.s_chips + (hand.level - 1) * hand.l_chips);
-  div.children[2].innerText = 'lvl.' + hand.level;
+  div.children[2].innerText = uiText('lvl.') + hand.level;
   div.children[2].style.backgroundColor = hand.level === 1 ? handColors[0] : handColors[((Math.ceil(Math.abs(hand.level) / 6) * 6 + hand.level + 4) % 6) + 1];
   div.children[4].children[0].innerText = numberWithCommas(hand.chips);
   div.children[4].children[1].innerText = numberWithCommas(hand.mult);
@@ -300,7 +300,7 @@ function selectAll(div) {
 function addLvlText(handIndex) {
   const hand = hands[handIndex];
   const div = document.getElementById(hand.id);
-  div.children[2].innerText = 'lvl.' + hand.level;
+  div.children[2].innerText = uiText('lvl.') + hand.level;
 }
 
 const jokerValueHTML = document.getElementById('jokerVal');
@@ -408,10 +408,10 @@ for (let i = 0; i < hands.length; i++) {
   hands[i].played = 0;
   hands[i].playedThisRound = 0;
   handLevels.innerHTML += `<div class="handLevel" id="${hands[i].id}">
-    <span class="lvlBtn" title="played this round" onclick="togglePlayed(${i})">&nbsp;</span>
+    <span class="lvlBtn" title="${uiText('played this round')}" onclick="togglePlayed(${i})">&nbsp;</span>
     <div style="float: left;">&nbsp;#<span contenteditable="true" class="handCount" onfocus="selectAll(this)" oninput="setPlayed(${i})">0</span></div>
-    <span contenteditable="true" class="handLvl" onfocus="removeLvlText(${i})" onblur="addLvlText(${i})" oninput="setLevel(${i})">lvl.1</span>
-    <span class="handName">${hands[i].name}</span>
+    <span contenteditable="true" class="handLvl" onfocus="removeLvlText(${i})" onblur="addLvlText(${i})" oninput="setLevel(${i})">${uiText('lvl.')}1</span>
+    <span class="handName">${uiText(hands[i].name)}</span>
     <span class="levelStat">
       <span class="levelStatB">${hands[i].chips}</span>X<span class="levelStatR">${hands[i].mult}</span>
     </span>
@@ -422,7 +422,7 @@ for (let i = 0; i < hands.length; i++) {
     <span class="lvlBtn" onclick="incrementPlanet( 0, ${i})">0</span>
     <span class="lvlBtn" onclick="incrementPlanet( 1, ${i})">+</span>
     <span contenteditable="true" class="handLvl" oninput="setPlanet(${i})" onfocus="selectAll(this)">0</span>
-    <div style="display: flex;"><div style="color: #cef; width: 100%;">${hands[i].planet}</div><div style="width: 100%;">${hands[i].name}</div></dpv>
+    <div style="display: flex;"><div style="color: #cef; width: 100%;">${uiText(hands[i].planet)}</div><div style="width: 100%;">${uiText(hands[i].name)}</div></dpv>
   </div>`;
 }
 
@@ -1035,7 +1035,7 @@ function modifyJoker(id) {
   const type = playfieldJokers[modifyingJoker].type;
   if (jokerTexts[type[0]][type[1]][2]) {
     modifyingJokerValueDiv.style.display = 'inline-block';
-    modifyingJokerValTxt.innerText = jokerTexts[type[0]][type[1]][2];
+    modifyingJokerValTxt.innerText = uiText(jokerTexts[type[0]][type[1]][2]);
   }
   else {
     modifyingJokerValueDiv.style.display = 'none';

@@ -406,14 +406,14 @@ function workerMessage(msg) {
 
       if(tmpBestHighHand[0] === tmpBestLowHand[0] && tmpBestHighHand[1] === tmpBestLowHand[1]) {
         bestPlayScoreDiv.innerHTML = chipIcon + bigNumberWithCommas(tmpBestHighHand, true);
-        bestPlayNameDiv.innerHTML = hands[tmpTypeOfHand].name + `<span class="nameLvl" style="color: ${hands[tmpTypeOfHand].level === 1 ? handColors[0] : handColors[((Math.ceil(Math.abs(hands[tmpTypeOfHand].level)/6)*6+hands[tmpTypeOfHand].level+4)%6)+1]}"> lvl.${hands[tmpTypeOfHand].level}</span>`;
+        bestPlayNameDiv.innerHTML = uiText(hands[tmpTypeOfHand].name) + `<span class="nameLvl" style="color: ${hands[tmpTypeOfHand].level === 1 ? handColors[0] : handColors[((Math.ceil(Math.abs(hands[tmpTypeOfHand].level)/6)*6+hands[tmpTypeOfHand].level+4)%6)+1]}"> ${uiText('lvl.')}${hands[tmpTypeOfHand].level}</span>`;
         scoreChipsDiv.innerText = numberWithCommas(tmpBestLowHand[2]);
         scoreMultDiv.innerText = bigNumberWithCommas(tmpBestLowHand[3]);
       }
       else {
         bestPlayScoreDiv.innerHTML = bigNumberWithCommas(tmpBestLowHand, true) + ' &lt;' + chipIcon + '&lt; ' + bigNumberWithCommas(tmpBestHighHand, true);
-        bestPlayScoreDiv.innerHTML += `<br><span class="EV">Long-term EV</span> ${bigNumberWithCommas(tmpMeanScore, true)}<br><span class="EV">Short-term EV</span> ${bigNumberWithCommas(tmpMedianScore, true)}<br>`;
-        bestPlayNameDiv.innerHTML = hands[tmpTypeOfHand].name + `<span class="nameLvl" style="color: ${hands[tmpTypeOfHand].level === 1 ? handColors[0] : handColors[((Math.ceil(Math.abs(hands[tmpTypeOfHand].level)/6)*6+hands[tmpTypeOfHand].level+4)%6)+1]}"> lvl.${hands[tmpTypeOfHand].level}</span>`;
+        bestPlayScoreDiv.innerHTML += `<br><span class="EV">${uiText('Long-term EV')}</span> ${bigNumberWithCommas(tmpMeanScore, true)}<br><span class="EV">${uiText('Short-term EV')}</span> ${bigNumberWithCommas(tmpMedianScore, true)}<br>`;
+        bestPlayNameDiv.innerHTML = uiText(hands[tmpTypeOfHand].name) + `<span class="nameLvl" style="color: ${hands[tmpTypeOfHand].level === 1 ? handColors[0] : handColors[((Math.ceil(Math.abs(hands[tmpTypeOfHand].level)/6)*6+hands[tmpTypeOfHand].level+4)%6)+1]}"> ${uiText('lvl.')}${hands[tmpTypeOfHand].level}</span>`;
         scoreChipsDiv.innerText = '>' + numberWithCommas(tmpBestLowHand[2]);
         scoreMultDiv.innerText = '>' + bigNumberWithCommas(tmpBestLowHand[3]);
       }

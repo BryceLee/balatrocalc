@@ -301,7 +301,7 @@ class Hand {
   breakdownPlusChips(cards, chips, modifier = false) {
     this.breakdown.push({
       cards: cards,
-      description: `${chipc}+${chips}${endc} Chips`,
+      description: `${chipc}+${chips}${endc} ${uiText('Chips')}`,
       chips: this.chips,
       mult: this.mult,
       modifier
@@ -311,7 +311,7 @@ class Hand {
   breakdownPlusMult(cards, mult, modifier = false) {
     this.breakdown.push({
       cards: cards,
-      description: `${multc}+${mult}${endc} Mult`,
+      description: `${multc}+${mult}${endc} ${uiText('Mult')}`,
       chips: this.chips,
       mult: this.mult,
       modifier
@@ -321,7 +321,7 @@ class Hand {
   breakdownTimesMult(cards, mult, modifier = false) {
     this.breakdown.push({
       cards: cards,
-      description: `${prodc}${mult}${endc} Mult`,
+      description: `${prodc}${mult}${endc} ${uiText('Mult')}`,
       chips: this.chips,
       mult: this.mult,
       modifier
@@ -821,7 +821,7 @@ class Hand {
         else {
           this.breakdown.push({
             cards: [card],
-            description: `Lucky?`,
+            description: uiText('Lucky?'),
             chips: this.chips,
             mult: this.mult,
             modifier: true
@@ -955,7 +955,7 @@ class Hand {
                   else if(this.bd) {
                     this.breakdown.push({
                       cards: [card, joker],
-                      description: `${probc}${1 * this.chanceMultiplier} in 2${endc} ${prodc}1.5${endc}`,
+                      description: `${probc}${uiText('{a} in {b}', { a: 1 * this.chanceMultiplier, b: 2 })}${endc} ${prodc}1.5${endc}`,
                       chips: this.chips,
                       mult: this.mult
                     });
@@ -997,7 +997,7 @@ class Hand {
             if(this.bd) {
               this.breakdown.push({
                 cards: [card, joker],
-                description: `gain ${chipc}+5${endc} Chips`,
+                description: `${uiText('gain')} ${chipc}+5${endc} ${uiText('Chips')}`,
                 chips: this.chips,
                 mult: this.mult
               });
@@ -1081,7 +1081,7 @@ class Hand {
             if(this.bd) {
               this.breakdown.push({
                 cards: [card, joker],
-                description: `gain ${chipc}+5${endc} Chips`,
+                description: `${uiText('gain')} ${chipc}+5${endc} ${uiText('Chips')}`,
                 chips: this.chips,
                 mult: this.mult
               });
@@ -1114,7 +1114,7 @@ class Hand {
             if(this.bd) {
               this.breakdown.push({
                 cards: [card, joker],
-                description: `gain ${chipc}+5${endc} Chips`,
+                description: `${uiText('gain')} ${chipc}+5${endc} ${uiText('Chips')}`,
                 chips: this.chips,
                 mult: this.mult
               });
@@ -1130,7 +1130,7 @@ class Hand {
         if(this.bd) {
           this.breakdown.push({
             cards: [card],
-            description: 'Retrigger',
+            description: uiText('Retrigger'),
             chips: this.chips,
             mult: this.mult,
             retrigger: true
@@ -1150,7 +1150,7 @@ class Hand {
               if(this.bd) {
                 this.breakdown.push({
                   cards: [card, joker],
-                  description: 'Retrigger',
+                  description: uiText('Retrigger'),
                   chips: this.chips,
                   mult: this.mult,
                   retrigger: true
@@ -1166,7 +1166,7 @@ class Hand {
               if(this.bd) {
                 this.breakdown.push({
                   cards: [card, joker],
-                  description: 'Retrigger',
+                  description: uiText('Retrigger'),
                   chips: this.chips,
                   mult: this.mult,
                   retrigger: true
@@ -1182,14 +1182,14 @@ class Hand {
               if(this.bd) {
                 this.breakdown.push({
                   cards: [card, joker],
-                  description: 'Retrigger',
+                  description: uiText('Retrigger'),
                   chips: this.chips,
                   mult: this.mult,
                   retrigger: true
                 });
                 this.breakdown.push({
                   cards: [card, joker],
-                  description: 'Retrigger',
+                  description: uiText('Retrigger'),
                   chips: this.chips,
                   mult: this.mult,
                   retrigger: true
@@ -1206,7 +1206,7 @@ class Hand {
               if(this.bd) {
                 this.breakdown.push({
                   cards: [card, joker],
-                  description: 'Retrigger',
+                  description: uiText('Retrigger'),
                   chips: this.chips,
                   mult: this.mult,
                   retrigger: true
@@ -1221,7 +1221,7 @@ class Hand {
             if(this.bd) {
               this.breakdown.push({
                 cards: [card, joker],
-                description: 'Retrigger',
+                description: uiText('Retrigger'),
                 chips: this.chips,
                 mult: this.mult,
                 retrigger: true
@@ -1246,7 +1246,7 @@ class Hand {
       if(this.bd) {
         this.inHandBreakdown.push({
           cards: [card],
-          description: `${prodc}1.5${endc} Mult`,
+          description: `${prodc}1.5${endc} ${uiText('Mult')}`,
           chips: this.compiledInHandTimesMult,
           mult: this.compiledInHandPlusMult
         });
@@ -1265,7 +1265,7 @@ class Hand {
             if(this.bd) {
               this.inHandBreakdown.push({
                 cards: [card, joker],
-                description: `${multc}+${2 * (card[RANK] === ACE ? 11 : Math.min(10, card[RANK] + 2))}${endc} Mult`,
+                description: `${multc}+${2 * (card[RANK] === ACE ? 11 : Math.min(10, card[RANK] + 2))}${endc} ${uiText('Mult')}`,
                 chips: this.compiledInHandTimesMult,
                 mult: this.compiledInHandPlusMult
               });
@@ -1280,7 +1280,7 @@ class Hand {
             if(this.bd) {
               this.inHandBreakdown.push({
                 cards: [card, joker],
-                description: `${multc}+13${endc} Mult`,
+                description: `${multc}+13${endc} ${uiText('Mult')}`,
                 chips: this.compiledInHandTimesMult,
                 mult: this.compiledInHandPlusMult
               });
@@ -1296,7 +1296,7 @@ class Hand {
             if(this.bd) {
               this.inHandBreakdown.push({
                 cards: [card, joker],
-                description: `${prodc}1.5${endc} Mult`,
+                description: `${prodc}1.5${endc} ${uiText('Mult')}`,
                 chips: this.compiledInHandTimesMult,
                 mult: this.compiledInHandPlusMult
               });
@@ -1312,7 +1312,7 @@ class Hand {
         if(this.bd) {
           this.inHandBreakdown.push({
             cards: [card],
-            description: 'Retrigger',
+            description: uiText('Retrigger'),
             chips: this.compiledInHandTimesMult,
             mult: this.compiledInHandPlusMult,
             retrigger: true
@@ -1330,7 +1330,7 @@ class Hand {
             if(this.bd) {
               this.inHandBreakdown.push({
                 cards: [card, joker],
-                description: 'Retrigger',
+                description: uiText('Retrigger'),
                 chips: this.compiledInHandTimesMult,
                 mult: this.compiledInHandPlusMult,
                 retrigger: true
@@ -1869,7 +1869,7 @@ class Hand {
     if(this.bd) {
       this.breakdown.push({
         cards: this.involvedCards,
-        description: hands[this.typeOfHand].name,
+        description: uiText(hands[this.typeOfHand].name),
         chips: this.chips,
         mult: this.mult,
         newCard: true
@@ -1883,7 +1883,7 @@ class Hand {
       if(this.bd) {
         this.breakdown.push({
           cards: this.involvedCards,
-          description: 'The Flint',
+          description: uiText('The Flint'),
           chips: this.chips,
           mult: this.mult
         });
@@ -2062,7 +2062,10 @@ class Hand {
         if(this.bd) {
           this.breakdown.push({
             cards: [card],
-            description: card[ENHANCEMENT] === STONE ? 'Stone' : `${rankNames[card[RANK]]} of ${card[ENHANCEMENT] === WILD ? 'Wild' : suitNames[card[SUIT]]}`,
+            description: card[ENHANCEMENT] === STONE ? uiText('Stone') : uiText('{rank} of {suit}', {
+              rank: uiText(rankNames[card[RANK]]),
+              suit: card[ENHANCEMENT] === WILD ? uiText('Wild') : suitText(card[SUIT])
+            }),
             chips: this.chips,
             mult: this.mult,
             newCard: true
@@ -2104,7 +2107,7 @@ class Hand {
       if(this.bd) {
         this.breakdown.push({
           cards: [],
-          description: `Observatory: ${prodc}${1.5 ** ObservatoryScore}${endc} Mult`,
+          description: `${uiText('Observatory')}: ${prodc}${1.5 ** ObservatoryScore}${endc} ${uiText('Mult')}`,
           chips: this.chips,
           mult: this.mult
         });
@@ -2122,7 +2125,7 @@ class Hand {
       if(this.bd) {
         this.breakdown.push({
           cards: [],
-          description: `Plasma Deck`,
+          description: uiText('Plasma Deck'),
           chips: normalizeBig(this.mult),//this.mult[0] * (10 ** this.mult[1]),
           mult: this.mult
         });

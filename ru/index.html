@@ -87,18 +87,18 @@
   <canvas id="backgroundCanvas"></canvas>
   <div id="titleBar">
     <h1>balatrocalc</h1>
-    <span class="subtitle">balatro calculator</span>
+    <span class="subtitle">калькулятор Balatro</span>
   </div>
   <nav id="topNav">
-    <a href="/ru/" class="nav-link">calculator</a>
-    <a href="/balatro-hand-levels" class="nav-link">hand levels</a>
-    <a href="/ru/balatro-seeds" class="nav-link">seeds</a>
-    <a href="/blog/" class="nav-link">blog</a>
-    <a href="/balatro-mod-manager" class="nav-link nav-link--proper-case">Balatro Mod Manager</a>
-    <a href="/balatro-save-editor" class="nav-link nav-link--proper-case">Balatro Save Editor</a>
-    <a href="/solitaire/" class="nav-link nav-link--proper-case">Solitaire</a>
-    <a href="/support" class="nav-link">support</a>
-    <a href="/feedback/" class="nav-link nav-link--feedback">feedback</a>
+    <a href="/ru/" class="nav-link">калькулятор</a>
+    <a href="/balatro-hand-levels" class="nav-link">уровни рук</a>
+    <a href="/ru/balatro-seeds" class="nav-link">сиды</a>
+    <a href="/blog/" class="nav-link">блог</a>
+    <a href="/balatro-mod-manager" class="nav-link nav-link--proper-case">Менеджер модов</a>
+    <a href="/balatro-save-editor" class="nav-link nav-link--proper-case">Редактор сохранений</a>
+    <a href="/solitaire/" class="nav-link nav-link--proper-case">Пасьянс</a>
+    <a href="/support" class="nav-link">поддержка</a>
+    <a href="/feedback/" class="nav-link nav-link--feedback">отзывы</a>
     <div class="language-switcher">
       <select id="langSelect" onchange="switchLanguage()">
         <!-- I18N_LANG_OPTIONS_START -->
@@ -142,26 +142,26 @@
     <div id="containerLeft">
       <div class="toggleArea modulePromptArea" style="margin-bottom: 1em">
         <button id="openBalatrolatorModuleBtn" type="button" class="version2PromptBtn">
-          <span class="version2PromptBtn__kicker">new</span>
-          <span class="version2PromptBtn__text">Calculator not meeting your needs? Try version 2.</span>
+          <span class="version2PromptBtn__kicker">новое</span>
+          <span class="version2PromptBtn__text">Не хватает возможностей? Попробуйте версию 2.</span>
         </button>
       </div>
       <div class="toggleArea" style="margin-bottom: 1em">
         <div id="toggleJoker" class="handLevel">
           <span id="toggleJokerBtn" class="lvlBtn" onclick="toggleJoker()">X</span>
-          <span id="ui_optimize_jokers" class="handName">Optimize Jokers (slow)</span>
+          <span id="ui_optimize_jokers" class="handName">Подобрать джокеров (медленно)</span>
         </div>
       </div>
       <div class="toggleArea" style="margin-bottom: 1em">
         <div id="toggleCard" class="handLevel">
           <span id="toggleCardBtn" class="lvlBtn" onclick="toggleCard()">X</span>
-          <span id="ui_optimize_hand" class="handName">Optimize Hand (slow)</span>
+          <span id="ui_optimize_hand" class="handName">Подобрать руку (медленно)</span>
         </div>
       </div>
       <div id="jokerArea"></div>
       <span class='limitText'><span id='jokerLimit'>0</span>/7</span><br>
       <div id="scoreOfPlay" style="font-size: 2em">
-        <div id="bestPlayName">High Card<span class="nameLvl"> lvl.1</span></div>
+        <div id="bestPlayName">Старшая карта<span class="nameLvl"> ур.1</span></div>
         <div id="bestPlayScore"><span class="chipIcon"></span>5</div>
         <div id="bestPlayScoreX" class="levelStat" style="position: static; margin: auto; margin-top: 0.125em;">
           <span id="scoreChips" class="levelStatB">5</span>X<span id="scoreMult" class="levelStatR">1</span>
@@ -173,39 +173,39 @@
       <div class="toggleArea" style="margin-bottom: 1em">
         <div id="toggleMinimize" class="handLevel">
           <span id="toggleMinimizeBtn" class="lvlBtn" onclick="toggleMinimize();">&nbsp;</span>
-          <span id="ui_minimize_score" class="handName">Minimize Score</span>
+          <span id="ui_minimize_score" class="handName">Минимизировать счёт</span>
         </div>
         <div id="toggleTheFlint" class="handLevel">
           <span id="toggleTheFintBtn" class="lvlBtn" onclick="toggleTheFlint()">&nbsp;</span>
-          <span class="handName">The Flint</span>
+          <span class="handName">Кремень</span>
         </div>
         <div id="toggleTheEye" class="handLevel">
           <span id="toggleTheEyeBtn" class="lvlBtn" onclick="toggleTheEye()">&nbsp;</span>
-          <span class="handName">Can't play checked hands (The Eye)</span>
+          <span class="handName">Глаз: без отмеченных рук</span>
         </div>
         <div id="togglePlasma" class="handLevel">
           <span id="togglePlasmaBtn" class="lvlBtn" onclick="togglePlasma()">&nbsp;</span>
-          <span class="handName">Plasma Deck</span>
+          <span class="handName">Плазменная колода</span>
         </div>
         <div id="toggleObservatory" class="handLevel">
           <span id="toggleObservatoryBtn" class="lvlBtn" onclick="toggleObservatory()">&nbsp;</span>
-          <span class="handName">Observatory</span>
+          <span class="handName">Обсерватория</span>
         </div>
         <div id="consumables" style="display: none"></div>
       </div>
       <!-- <a href="https://discord.gg/ARHq4BbyjY"><img src="assets/Discord-Logo-Color.svg" style="height: 48px; position: relative"></a> -->
-      <button id="ui_play_hand" type="button" class="resetBtn" onClick="playHand()">Play hand</button>
-      <button id="ui_clear_hand" type="button" class="resetBtn" onClick="clearHand()">Clear hand</button>
-      <button type="button" class="resetBtn" onClick="resetHand()" style="display: none;">Reset</button>
+      <button id="ui_play_hand" type="button" class="resetBtn" onClick="playHand()">Играть руку</button>
+      <button id="ui_clear_hand" type="button" class="resetBtn" onClick="clearHand()">Очистить руку</button>
+      <button type="button" class="resetBtn" onClick="resetHand()" style="display: none;">Сбросить</button>
     </div>
     <div id="containerRight">
       <div class="menuBtns">
-        <span class="menuBtn" id="JokersBtn">Jokers</span><span class="menuBtn" id="CardsBtn">Cards</span><span
-          class="menuBtn" id="HandsBtn">Hands</span><span class="menuBtn" id="BreakdownBtn">Breakdown</span><span
-          class="menuBtn" id="ModifyJokerBtn" style="display: none;">Edit</span>
+        <span class="menuBtn" id="JokersBtn">Джокеры</span><span class="menuBtn" id="CardsBtn">Карты</span><span
+          class="menuBtn" id="HandsBtn">Руки</span><span class="menuBtn" id="BreakdownBtn">Разбор</span><span
+          class="menuBtn" id="ModifyJokerBtn" style="display: none;">Изменить</span>
       </div>
       <div id="Jokers">
-        <h2 style="display: none;">Joker Configuration</h2>
+        <h2 style="display: none;">Настройка джокеров</h2>
         <div style="text-align: center;">
           <div id="jokerCount" class="handLevel"
             style="display: inline-block; width: auto; margin: 0.2em; min-width: 0">
@@ -213,7 +213,7 @@
             <span class="lvlBtn" onclick="incrementJokerCount( 0)">1</span>
             <span class="lvlBtn" onclick="incrementJokerCount( 1)">+</span>
             <span id="lbl_joker_count"
-              style="display: block; float: left; margin-left: 0.7em; margin-right:0.5em;margin-top: 0.125em;">Count</span>
+              style="display: block; float: left; margin-left: 0.7em; margin-right:0.5em;margin-top: 0.125em;">Количество</span>
             <span contenteditable="true" id="jokerCnt" class="handLvl"
               style="width: auto; padding-left: 0.25em; padding-right: 0.25em; min-width: 2.5em;"
               oninput="setJokerCount()" onfocus="selectAll(this)">1</span>
@@ -226,7 +226,7 @@
             <span class="lvlBtn" onclick="incrementJokerValue( 0)">0</span>
             <span class="lvlBtn" onclick="incrementJokerValue( 1)">+</span>
             <span id="lbl_joker_value"
-              style="display: block; float: left; margin-left: 0.7em; margin-right:0.5em;margin-top: 0.125em;">Value</span>
+              style="display: block; float: left; margin-left: 0.7em; margin-right:0.5em;margin-top: 0.125em;">Значение</span>
             <span contenteditable="true" id="jokerVal" class="handLvl"
               style="width: auto; padding-left: 0.25em; padding-right: 0.25em; min-width: 2.5em;"
               oninput="setJokerValue()" onfocus="selectAll(this)">0</span>
@@ -236,8 +236,8 @@
           <div id="jokerSearch" class="handLevel"
             style="display: inline-block; width: auto; margin: 0.2em; min-width: 0">
             <span id="lbl_joker_search"
-              style="display: block; float: left; margin-left: 0.7em; margin-right:0.5em;margin-top: 0.125em;">Search</span>
-            <input id="SearchVal" class="handLvl" type="text" oninput="searchJoker()" placeholder="Joker Name"
+              style="display: block; float: left; margin-left: 0.7em; margin-right:0.5em;margin-top: 0.125em;">Поиск</span>
+            <input id="SearchVal" class="handLvl" type="text" oninput="searchJoker()" placeholder="Имя джокера"
               style="width: auto; padding-left: 0.25em; padding-right: 0.25em; min-width: 2.5em;">
           </div>
         </div>
@@ -247,48 +247,41 @@
               style="background: url(assets/Editions.png) -71px 0, url(assets/Enhancers.png) -71px 0px"
               onclick="jtoggleCardModifier('foil')" onmousemove='hoverCard(event)' onmouseout='noHoverCard(event)'>
             </div>
-            <span class="tooltiptext"><span class="desc"><span class="descContent"><span
-                    style="color: #009dff">+50</span> Chips</span></span><span class="modifierName"><span
-                  class="descContent">Foil</span></span></span>
+            <span class="tooltiptext"><span class="desc"><span class="descContent"><span style="color: #009dff">+50</span> шт. фишек</span></span><span class="modifierName"><span class="descContent">Фольговый</span></span></span>
           </div>
           <div class="tooltip">
             <div class="jmodifierCard"
               style="background: url(assets/Editions.png) -142px 0, url(assets/Enhancers.png) -71px 0px"
               onclick="jtoggleCardModifier('holographic')" onmousemove='hoverCard(event)'
               onmouseout='noHoverCard(event)'></div>
-            <span class="tooltiptext"><span class="desc"><span class="descContent"><span
-                    style="color: #ff4d40">+10</span> Mult</span></span><span class="modifierName"><span
-                  class="descContent">Holographic</span></span></span>
+            <span class="tooltiptext"><span class="desc"><span class="descContent"><span style="color: #ff4d40">+10</span> множ.</span></span><span class="modifierName"><span class="descContent">Голографический</span></span></span>
           </div>
           <div class="tooltip">
             <div class="jmodifierCard"
               style="background: url(assets/Editions.png) -213px 0, url(assets/Enhancers.png) -71px 0px"
               onclick="jtoggleCardModifier('polychrome')" onmousemove='hoverCard(event)'
               onmouseout='noHoverCard(event)'></div>
-            <span class="tooltiptext"><span class="desc"><span class="descContent"><span
-                    style="color: #fff; background-color: #ff4d40; border-left: solid; border: solid; border-color: #ff4d40; border-width: 0px 2px 1px 2px; padding-left: 1px; border-radius: 3px;">X1.5</span>
-                  Mult</span></span><span class="modifierName"><span class="descContent">Polychrome</span></span></span>
+            <span class="tooltiptext"><span class="desc"><span class="descContent"><span style="color: #fff; background-color: #ff4d40; border: solid #ff4d40; border-width: 0 2px 1px; border-radius: 3px;">X1.5</span> множ.</span></span><span class="modifierName"><span class="descContent">Полихромный</span></span></span>
           </div>
           <div class="tooltip">
             <div class="jmodifierCard"
               style="background: url(assets/Editions.png) 71px 0, url(assets/Enhancers.png) -71px 0px"
               onclick="jtoggleCardModifier('disabled')" onmousemove='hoverCard(event)' onmouseout='noHoverCard(event)'>
             </div>
-            <span class="tooltiptext"><span class="desc"><span class="descContent">Does not trigger</span></span><span
-                class="modifierName"><span class="descContent">Disabled</span></span></span>
+            <span class="tooltiptext"><span class="desc"><span class="descContent">Не срабатывает</span></span><span class="modifierName"><span class="descContent">Отключено</span></span></span>
           </div>
         </div>
         <div id="jokers" style="text-align: center"></div>
       </div>
       <div id="Cards">
-        <h2 style="display: none;">Card Selection</h2>
+        <h2 style="display: none;">Выбор карт</h2>
         <div style="text-align: center;">
           <div id="cardCount" class="handLevel" style="display: inline-block; width: auto; margin: 0.2em; min-width: 0">
             <span class="lvlBtn" onclick="incrementCardCount(-1)">-</span>
             <span class="lvlBtn" onclick="incrementCardCount( 0)">1</span>
             <span class="lvlBtn" onclick="incrementCardCount( 1)">+</span>
             <span id="lbl_cards_count"
-              style="display: block; float: left; margin-left: 0.7em; margin-right:0.5em;margin-top: 0.125em;">Count</span>
+              style="display: block; float: left; margin-left: 0.7em; margin-right:0.5em;margin-top: 0.125em;">Количество</span>
             <span contenteditable="true" id="cardCnt" class="handLvl"
               style="width: auto; padding-left: 0.25em; padding-right: 0.25em; min-width: 2.5em;"
               oninput="setCardCount()" onfocus="selectAll(this)">1</span>
@@ -299,141 +292,109 @@
             <div class="modifierCard"
               style="background: url(assets/Editions.png) -71px 0, url(assets/Enhancers.png) -71px 0px"
               onclick="toggleCardModifier('foil')" onmousemove='hoverCard(event)' onmouseout='noHoverCard(event)'></div>
-            <span class="tooltiptext"><span class="desc"><span class="descContent"><span
-                    style="color: #009dff">+50</span> Chips</span></span><span class="modifierName"><span
-                  class="descContent">Foil</span></span></span>
+            <span class="tooltiptext"><span class="desc"><span class="descContent"><span style="color: #009dff">+50</span> шт. фишек</span></span><span class="modifierName"><span class="descContent">Фольговый</span></span></span>
           </div>
           <div class="tooltip">
             <div class="modifierCard"
               style="background: url(assets/Editions.png) -142px 0, url(assets/Enhancers.png) -71px 0px"
               onclick="toggleCardModifier('holographic')" onmousemove='hoverCard(event)'
               onmouseout='noHoverCard(event)'></div>
-            <span class="tooltiptext"><span class="desc"><span class="descContent"><span
-                    style="color: #ff4d40">+10</span> Mult</span></span><span class="modifierName"><span
-                  class="descContent">Holographic</span></span></span>
+            <span class="tooltiptext"><span class="desc"><span class="descContent"><span style="color: #ff4d40">+10</span> множ.</span></span><span class="modifierName"><span class="descContent">Голографический</span></span></span>
           </div>
           <div class="tooltip">
             <div class="modifierCard"
               style="background: url(assets/Editions.png) -213px 0, url(assets/Enhancers.png) -71px 0px"
               onclick="toggleCardModifier('polychrome')" onmousemove='hoverCard(event)' onmouseout='noHoverCard(event)'>
             </div>
-            <span class="tooltiptext"><span class="desc"><span class="descContent"><span
-                    style="color: #fff; background-color: #ff4d40; border-left: solid; border: solid; border-color: #ff4d40; border-width: 0px 2px 1px 2px; padding-left: 1px; border-radius: 3px;">X1.5</span>
-                  Mult</span></span><span class="modifierName"><span class="descContent">Polychrome</span></span></span>
+            <span class="tooltiptext"><span class="desc"><span class="descContent"><span style="color: #fff; background-color: #ff4d40; border: solid #ff4d40; border-width: 0 2px 1px; border-radius: 3px;">X1.5</span> множ.</span></span><span class="modifierName"><span class="descContent">Полихромный</span></span></span>
           </div>
           <div class="tooltip">
             <div class="modifierCard"
               style="background: url(assets/Enhancers.png) -71px -95px, url(assets/Jokers.png) 0px -855px"
               onclick="toggleCardModifier('increment')" onmousemove='hoverCard(event)' onmouseout='noHoverCard(event)'>
             </div>
-            <span class="tooltiptext"><span class="desc"><span class="descContent"><span
-                    style="color: #009dff">+30</span> Chips</span></span><span class="modifierName"><span
-                  class="descContent">Bonus Card</span></span></span>
+            <span class="tooltiptext"><span class="desc"><span class="descContent"><span style="color: #009dff">+30</span> шт. фишек</span></span><span class="modifierName"><span class="descContent">Бонусная карта</span></span></span>
           </div>
           <div class="tooltip">
             <div class="modifierCard"
               style="background: url(assets/Enhancers.png) -142px -95px, url(assets/Jokers.png) 0px -855px"
               onclick="toggleCardModifier('mult')" onmousemove='hoverCard(event)' onmouseout='noHoverCard(event)'></div>
-            <span class="tooltiptext"><span class="desc"><span class="descContent"><span
-                    style="color: #ff4d40">+4</span> Mult</span></span><span class="modifierName"><span
-                  class="descContent">Mult Card</span></span></span>
+            <span class="tooltiptext"><span class="desc"><span class="descContent"><span style="color: #ff4d40">+4</span> множ.</span></span><span class="modifierName"><span class="descContent">Карта множителя</span></span></span>
           </div>
           <div class="tooltip">
             <div class="modifierCard"
               style="background: url(assets/Enhancers.png) -213px -95px, url(assets/Jokers.png) 0px -855px"
               onclick="toggleCardModifier('wild')" onmousemove='hoverCard(event)' onmouseout='noHoverCard(event)'></div>
-            <span class="tooltiptext"><span class="desc"><span class="descContent">Can be used<br>as any
-                  suit</span></span><span class="modifierName"><span class="descContent">Wild Card</span></span></span>
+            <span class="tooltiptext"><span class="desc"><span class="descContent">Может использоваться<br>как любая масть</span></span><span class="modifierName"><span class="descContent">Дикая карта</span></span></span>
           </div>
           <div class="tooltip">
             <div class="modifierCard"
               style="background: url(assets/Enhancers.png) -355px -95px, url(assets/Jokers.png) 0px -855px"
               onclick="toggleCardModifier('glass')" onmousemove='hoverCard(event)' onmouseout='noHoverCard(event)'>
             </div>
-            <span class="tooltiptext"><span class="desc"><span class="descContent"><span
-                    style="color: #fff; background-color: #ff4d40; border-left: solid; border: solid; border-color: #ff4d40; border-width: 0px 2px 1px 2px; padding-left: 1px; border-radius: 3px;">X2</span>
-                  Mult<br><span style="color: #35bd87">1 in 4</span> chance to<br>destroy card</span></span><span
-                class="modifierName"><span class="descContent">Glass Card</span></span></span>
+            <span class="tooltiptext"><span class="desc"><span class="descContent"><span style="color: #fff; background-color: #ff4d40; border: solid #ff4d40; border-width: 0 2px 1px; border-radius: 3px;">X2</span> множ.<br>Шанс <span style="color: #35bd87">1 из 4</span><br>уничтожить карту</span></span><span class="modifierName"><span class="descContent">Стеклянная карта</span></span></span>
           </div>
           <div class="tooltip">
             <div class="modifierCard"
               style="background: url(assets/Enhancers.png) -426px -95px, url(assets/Jokers.png) 0px -855px"
               onclick="toggleCardModifier('steel')" onmousemove='hoverCard(event)' onmouseout='noHoverCard(event)'>
             </div>
-            <span class="tooltiptext"><span class="desc"><span class="descContent"><span
-                    style="color: #fff; background-color: #ff4d40; border-left: solid; border: solid; border-color: #ff4d40; border-width: 0px 2px 1px 2px; padding-left: 1px; border-radius: 3px;">X1.5</span>
-                  Mult<br>while this card<br>stays in hand</span></span><span class="modifierName"><span
-                  class="descContent">Steel Card</span></span></span>
+            <span class="tooltiptext"><span class="desc"><span class="descContent"><span style="color: #fff; background-color: #ff4d40; border: solid #ff4d40; border-width: 0 2px 1px; border-radius: 3px;">X1.5</span> множ.,<br>пока эта карта<br>остается в руке</span></span><span class="modifierName"><span class="descContent">Стальная карта</span></span></span>
           </div>
           <div class="tooltip">
             <div class="modifierCard"
               style="background: url(assets/Enhancers.png) 142px 0, url(assets/Jokers.png) 0px -855px"
               onclick="toggleCardModifier('stone')" onmousemove='hoverCard(event)' onmouseout='noHoverCard(event)'>
             </div>
-            <span class="tooltiptext"><span class="desc"><span class="descContent"><span
-                    style="color: #009dff">+50</span> Chips</span></span><span class="modifierName"><span
-                  class="descContent">Stone Card</span></span></span>
+            <span class="tooltiptext"><span class="desc"><span class="descContent"><span style="color: #009dff">+50</span> шт. фишек<br>без достоинства или масти</span></span><span class="modifierName"><span class="descContent">Каменная карта</span></span></span>
           </div>
           <div class="tooltip">
             <div class="modifierCard"
               style="background: url(assets/Enhancers.png) 71px 0px, url(assets/Jokers.png) 0px -855px"
               onclick="toggleCardModifier('gold')" onmousemove='hoverCard(event)' onmouseout='noHoverCard(event)'></div>
-            <span class="tooltiptext"><span class="desc"><span class="descContent"><span
-                    style="color: #f5b143">$3</span> if this card<br>is in hand<br>at end of round</span></span><span
-                class="modifierName"><span class="descContent">Gold Card</span></span></span>
+            <span class="tooltiptext"><span class="desc"><span class="descContent"><span style="color: #f5b143">$3</span>, если эта<br>карта есть в руке<br>в конце раунда</span></span><span class="modifierName"><span class="descContent">Золотая карта</span></span></span>
           </div>
           <div class="tooltip">
             <div class="modifierCard"
               style="background: url(assets/Enhancers.png) -284px -95px, url(assets/Jokers.png) 0px -855px"
               onclick="toggleCardModifier('chance')" onmousemove='hoverCard(event)' onmouseout='noHoverCard(event)'>
             </div>
-            <span class="tooltiptext"><span class="desc"><span class="descContent"><span style="color: #35bd87">1 in
-                    5</span> chance<br>for <span style="color: #ff4d40">+20</span> Mult<br><span
-                    style="color: #35bd87">1 in 15</span> chance<br>to win <span
-                    style="color: #f5b143">$20</span></span></span><span class="modifierName"><span
-                  class="descContent">Lucky Card</span></span></span>
+            <span class="tooltiptext"><span class="desc"><span class="descContent">Шанс <span style="color: #35bd87">1 из 5</span><br>на <span style="color: #ff4d40">+20</span> множ.<br>Шанс <span style="color: #35bd87">1 из 15</span><br>выиграть <span style="color: #f5b143">$20</span></span></span><span class="modifierName"><span class="descContent">Счастливая карта</span></span></span>
           </div>
           <div class="tooltip">
             <div class="modifierCard"
               style="background: url(assets/Enhancers.png) 142px 95px, url(assets/Enhancers.png) -71px 0px"
               onclick="toggleCardModifier('double')" onmousemove='hoverCard(event)' onmouseout='noHoverCard(event)'>
             </div>
-            <span class="tooltiptext"><span class="desc"><span class="descContent">Retrigger this<br>card <span
-                    style="color: #ff8f00">1</span> time</span></span><span class="modifierName"><span
-                  class="descContent">Red Seal</span></span></span>
+            <span class="tooltiptext"><span class="desc"><span class="descContent">Перезапуск этой<br>карты <span style="color: #ff8f00">1</span> раз</span></span><span class="modifierName"><span class="descContent">Красная печать</span></span></span>
           </div>
           <div class="tooltip">
             <div class="modifierCard"
               style="background: url(assets/Enhancers.png) -142px 0px, url(assets/Enhancers.png) -71px 0px"
               onclick="toggleCardModifier('goldSeal')" onmousemove='hoverCard(event)' onmouseout='noHoverCard(event)'>
             </div>
-            <span class="tooltiptext"><span class="desc"><span class="descContent">Earn <span
-                    style="color: #f5b143">$3</span> when this<br>card is played<br>and scores</span></span><span
-                class="modifierName"><span class="descContent">Gold Seal</span></span></span>
+            <span class="tooltiptext"><span class="desc"><span class="descContent">Получите <span style="color: #f5b143">$3</span>, когда<br>разыгрывается эта карта<br>и подсчитывается</span></span><span class="modifierName"><span class="descContent">Золотая печать</span></span></span>
           </div>
           <div class="tooltip">
             <div class="modifierCard"
               style="background: url(assets/Editions.png) 71px 0, url(assets/Enhancers.png) -71px 0px"
               onclick="toggleCardModifier('disabled')" onmousemove='hoverCard(event)' onmouseout='noHoverCard(event)'>
             </div>
-            <span class="tooltiptext"><span class="desc"><span class="descContent">Does not trigger</span></span><span
-                class="modifierName"><span class="descContent">Disabled</span></span></span>
+            <span class="tooltiptext"><span class="desc"><span class="descContent">Не срабатывает</span></span><span class="modifierName"><span class="descContent">Отключено</span></span></span>
           </div>
         </div>
         <div id="cards" style="text-align: center"></div>
         <div style="text-align: center;">
-          <div class="handLevel"><span id="highContrastBtn" class="lvlBtn">&nbsp;</span><span class="handName">High
-              Contrast</span></div>
+          <div class="handLevel"><span id="highContrastBtn" class="lvlBtn">&nbsp;</span><span class="handName">Высокий контраст</span></div>
         </div>
       </div>
       <div id="Hands">
-        <h2 style="display: none;">Hand Types & Levels</h2>
+        <h2 style="display: none;">Типы рук и уровни</h2>
         <div id="hands" style="text-align: center"></div>
-        <button type="button" class="resetBtn" onclick="invertPlayedHands()" style="margin-top:0.5em">Invert played
-          hands</button>
+        <button type="button" class="resetBtn" onclick="invertPlayedHands()" style="margin-top:0.5em">Инвертировать сыгранные руки</button>
       </div>
       <div id="Breakdown">
-        <h2 style="display: none;">Score Breakdown</h2>
+        <h2 style="display: none;">Разбор счёта</h2>
       </div>
       <div id="ModifyJoker">
         <div style="text-align: center;">
@@ -443,7 +404,7 @@
             <span class="lvlBtn" onclick="incrementModifyJokerValue( 0)">0</span>
             <span class="lvlBtn" onclick="incrementModifyJokerValue( 1)">+</span>
             <span id="modValue"
-              style="display: block; float: left; margin-left: 0.7em; margin-right:0.5em;margin-top: 0.125em;">Value</span>
+              style="display: block; float: left; margin-left: 0.7em; margin-right:0.5em;margin-top: 0.125em;">Значение</span>
             <span contenteditable="true" id="modifyJokerVal" class="handLvl"
               style="width: auto; padding-left: 0.25em; padding-right: 0.25em; min-width: 2.5em;"
               oninput="setModifyJokerValue()">0</span>
@@ -456,7 +417,7 @@
             <span class="lvlBtn" onclick="incrementModifyJokerSellValue( 0)">0</span>
             <span class="lvlBtn" onclick="incrementModifyJokerSellValue( 1)">+</span>
             <span
-              style="display: block; float: left; margin-left: 0.7em; margin-right:0.5em;margin-top: 0.125em;">Sell</span>
+              style="display: block; float: left; margin-left: 0.7em; margin-right:0.5em;margin-top: 0.125em;">Цена продажи</span>
             <span contenteditable="true" id="modifyJokerSellVal" class="handLvl"
               style="width: auto; padding-left: 0.25em; padding-right: 0.25em; min-width: 2.5em;"
               oninput="setModifyJokerSellValue()">0</span>
@@ -468,35 +429,28 @@
               style="background: url(assets/Editions.png) -71px 0, url(assets/Enhancers.png) -71px 0px"
               onclick="mjtoggleCardModifier('foil')" onmousemove='hoverCard(event)' onmouseout='noHoverCard(event)'>
             </div>
-            <span class="tooltiptext"><span class="desc"><span class="descContent"><span
-                    style="color: #009dff">+50</span> Chips</span></span><span class="modifierName"><span
-                  class="descContent">Foil</span></span></span>
+            <span class="tooltiptext"><span class="desc"><span class="descContent"><span style="color: #009dff">+50</span> шт. фишек</span></span><span class="modifierName"><span class="descContent">Фольговый</span></span></span>
           </div>
           <div class="tooltip">
             <div class="jmodifierCard"
               style="background: url(assets/Editions.png) -142px 0, url(assets/Enhancers.png) -71px 0px"
               onclick="mjtoggleCardModifier('holographic')" onmousemove='hoverCard(event)'
               onmouseout='noHoverCard(event)'></div>
-            <span class="tooltiptext"><span class="desc"><span class="descContent"><span
-                    style="color: #ff4d40">+10</span> Mult</span></span><span class="modifierName"><span
-                  class="descContent">Holographic</span></span></span>
+            <span class="tooltiptext"><span class="desc"><span class="descContent"><span style="color: #ff4d40">+10</span> множ.</span></span><span class="modifierName"><span class="descContent">Голографический</span></span></span>
           </div>
           <div class="tooltip">
             <div class="jmodifierCard"
               style="background: url(assets/Editions.png) -213px 0, url(assets/Enhancers.png) -71px 0px"
               onclick="mjtoggleCardModifier('polychrome')" onmousemove='hoverCard(event)'
               onmouseout='noHoverCard(event)'></div>
-            <span class="tooltiptext"><span class="desc"><span class="descContent"><span
-                    style="color: #fff; background-color: #ff4d40; border-left: solid; border: solid; border-color: #ff4d40; border-width: 0px 2px 1px 2px; padding-left: 1px; border-radius: 3px;">X1.5</span>
-                  Mult</span></span><span class="modifierName"><span class="descContent">Polychrome</span></span></span>
+            <span class="tooltiptext"><span class="desc"><span class="descContent"><span style="color: #fff; background-color: #ff4d40; border: solid #ff4d40; border-width: 0 2px 1px; border-radius: 3px;">X1.5</span> множ.</span></span><span class="modifierName"><span class="descContent">Полихромный</span></span></span>
           </div>
           <div class="tooltip">
             <div class="jmodifierCard"
               style="background: url(assets/Editions.png) 71px 0, url(assets/Enhancers.png) -71px 0px"
               onclick="mjtoggleCardModifier('disabled')" onmousemove='hoverCard(event)' onmouseout='noHoverCard(event)'>
             </div>
-            <span class="tooltiptext"><span class="desc"><span class="descContent">Does not trigger</span></span><span
-                class="modifierName"><span class="descContent">Disabled</span></span></span>
+            <span class="tooltiptext"><span class="desc"><span class="descContent">Не срабатывает</span></span><span class="modifierName"><span class="descContent">Отключено</span></span></span>
           </div>
         </div>
         <div id="modifyJoker" style="text-align: center"></div>
@@ -506,27 +460,27 @@
 
   <section id="calculatorModuleHub" class="contentPageWrapBelow calculatorModuleHub" hidden>
     <div class="calculatorModuleHub__card">
-      <div class="calculatorModuleHub__eyebrow">calculator modules</div>
+      <div class="calculatorModuleHub__eyebrow">модули калькулятора</div>
       <div class="calculatorModuleHub__header">
         <div>
-          <h2 class="contentTitle calculatorModuleHub__title">Switch to a different scoring workflow</h2>
-          <p class="contentLead calculatorModuleHub__lead">Keep using the classic optimizer above, or open a Balatrolator-powered version 2 module for manual round data and alternate verification.</p>
+          <h2 class="contentTitle calculatorModuleHub__title">Другой способ подсчёта</h2>
+          <p class="contentLead calculatorModuleHub__lead">Пользуйтесь классическим оптимизатором выше или откройте версию 2 на базе Balatrolator, чтобы ввести данные раунда вручную и сверить результат.</p>
         </div>
       </div>
 
       <div class="calculatorModuleHub__tabs">
-        <div class="calculatorModuleHub__tabButtons" role="tablist" aria-label="Calculator modules">
-          <button id="calculatorModuleTabClassic" class="calculatorModuleTab active" type="button" role="tab" aria-selected="true" data-module-target="classic">version 1</button>
-          <button id="calculatorModuleTabBalatrolator" class="calculatorModuleTab" type="button" role="tab" aria-selected="false" data-module-target="balatrolator">version 2</button>
+        <div class="calculatorModuleHub__tabButtons" role="tablist" aria-label="Модули калькулятора">
+          <button id="calculatorModuleTabClassic" class="calculatorModuleTab active" type="button" role="tab" aria-selected="true" data-module-target="classic">версия 1</button>
+          <button id="calculatorModuleTabBalatrolator" class="calculatorModuleTab" type="button" role="tab" aria-selected="false" data-module-target="balatrolator">версия 2</button>
         </div>
-        <div class="calculatorModuleFontControls" aria-label="Version 2 text size controls">
-          <span class="calculatorModuleFontControls__label">text size</span>
+        <div class="calculatorModuleFontControls" aria-label="Размер текста версии 2">
+          <span class="calculatorModuleFontControls__label">размер текста</span>
           <div class="calculatorModuleFontControls__actions">
-            <button id="calculatorModuleFontDecrease" class="calculatorModuleFontBtn" type="button" aria-label="Decrease version 2 text size">A-</button>
-            <button id="calculatorModuleFontReset" class="calculatorModuleFontBtn calculatorModuleFontBtn--value" type="button" aria-label="Reset version 2 text size">
+            <button id="calculatorModuleFontDecrease" class="calculatorModuleFontBtn" type="button" aria-label="Уменьшить текст версии 2">A-</button>
+            <button id="calculatorModuleFontReset" class="calculatorModuleFontBtn calculatorModuleFontBtn--value" type="button" aria-label="Сбросить размер текста версии 2">
               <span id="calculatorModuleFontValue">100%</span>
             </button>
-            <button id="calculatorModuleFontIncrease" class="calculatorModuleFontBtn" type="button" aria-label="Increase version 2 text size">A+</button>
+            <button id="calculatorModuleFontIncrease" class="calculatorModuleFontBtn" type="button" aria-label="Увеличить текст версии 2">A+</button>
           </div>
         </div>
       </div>
@@ -534,39 +488,39 @@
       <div id="calculatorModulePanelClassic" class="calculatorModulePanel">
         <div class="calculatorModuleClassic">
           <div class="calculatorModuleClassic__story">
-            <h3>Classic balatrocalc</h3>
-            <p>The original module above is still the fastest way to optimize joker order and hand selection. Use it when you want a direct answer for “what should I play?” with the current balatrocalc workflow.</p>
+            <h3>Классический balatrocalc</h3>
+            <p>Исходный модуль выше по-прежнему быстрее всего подбирает порядок джокеров и карты. Используйте его, чтобы сразу понять, что играть.</p>
           </div>
           <div class="calculatorModuleClassic__features">
             <div class="calculatorModuleFeature">
-              <strong>Best for optimizer flow</strong>
-              <span>Fast joker order checks and hand optimization.</span>
+              <strong>Лучше для оптимизации</strong>
+              <span>Быстро проверяет порядок джокеров и подбирает руку.</span>
             </div>
             <div class="calculatorModuleFeature">
-              <strong>Version 2 is different</strong>
-              <span>Better when you want to model detailed round state manually.</span>
+              <strong>Версия 2 устроена иначе</strong>
+              <span>Удобнее, если нужно вручную задать подробное состояние раунда.</span>
             </div>
             <div class="calculatorModuleFeature">
-              <strong>Same homepage</strong>
-              <span>Switch below without leaving the main calculator page.</span>
+              <strong>На той же странице</strong>
+              <span>Переключайтесь ниже, не покидая страницу калькулятора.</span>
             </div>
           </div>
         </div>
         <div class="calculatorModuleClassic__actions">
-          <button id="scrollToTopCalculatorBtn" type="button" class="calculatorModuleAction">Back to main calculator</button>
-          <button id="openBalatrolatorFromHubBtn" type="button" class="calculatorModuleAction calculatorModuleAction--accent">Open version 2 here</button>
+          <button id="scrollToTopCalculatorBtn" type="button" class="calculatorModuleAction">К основному калькулятору</button>
+          <button id="openBalatrolatorFromHubBtn" type="button" class="calculatorModuleAction calculatorModuleAction--accent">Открыть версию 2 здесь</button>
         </div>
       </div>
 
       <div id="calculatorModulePanelBalatrolator" class="calculatorModulePanel" hidden>
         <div class="calculatorModulePanel__meta">
-          Powered by <a href="https://github.com/kleinfreund/balatrolator" target="_blank" rel="noreferrer">kleinfreund/balatrolator</a> and embedded locally with a balatrocalc-style shell.
+          На базе <a href="https://github.com/kleinfreund/balatrolator" target="_blank" rel="noreferrer">kleinfreund/balatrolator</a> , встроено на этот сайт в стиле balatrocalc.
         </div>
         <div class="calculatorModuleFrameShell">
           <iframe
             id="balatrolatorModuleFrame"
             class="calculatorModuleFrame"
-            title="Balatrolator version 2 calculator"
+            title="Калькулятор Balatrolator версии 2"
             data-src="/balatrolator-module/index.html"
             loading="lazy"
           ></iframe>
@@ -579,8 +533,8 @@
   <!-- I18N_SEO_BLOCK_START -->
 <div id="seoContent" class="contentPageWrapBelow">
   <div class="seoTabs">
-    <button id="seoTabHow" class="seoTabBtn active" type="button">how it works</button>
-    <button id="seoTabGuide" class="seoTabBtn" type="button">guide</button>
+    <button id="seoTabHow" class="seoTabBtn active" type="button">как это работает</button>
+    <button id="seoTabGuide" class="seoTabBtn" type="button">руководство</button>
   </div>
 
   <div id="how-it-works" class="contentCard">
@@ -600,16 +554,17 @@
         alt='Balatro Game Logo' style='height: 3em;'></a><br>
     <!-- <a href='https://www.github.com/EFHIII/balatro-calculator'>view code on GitHub</a> -->
     <div id="footerLinks">
-      <a href="/contact/" lang="en">Contact</a>
-      <a href="/ru/#how-it-works">how it works</a>
-      <a href="/ru/#guide">guide</a>
-      <a href="/ru/about/">about</a>
-      <a href="/ru/privacy-policy/">privacy</a>
-      <a href="/ru/terms/">terms</a>
+      <a href="/contact/" lang="en">Контакты</a>
+      <a href="/ru/#how-it-works">как это работает</a>
+      <a href="/ru/#guide">руководство</a>
+      <a href="/ru/about/">о сайте</a>
+      <a href="/ru/privacy-policy/">конфиденциальность</a>
+      <a href="/ru/terms/">условия</a>
     </div>
-    <p class="siteTrustNotice" lang="en">BalatroCalc is an unofficial fan tool, not affiliated with or endorsed by LocalThunk or Playstack. Balatro and related game assets belong to their respective rights holders.</p>
+    <p class="siteTrustNotice" lang="en">BalatroCalc — неофициальный фанатский инструмент, не связанный с LocalThunk и Playstack и не одобренный ими. Права на Balatro и материалы игры принадлежат их правообладателям.</p>
   </div>
-  <a class="kofiSupportBtn" href="https://ko-fi.com/imlzx" target="_blank" rel="noopener">Support me</a>
+  <a class="kofiSupportBtn" href="https://ko-fi.com/imlzx" target="_blank" rel="noopener">Поддержать</a>
+  <script type="text/javascript" src="assets/i18n/ui-ru.js"></script>
   <script type="text/javascript" src="hoverCard.js"></script>
   <script type="text/javascript" src="cards.js"></script>
   <script type="text/javascript" src="breakdown.js"></script>

@@ -11,6 +11,7 @@ const detailed = vm.runInNewContext(`${read('breakdown.js')}\n;({ Hand })`, {
   hands: Array.from({ length: 12 }, (_, i) => ({ name: `hand ${i}` })),
   rankNames: '23456789TJQKA'.split(''),
   suitNames: ['Hearts', 'Clubs', 'Diamonds', 'Spades'],
+  uiText: (text) => text, suitText: (suit) => ['Hearts', 'Clubs', 'Diamonds', 'Spades'][suit],
   multc: '', prodc: '', chipc: '', probc: '', endc: ''
 });
 const engines = { 'balatro-sim.js': plain.Hand, 'breakdown.js': detailed.Hand };

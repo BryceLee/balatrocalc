@@ -293,6 +293,25 @@ textarea {
   }
 }
 
+/* Between tablet and wide desktop the full-size tabs used to run over the logo. */
+@media (min-width: 1181px) and (max-width: 1440px) {
+  body:not(.seed-analyzer-page) #topNav {
+    max-width: calc(100vw - 230px);
+    gap: 6px;
+  }
+
+  body:not(.seed-analyzer-page) .nav-link {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+}
+
+@media (min-width: 1181px) and (max-width: 1290px) {
+  body:not(.seed-analyzer-page) .nav-link {
+    font-size: 13px;
+  }
+}
+
 @media (max-width: 800px) {
   body:not(.seed-analyzer-page) #topNav {
     top: 70px;
@@ -4060,3 +4079,16 @@ html[lang="en"] .nav-link {
 .scoreCases a { align-self: center; font-weight: 600; text-underline-offset: 4px; }
 .scoreCases strong { color: #fff; font-size: 21px; font-variant-numeric: tabular-nums; }
 .scoreCases p { grid-column: 1 / -1; margin: 0; }
+
+/* Option labels wrap inside their button instead of running into the next one. */
+#containerLeft .toggleArea > .handLevel .handName {
+  min-width: 0;
+  line-height: 1.1;
+  white-space: normal;
+}
+
+@media (max-width: 900px) {
+  #containerLeft .toggleArea:has(> #toggleMinimize) > .handLevel .handName {
+    font-size: 13px;
+  }
+}

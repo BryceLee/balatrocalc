@@ -332,9 +332,10 @@ function getOrientationCopy() {
             close: '关闭提示'
         };
     }
+    const text = typeof uiText === 'function' ? uiText : (s) => s;
     return {
-        title: 'Rotate to landscape',
-        desc: 'Use landscape on mobile for the best experience.',
+        title: text('Rotate to landscape'),
+        desc: text('Use landscape on mobile for the best experience.'),
         close: 'Dismiss'
     };
 }

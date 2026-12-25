@@ -331,7 +331,7 @@ const jokerTexts = [
     ['Marble Joker', 'Adds one ${numc}Stone${endc} card<br>to deck when<br>${numc}Blind${endc} is selected'],
     ['Loyalty Card', '${prodc}4${endc} Mult every<br>${numc}6${endc} hands played<br>${shadowc}(${jokerValue % 6} remaining)${endc}', 'Remaining'],
     ['Hack', 'Retrigger<br>each played<br>${numc}2${endc}, ${numc}3${endc}, ${numc}4${endc}, or ${numc}5${endc}'],
-    ['Misprint', '${multc}+0${endc} - ${multc}+23${endc} Mult'],
+    ['Misprint', "${multc}+0-23${endc} ${uiText('Mult')}"],
     ['Steel Joker', 'This Joker gains ${prodc}0.2${endc} Mult<br>for each ${numc}Steel Card${endc}<br>in your full deck<br>${shadowc}(Currently ${prodc}${Math.round((1 + jokerValue * 0.2) * 10) / 10}${endc} Mult)${endc}', 'Steel Cards'],
     ['Raised Fist', 'Adds ${numc}double${endc} the rank<br>of ${numc}lowest${endc} card held in hand to Mult'],
     ['Golden Joker', 'Earn ${moneyc}$4${endc} at<br>end of round']
@@ -483,6 +483,145 @@ const jokerTexts = [
   ]
 ];
 
+// Translated interface text. Localized pages load assets/i18n/ui-<lang>.js first;
+// without it every string stays English.
+function uiText(text, vars) {
+  const strings = (typeof window !== 'undefined' && window.UI_STRINGS) || {};
+  const out = Object.prototype.hasOwnProperty.call(strings, text) ? strings[text] : text;
+  return vars ? out.replace(/\{(\w+)\}/g, (match, key) => key in vars ? vars[key] : match) : out;
+}
+
+// Suit name in its color, in the page language.
+function suitText(suit) {
+  return suitNames[suit].replace(/>(\w+)</, (match, name) => `>${uiText(name)}<`);
+}
+
+// Values for the #1#, #2#... slots in the game's localized Joker descriptions,
+// as template source evaluated by renderJokerDescription.
+const jokerTextVars = {
+  "8 Ball": [1, 4],
+  "Abstract Joker": [3, "${jokerValue * 3}"],
+  "Acrobat": [3],
+  "Ancient Joker": [1.5, "${suitText(Math.abs(jokerValue) % 4)}"],
+  "Arrowhead": [50],
+  "Banner": [30],
+  "Baron": [1.5],
+  "Baseball Card": [1.5],
+  "Blackboard": [3, "${uiText('Spades')}", "${uiText('Clubs')}"],
+  "Bloodstone": ["${!playfieldJokers?1:Object.keys(playfieldJokers).reduceRight((b,a)=>b||(playfieldJokers[a].modifiers.disabled?false:playfieldJokers[a].type+\"\" === \"6,5\"), false) ? 2 : 1}", 2, 1.5],
+  "Blue Joker": [2, "${104 + jokerValue * 2}"],
+  "Bootstraps": [2, 5, "${jokerValue * 2}"],
+  "Bull": [2, "${jokerValue * 2}"],
+  "Burglar": [3],
+  "Business Card": [1, 2],
+  "Campfire": [0.25, "${1 + jokerValue * 0.25}"],
+  "Canio": [1, "${1 + jokerValue}"],
+  "Card Sharp": [3],
+  "Castle": [3, "${suitText(Math.abs(jokerValue) % 4)}", "${jokerValue * 3}"],
+  "Cavendish": [3, 1, 1000],
+  "Ceremonial Dagger": ["${jokerValue}"],
+  "Chaos the Clown": [1],
+  "Clever Joker": [80, "${uiText('Two Pair')}"],
+  "Cloud 9": [1, "${jokerValue}"],
+  "Constellation": [0.1, "${(10 + jokerValue) / 10}"],
+  "Crafty Joker": [80, "${uiText('Flush')}"],
+  "Crazy Joker": [12, "${uiText('Straight')}"],
+  "Credit Card": [20],
+  "Delayed Gratification": [2],
+  "Devious Joker": [100, "${uiText('Straight')}"],
+  "Diet Cola": ["${uiText('Double Tag')}"],
+  "Driver's License": [3, "${jokerValue}"],
+  "Droll Joker": [10, "${uiText('Flush')}"],
+  "Drunkard": [1],
+  "Egg": [3],
+  "Erosion": [4, "${jokerValue * 4}", 52],
+  "Even Steven": [4],
+  "Faceless Joker": [5, 3],
+  "Fibonacci": [8],
+  "Flash Card": [2, "${jokerValue * 2}"],
+  "Flower Pot": [3],
+  "Fortune Teller": [1, "${jokerValue}"],
+  "Gift Card": [1],
+  "Glass Joker": [0.75, "${1 + jokerValue * 0.75}"],
+  "Gluttonous Joker": [3, "${uiText('Clubs')}"],
+  "Golden Joker": [4],
+  "Golden Ticket": [4],
+  "Greedy Joker": [3, "${uiText('Diamonds')}"],
+  "Green Joker": [1, 1, "${jokerValue}"],
+  "Gros Michel": [15, 1, 6],
+  "Half Joker": [20, 3],
+  "Hallucination": [1, 2],
+  "Hanging Chad": [2],
+  "Hiker": [5],
+  "Hit the Road": [0.5, "${1 + jokerValue * 0.5}"],
+  "Hologram": [0.25, "${1 + jokerValue * 0.25}"],
+  "Ice Cream": ["${Math.max(0, 100 - jokerValue * 5)}", 5],
+  "Invisible Joker": [2, "${jokerValue}"],
+  "Joker": [4],
+  "Joker Stencil": ["${1 + jokerValue}"],
+  "Jolly Joker": [8, "${uiText('Pair')}"],
+  "Juggler": [1],
+  "Loyalty Card": [4, 6, "${uiText('{n} remaining', { n: jokerValue % 6 })}"],
+  "Lucky Cat": [0.25, "${1 + jokerValue * 0.25}"],
+  "Lusty Joker": [3, "${uiText('Hearts')}"],
+  "Mad Joker": [10, "${uiText('Two Pair')}"],
+  "Madness": [0.5, "${1 + jokerValue * 0.5}"],
+  "Mail-In Rebate": [5, "${uiText(rankNames[Math.abs(jokerValue % 13)])}"],
+  "Matador": [8],
+  "Merry Andy": [3, -1],
+  "Mystic Summit": [15, 0],
+  "Obelisk": [0.2, "${(10 + jokerValue * 2) / 10}"],
+  "Odd Todd": [31],
+  "Onyx Agate": [7],
+  "Photograph": [2],
+  "Popcorn": ["${Math.max(0, 20 - jokerValue * 4)}", 4],
+  "Ramen": ["${Math.max(0, 200 - jokerValue) / 100}", 0.01],
+  "Red Card": [3, "${jokerValue * 3}"],
+  "Reserved Parking": [1, 1, 2],
+  "Ride the Bus": [1, "${jokerValue}"],
+  "Riff-raff": [2],
+  "Rocket": ["${1 + jokerValue * 2}", 2],
+  "Rough Gem": [1],
+  "Runner": ["${jokerValue * 15}", 15],
+  "Satellite": [1, "${jokerValue}"],
+  "Scary Face": [30],
+  "Scholar": [4, 20],
+  "Seeing Double": [2],
+  "Seltzer": ["${Math.max(0, 10 - jokerValue)}"],
+  "Shoot the Moon": [13],
+  "Sly Joker": [50, "${uiText('Pair')}"],
+  "Smiley Face": [5],
+  "Space Joker": [1, 4],
+  "Spare Trousers": [2, "${uiText('Two Pair')}", "${jokerValue * 2}"],
+  "Square Joker": ["${jokerValue * 4}", 4],
+  "Steel Joker": [0.2, "${Math.round((1 + jokerValue * 0.2) * 10) / 10}"],
+  "Stone Joker": [25, "${jokerValue * 25}"],
+  "Stuntman": [250, 2],
+  "Swashbuckler": ["${jokerValue}"],
+  "Séance": ["${uiText('Straight Flush')}"],
+  "The Duo": [2, "${uiText('Pair')}"],
+  "The Family": [4, "${uiText('Four of a Kind')}"],
+  "The Idol": [2, "${uiText(rankNames[Math.floor(Math.abs(jokerValue) / 4) % 13])}", "${suitText(Math.abs(jokerValue) % 4)}"],
+  "The Order": [3, "${uiText('Straight')}"],
+  "The Tribe": [2, "${uiText('Flush')}"],
+  "The Trio": [3, "${uiText('Three of a Kind')}"],
+  "Throwback": [0.25, "${1 + jokerValue * 0.25}"],
+  "To Do List": [4, "${uiText(hands[11 - (Math.abs(jokerValue) % 12)].name)}"],
+  "To the Moon": [1],
+  "Trading Card": [3],
+  "Triboulet": [2],
+  "Troubadour": [2, 1],
+  "Turtle Bean": ["${5 - jokerValue}", 1],
+  "Vagabond": [4],
+  "Vampire": [0.1, "${(10 + jokerValue) / 10}"],
+  "Walkie Talkie": [10, 4],
+  "Wee Joker": ["${jokerValue * 8}", 8],
+  "Wily Joker": [100, "${uiText('Three of a Kind')}"],
+  "Wrathful Joker": [3, "${uiText('Spades')}"],
+  "Yorick": [1, 23, 23, "${Math.max(1, jokerValue)}"],
+  "Zany Joker": [12, "${uiText('Three of a Kind')}"],
+};
+
 const jokerLocaleFiles = {
   'zh-cn': 'zh_CN',
   'cn': 'zh_CN',
@@ -531,43 +670,14 @@ function applyJokerLocalization() {
 
       let changed = false;
 
-      // 1. Apply UI Translations
-      if (data.ui) {
-        const uiMap = {
-          'optimize_jokers': 'ui_optimize_jokers',
-          'optimize_hand': 'ui_optimize_hand',
-          'minimize_score': 'ui_minimize_score',
-          'play_hand': 'ui_play_hand',
-          'clear_hand': 'ui_clear_hand',
-          'count': ['lbl_joker_count', 'lbl_cards_count'],
-          'value': 'lbl_joker_value',
-          'search': 'lbl_joker_search'
-        };
-
-        for (const [key, val] of Object.entries(data.ui)) {
-          const targetId = uiMap[key];
-          if (targetId) {
-            if (Array.isArray(targetId)) {
-              targetId.forEach(id => {
-                const el = document.getElementById(id);
-                if (el) el.innerText = val;
-              });
-            } else {
-              const el = document.getElementById(targetId);
-              if (el) el.innerText = val;
-            }
-          }
-        }
-      }
-
-      // 2. Apply Joker Name & Description Translations
+      // Apply Joker Name & Description Translations
       if (data.descriptions && data.descriptions.Joker) {
         const nameLookup = new Map();
         const textLookup = new Map();
 
         // Optimized Loop: Use 'en_name' directly from JSON (added by build script)
         for (const [key, info] of Object.entries(data.descriptions.Joker)) {
-            const englishName = info.en_name; 
+            const englishName = info.en_name === 'Riff-Raff' ? 'Riff-raff' : info.en_name;
             // If en_name is missing (should not happen with new build), fall back to name if it looks like English? 
             // Or just skip.
             if (!englishName) continue;
@@ -576,7 +686,7 @@ function applyJokerLocalization() {
             if (localizedName) {
                 nameLookup.set(englishName, localizedName);
             }
-            if (info.text && info.text.length > 0) {
+            if (info.text && info.text.length > 0 && info.text.join('').trim()) {
                 textLookup.set(englishName, info.text);
             }
         }
@@ -643,12 +753,10 @@ function applyJokerLocalization() {
                          // 2. Specific XMult Style (X:mult,C:white)
                          textStr = textStr.replace(/\{X:[^}]+\}/g, '${xmultc}'); 
                          
-                         // 3. Variables
-                         textStr = textStr.replace(/#1#/g, '${jokerValue}');
-                         textStr = textStr.replace(/#2#/g, '${typeof jokerValue2 !== "undefined" ? jokerValue2 : 0}');
-                         textStr = textStr.replace(/#3#/g, '${typeof jokerValue3 !== "undefined" ? jokerValue3 : 0}');
-                         textStr = textStr.replace(/#4#/g, '${typeof jokerValue4 !== "undefined" ? jokerValue4 : 0}');
-                         textStr = textStr.replace(/#5#/g, '${typeof jokerValue5 !== "undefined" ? jokerValue5 : 0}');
+                         // 3. Variables: the same numbers the English descriptions show.
+                         const vars = jokerTextVars[originalName] || [];
+                         textStr = textStr.replace(/\{V:\d+\}/g, '${numc}');
+                         textStr = textStr.replace(/#(\d)#/g, (match, n) => vars[n - 1] === undefined ? match : String(vars[n - 1]));
 
                          // 4. Cleanup empty {}
                          textStr = textStr.replace(/\{\}/g, '${endc}');

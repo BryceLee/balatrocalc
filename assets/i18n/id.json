@@ -359,14 +359,14 @@
         "en_name": "DNA"
       },
       "j_drivers_license": {
-        "name": "Driver",
+        "name": "Driver's License",
         "text": [
           "{X:mult,C:white} X#1# {} Mult jika Anda",
           "memiliki setidaknya {C:attention}16",
           "kartu enhanced",
           "{C:inactive}(Saat ini {C:attention}#2#{C:inactive})"
         ],
-        "en_name": "Driver"
+        "en_name": "Driver's License"
       },
       "j_droll": {
         "name": "Droll Joker",
@@ -2283,7 +2283,7 @@
         ]
       },
       "v_directors_cut": {
-        "name": "Director",
+        "name": "Director's Cut",
         "text": [
           "Reroll Boss Blind",
           "{C:attention}1{} kali per Ante,",

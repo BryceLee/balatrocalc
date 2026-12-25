@@ -366,7 +366,7 @@
           "{X:mult,C:white}X#1#{}倍數",
           "{C:inactive}(目前為{C:attention}#2#{C:inactive})"
         ],
-        "en_name": "Driver"
+        "en_name": "Driver's License"
       },
       "j_droll": {
         "name": "古怪小丑",

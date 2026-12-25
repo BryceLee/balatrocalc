@@ -33,7 +33,7 @@
         "text": [
           "Chaque carte jouée avec",
           "une couleur de {V:1}#2#{} octroie",
-          "{X:mult,C:white} x#1# {} au Multi. lorsqu",
+          "{X:mult,C:white} x#1# {} au Multi. lorsqu'elle marque des points,",
           "{s:0.8}la couleur change à la fin de la manche"
         ],
         "en_name": "Ancient Joker"
@@ -97,7 +97,7 @@
           "{C:green}#1# chance(s) sur #2#{} pour que",
           "les cartes jouées avec",
           "une couleur {C:hearts}Cœur{} octroient",
-          "{X:mult,C:white} x#3# {} au Multi. lorsqu"
+          "{X:mult,C:white} x#3# {} au Multi. lorsqu'elles marquent des points"
         ],
         "en_name": "Bloodstone"
       },
@@ -167,7 +167,7 @@
         "text": [
           "Les cartes {C:attention}Figure{} jouées ont",
           "{C:green}#1# chance(s) sur #2#{}",
-          "d"
+          "d'octroyer {C:money}2 ${} en marquant des points"
         ],
         "en_name": "Business Card"
       },
@@ -261,7 +261,7 @@
       "j_chicot": {
         "name": "Chicot",
         "text": [
-          "Annule l",
+          "Annule l'effet de",
           "chaque {C:attention}Blinde Boss"
         ],
         "en_name": "Chicot"
@@ -290,7 +290,7 @@
         "text": [
           "Ce Joker octroie Multi. ",
           "{X:mult,C:white} x#1# {} chaque fois",
-          "qu",
+          "qu'une carte {C:planet}Planète{} est utilisée",
           "{C:inactive}(Actuellement : Multi. {X:mult,C:white} x#2# {C:inactive})"
         ],
         "en_name": "Constellation"
@@ -325,7 +325,7 @@
         "name": "Récompense différée",
         "text": [
           "Gagnez {C:money}#1# ${} par {C:attention}défausse{} si",
-          "aucune défausse n",
+          "aucune défausse n'est utilisée",
           "avant la fin de la manche"
         ],
         "en_name": "Delayed Gratification"
@@ -352,7 +352,7 @@
         "name": "ADN",
         "text": [
           "Si la {C:attention}première main{} de la manche",
-          "ne contient qu",
+          "ne contient qu'{C:attention}une{} carte, ajoutez-en une",
           "copie permanente au jeu",
           "et placez-la dans la {C:attention}main"
         ],
@@ -366,7 +366,7 @@
           "cartes améliorées",
           "{C:inactive}(Actuellement {C:attention}#2#{C:inactive})"
         ],
-        "en_name": "Driver"
+        "en_name": "Driver's License"
       },
       "j_droll": {
         "name": "Joker plaisantin",
@@ -456,7 +456,7 @@
         "text": [
           "Chaque {C:attention}As{},",
           "{C:attention}2{}, {C:attention}3{}, {C:attention}5{}, ou {C:attention}8{} joué octroie",
-          "{C:mult}+#1#{} au Multi. lorsqu"
+          "{C:mult}+#1#{} au Multi. lorsqu'elles marquent des points"
         ],
         "en_name": "Fibonacci"
       },
@@ -522,12 +522,12 @@
         "text": [
           "Les cartes jouées avec",
           "une couleur {C:clubs}#2#{} octroient",
-          "{C:mult}+#1#{} au Multi. lorsqu"
+          "{C:mult}+#1#{} au Multi. lorsqu'elles marquent des points"
         ],
         "en_name": "Gluttonous Joker"
       },
       "j_golden": {
-        "name": "Joker d",
+        "name": "Joker d'or",
         "text": [
           "Gagnez {C:money}#1# ${} à",
           "la fin de la manche"
@@ -539,7 +539,7 @@
         "text": [
           "Les cartes jouées avec",
           "une couleur {C:diamonds}#2#{} octroient",
-          "{C:mult}+#1#{} au Multi. lorsqu"
+          "{C:mult}+#1#{} au Multi. lorsqu'elles marquent des points"
         ],
         "en_name": "Greedy Joker"
       },
@@ -584,8 +584,8 @@
         "name": "Hallucination",
         "text": [
           "{C:green}#1# chance sur #2#{} de créer",
-          "une carte de {C:tarot}Tarot{} lors de l",
-          "de n",
+          "une carte de {C:tarot}Tarot{} lors de l'ouverture",
+          "de n'importe quel {C:attention}Paquet Booster{}",
           "{C:inactive}(Selon la place disponible)"
         ],
         "en_name": "Hallucination"
@@ -622,7 +622,7 @@
         "name": "Hologramme",
         "text": [
           "Ce Joker octroie Multi. {X:mult,C:white} x#1# {} ",
-          "chaque fois qu",
+          "chaque fois qu'une {C:attention}carte à jouer{}",
           "est ajoutée à votre jeu",
           "{C:inactive}(Actuellement : Multi. {X:mult,C:white} x#2# {C:inactive})"
         ],
@@ -638,7 +638,7 @@
         "en_name": "Ice Cream"
       },
       "j_idol": {
-        "name": "L",
+        "name": "L'idole",
         "text": [
           "Chaque {C:attention}#2#",
           "de {V:1}#3#{} joué octroie",
@@ -702,7 +702,7 @@
         "name": "Porte-bonheur",
         "text": [
           "Ce Joker octroie Multi. {X:mult,C:white} x#1# {} ",
-          "à chaque fois qu",
+          "à chaque fois qu'une carte {C:attention}Chance{}",
           " est déclenchée avec {C:green}succès{}",
           "{C:inactive}(Actuellement : Multi. {X:mult,C:white} x#2# {C:inactive})"
         ],
@@ -713,7 +713,7 @@
         "text": [
           "Les cartes jouées avec",
           "une couleur {C:hearts}#2#{} octroient",
-          "{C:mult}+#1#{} au Multi. lorsqu"
+          "{C:mult}+#1#{} au Multi. lorsqu'elles marquent des points"
         ],
         "en_name": "Lusty Joker"
       },
@@ -729,7 +729,7 @@
       "j_madness": {
         "name": "Folie",
         "text": [
-          "Lorsqu",
+          "Lorsqu'une {C:attention}petite blinde{} ou une {C:attention}grosse blinde{}",
           "est sélectionnée, gagnez Multi. {X:mult,C:white} x#1# {} ",
           "et {C:attention}détruisez{} un Joker aléatoire",
           "{C:inactive}(Actuellement : Multi. {X:mult,C:white} x#2# {C:inactive})"
@@ -791,7 +791,7 @@
         "en_name": "Mime"
       },
       "j_misprint": {
-        "name": "Erreur d",
+        "name": "Erreur d'impression",
         "text": [
           ""
         ],
@@ -804,14 +804,14 @@
           "si les Jetons marqués",
           "constituent au minimum {C:attention}25 %",
           "des Jetons nécessaires.",
-          "{S:1.1,C:red,E:2}S"
+          "{S:1.1,C:red,E:2}S'autodétruit{}"
         ],
         "en_name": "Mr. Bones"
       },
       "j_mystic_summit": {
         "name": "Sommet mystique",
         "text": [
-          "Multi. {C:mult}+#1#{} lorsqu",
+          "Multi. {C:mult}+#1#{} lorsqu'il y a",
           "{C:attention}#2#{} défausse",
           "restante(s)"
         ],
@@ -857,7 +857,7 @@
         "en_name": "Oops! All 6s"
       },
       "j_order": {
-        "name": "L",
+        "name": "L'Ordre",
         "text": [
           "Multi. {X:mult,C:white}x#1#{} si",
           "la main jouée contient",
@@ -878,7 +878,7 @@
         "name": "Perkeo",
         "text": [
           "Crée une copie {C:dark_edition}Négative{}",
-          "d",
+          "d'{C:attention}1{} carte {C:attention}consommable{} aléatoire",
           "en votre possession",
           "à la fin du {C:attention}magasin"
         ],
@@ -924,7 +924,7 @@
         "name": "Carton rouge",
         "text": [
           "Ce Joker octroie ",
-          "{C:red}+#1#{} Multi. lorsqu",
+          "{C:red}+#1#{} Multi. lorsqu'un",
           "{C:attention}Paquet Booster{} est passé",
           "{C:inactive}(Actuellement : {C:red}+#2#{C:inactive} Multi.)"
         ],
@@ -936,7 +936,7 @@
           "Chaque carte {C:attention}Figure{}",
           "tenue en main a",
           "{C:green}#2# chance(s) sur #3#{}",
-          "d"
+          "d'octroyer {C:money}#1# ${}"
         ],
         "en_name": "Reserved Parking"
       },
@@ -1008,7 +1008,7 @@
         "en_name": "Satellite"
       },
       "j_scary_face": {
-        "name": "Figures d",
+        "name": "Figures d'effroi",
         "text": [
           "Les cartes {C:attention}Figure{} jouées",
           "octroient {C:chips}+#1#{} Jetons",
@@ -1042,7 +1042,7 @@
           "{X:mult,C:white} x#1# {} au Multi. si",
           "la main jouée contient",
           "une carte {C:clubs}Trèfle{} et une carte marquante",
-          "de n"
+          "de n'importe quelle {C:attention}couleur"
         ],
         "en_name": "Seeing Double"
       },
@@ -1107,7 +1107,7 @@
         "text": [
           "Les cartes {C:attention}Figure{} jouées",
           "octroient {C:mult}+#1#{} au Multi.",
-          "lorsqu"
+          "lorsqu'elles marquent des points"
         ],
         "en_name": "Smiley Face"
       },
@@ -1120,10 +1120,10 @@
         "en_name": "Sock and Buskin"
       },
       "j_space": {
-        "name": "Joker de l",
+        "name": "Joker de l'espace",
         "text": [
           "{C:green}#1# chance(s) sur #2#{}",
-          "d",
+          "d'augmenter le niveau",
           "de la {C:attention}main de poker{} jouée"
         ],
         "en_name": "Space Joker"
@@ -1132,7 +1132,7 @@
         "name": "Plouf",
         "text": [
           "Chaque {C:attention}carte jouée",
-          "compte dans l"
+          "compte dans l'attribution des points"
         ],
         "en_name": "Splash"
       },
@@ -1147,7 +1147,7 @@
         "en_name": "Square Joker"
       },
       "j_steel_joker": {
-        "name": "Joker d",
+        "name": "Joker d'acier",
         "text": [
           "Octroie Multi. {X:mult,C:white}x#1# {}.",
           "pour chaque {C:attention}carte Acier",
@@ -1187,7 +1187,7 @@
       "j_supernova": {
         "name": "Supernova",
         "text": [
-          "Le Multi. augmente d",
+          "Le Multi. augmente d'une valeur égale au nombre de fois qu'une",
           "{C:attention}main de poker{} a été",
           "jouée durant cette partie"
         ],
@@ -1223,7 +1223,7 @@
         "en_name": "Throwback"
       },
       "j_ticket": {
-        "name": "Ticket d",
+        "name": "Ticket d'or",
         "text": [
           "Les cartes {C:attention}Or{} jouées",
           "octroient {C:money}#1# ${} en marquant des points"
@@ -1233,7 +1233,7 @@
       "j_to_the_moon": {
         "name": "Vers les étoiles",
         "text": [
-          "Gagnez {C:money}#1# ${} d",
+          "Gagnez {C:money}#1# ${} d'{C:attention}intérêt{}",
           "supplémentaire par tranche de {C:money}5 ${}",
           "possédée à la fin de la manche"
         ],
@@ -1253,7 +1253,7 @@
         "name": "Carte à collectionner",
         "text": [
           "Si la {C:attention}première défausse{} de la manche",
-          "ne contient qu",
+          "ne contient qu'{C:attention}une{} carte, détruisez-la",
           "et gagnez {C:money}#1# $"
         ],
         "en_name": "Trading Card"
@@ -1272,7 +1272,7 @@
         "text": [
           "Les {C:attention}Rois{} et les",
           "{C:attention}Dames{} jouées octroient chacun",
-          "{X:mult,C:white} x#1# {} au Multi. lorsqu"
+          "{X:mult,C:white} x#1# {} au Multi. lorsqu'ils marquent des points"
         ],
         "en_name": "Triboulet"
       },
@@ -1326,7 +1326,7 @@
         "text": [
           "Ce Joker octroie Multi. {X:mult,C:white} x#1# {} ",
           "pour chaque {C:attention}carte améliorée{} jouée ;",
-          "supprime {C:attention}l",
+          "supprime {C:attention}l'amélioration de cartes",
           "{C:inactive}(Actuellement : Multi. {X:mult,C:white} x#2# {C:inactive})"
         ],
         "en_name": "Vampire"
@@ -1336,12 +1336,12 @@
         "text": [
           "Chaque {C:attention}10{} ou {C:attention}4 joué",
           "octroie {C:chips}+#1#{} Jetons et",
-          "{C:mult}+#2#{} au Multi. lorsqu"
+          "{C:mult}+#2#{} au Multi. lorsqu'il marque des points"
         ],
         "en_name": "Walkie Talkie"
       },
       "j_wee": {
-        "name": "P",
+        "name": "P'tit joker",
         "text": [
           "Ce Joker octroie",
           "{C:chips}+#2#{} Jetons lorsque chaque",
@@ -1364,7 +1364,7 @@
         "text": [
           "Les cartes jouées avec",
           "une couleur {C:spades}#2#{} octroient",
-          "{C:mult}+#1#{} au Multi. lorsqu"
+          "{C:mult}+#1#{} au Multi. lorsqu'elles marquent des points"
         ],
         "en_name": "Wrathful Joker"
       },
@@ -1408,7 +1408,7 @@
         ]
       },
       "bl_eye": {
-        "name": "L",
+        "name": "L'œil",
         "text": [
           "Pas de types de main",
           "répétés cette manche-ci"
@@ -1425,7 +1425,7 @@
         "name": "Cloche céruléenne",
         "text": [
           "Force la sélection",
-          "systématique d"
+          "systématique d'une carte"
         ]
       },
       "bl_final_heart": {
@@ -1439,7 +1439,7 @@
         "name": "Feuille verte",
         "text": [
           "Toutes les cartes perdent leurs bonus",
-          "jusqu"
+          "jusqu'à ce qu'un Joker soit vendu"
         ]
       },
       "bl_final_vessel": {
@@ -1463,7 +1463,7 @@
         ]
       },
       "bl_goad": {
-        "name": "L",
+        "name": "L'aiguillon",
         "text": [
           "Toutes les cartes Pique",
           "perdent leurs bonus"
@@ -1477,7 +1477,7 @@
         ]
       },
       "bl_hook": {
-        "name": "L",
+        "name": "L'hameçon",
         "text": [
           "Défausse 2 cartes aléatoires",
           "par main jouée"
@@ -1506,21 +1506,21 @@
       "bl_mouth": {
         "name": "La bouche",
         "text": [
-          "Ne jouez qu",
+          "Ne jouez qu'un seul type",
           "de main cette manche-ci"
         ]
       },
       "bl_needle": {
-        "name": "L",
+        "name": "L'aiguille",
         "text": [
-          "Ne jouez qu"
+          "Ne jouez qu'une main"
         ]
       },
       "bl_ox": {
         "name": "Le bœuf",
         "text": [
           "Jouer #1#",
-          "fixe l"
+          "fixe l'argent à 0 $"
         ]
       },
       "bl_pillar": {
@@ -1568,7 +1568,7 @@
         ]
       },
       "bl_water": {
-        "name": "L",
+        "name": "L'eau",
         "text": [
           "Commencez sans",
           "aucune défausse"
@@ -1658,7 +1658,7 @@
           "À la fin de la manche :",
           "{C:money}#1# ${s:0.85} par {C:blue}main restante",
           "{C:money}#2# ${s:0.85} par {C:red}défausse restante",
-          "Vous ne percevez pas d"
+          "Vous ne percevez pas d'{C:attention}intérêts"
         ]
       },
       "b_magic": {
@@ -1782,7 +1782,7 @@
         "name": "Carte Chance",
         "text": [
           "{C:green}#1# chance(s) sur #3#{}",
-          "d",
+          "d'obtenir {C:mult}+#2#{} au Multi.",
           "{C:green}#1# chance(s) sur #5#{}",
           "de gagner {C:money}#4# $"
         ]
@@ -1812,7 +1812,7 @@
         "name": "Carte Sauvage",
         "text": [
           "Peut être utilisée",
-          "comme n"
+          "comme n'importe quelle couleur"
         ]
       }
     },
@@ -1843,15 +1843,15 @@
         ]
       },
       "c_emperor": {
-        "name": "L",
+        "name": "L'Empereur",
         "text": [
-          "Crée jusqu",
+          "Crée jusqu'à {C:attention}#1#",
           "cartes de {C:tarot}Tarot{} aléatoires",
           "{C:inactive}(Selon la place disponible)"
         ]
       },
       "c_empress": {
-        "name": "L",
+        "name": "L'Impératrice",
         "text": [
           "Améliore {C:attention}#1#",
           "cartes sélectionnées en",
@@ -1883,16 +1883,16 @@
         ]
       },
       "c_hermit": {
-        "name": "L",
+        "name": "L'Ermite",
         "text": [
-          "Double l",
+          "Double l'argent",
           "{C:inactive}({C:money}#1# ${C:inactive} au maximum)"
         ]
       },
       "c_high_priestess": {
         "name": "La Papesse",
         "text": [
-          "Crée jusqu",
+          "Crée jusqu'à {C:attention}#1#",
           "cartes {C:planet}Planète{} aléatoires",
           "{C:inactive}(Selon la place disponible)"
         ]
@@ -1914,7 +1914,7 @@
         ]
       },
       "c_lovers": {
-        "name": "L",
+        "name": "L'Amoureux",
         "text": [
           "Améliore {C:attention}#1#{} carte",
           "sélectionnée en",
@@ -1932,15 +1932,15 @@
       "c_moon": {
         "name": "La Lune",
         "text": [
-          "Convertit jusqu",
+          "Convertit jusqu'à",
           "{C:attention}#1#{} cartes sélectionnées",
           "pour les changer en {V:1}#2#{}"
         ]
       },
       "c_star": {
-        "name": "L",
+        "name": "L'Étoile",
         "text": [
-          "Convertit jusqu",
+          "Convertit jusqu'à",
           "{C:attention}#1#{} cartes sélectionnées",
           "pour les changer en {V:1}#2#{}"
         ]
@@ -1949,14 +1949,14 @@
         "name": "La Force",
         "text": [
           "Augmente la valeur",
-          "d",
+          "d'un maximum de {C:attention}#1#{} cartes",
           "sélectionnées de {C:attention}1"
         ]
       },
       "c_sun": {
         "name": "Le Soleil",
         "text": [
-          "Convertit jusqu",
+          "Convertit jusqu'à",
           "{C:attention}#1#{} cartes sélectionnées",
           "pour les changer en {V:1}#2#{}"
         ]
@@ -1981,7 +1981,7 @@
       "c_wheel_of_fortune": {
         "name": "La Roue de Fortune",
         "text": [
-          "{C:green}#1# chance(s) sur #2#{} d",
+          "{C:green}#1# chance(s) sur #2#{} d'ajouter une édition",
           "{C:dark_edition}Brillantes{}, {C:dark_edition}Holographique{} ou",
           "{C:dark_edition}Polychrome{}",
           "à un {C:attention}Joker au hasard"
@@ -1990,7 +1990,7 @@
       "c_world": {
         "name": "Le Monde",
         "text": [
-          "Convertit jusqu",
+          "Convertit jusqu'à",
           "{C:attention}#1#{} cartes sélectionnées",
           "pour les changer en {V:1}#2#{}"
         ]
@@ -2110,7 +2110,7 @@
       "c_ankh": {
         "name": "Ankh",
         "text": [
-          "Crée une copie d",
+          "Crée une copie d'un",
           "{C:attention}Joker{} aléatoire, détruit",
           "tous les autres Jokers"
         ]
@@ -2128,14 +2128,14 @@
         "text": [
           "Augmente chaque",
           "{C:legendary,E:1}main de poker",
-          "d"
+          "d'{C:attention}1{} niveau"
         ]
       },
       "c_cryptid": {
         "name": "Cryptide",
         "text": [
           "Crée {C:attention}#1#{} copies",
-          "d",
+          "d'{C:attention}une{} carte sélectionnée",
           "dans votre main"
         ]
       },
@@ -2224,7 +2224,7 @@
         ]
       },
       "c_soul": {
-        "name": "L",
+        "name": "L'âme",
         "text": [
           "Crée un",
           "Joker {C:legendary,E:1}Légendaire{}",
@@ -2234,7 +2234,7 @@
       "c_talisman": {
         "name": "Talisman",
         "text": [
-          "Ajoute un {C:attention}Sceau d",
+          "Ajoute un {C:attention}Sceau d'or{}",
           "à {C:attention}1{} carte",
           "aléatoire de votre main"
         ]
@@ -2252,7 +2252,7 @@
         "text": [
           "Crée une carte",
           "Joker {C:red}Rare{C:attention}{},",
-          "fixe l"
+          "fixe l'argent à {C:money}0 $"
         ]
       }
     },
@@ -2283,7 +2283,7 @@
         ]
       },
       "v_directors_cut": {
-        "name": "Director",
+        "name": "Director's Cut",
         "text": [
           "Renouveler la Blinde Boss",
           "{C:attention}1{} fois par mise initiale,",
@@ -2349,8 +2349,8 @@
         "name": "Arbre à monnaie",
         "text": [
           "Augmentez le total",
-          "d",
-          "à chaque manche jusqu"
+          "d'intérêts gagnés",
+          "à chaque manche jusqu'à {C:money}#1# ${}"
         ]
       },
       "v_nacho_tong": {
@@ -2374,7 +2374,7 @@
         "name": "Globe de présage",
         "text": [
           "Les cartes {C:spectral}Spectrales{} peuvent",
-          "apparaître dans n",
+          "apparaître dans n'importe quel",
           "{C:attention}Paquet Arcana"
         ]
       },
@@ -2437,7 +2437,7 @@
         ]
       },
       "v_reroll_glut": {
-        "name": "Comme s",
+        "name": "Comme s'il en pleuvait",
         "text": [
           "Les renouvellements coûtent",
           "{C:money}#1# ${} moins cher"
@@ -2462,8 +2462,8 @@
         "name": "Capital de départ",
         "text": [
           "Augmentez le total",
-          "d",
-          "à chaque manche jusqu"
+          "d'intérêts gagnés",
+          "à chaque manche jusqu'à {C:money}#1# ${}"
         ]
       },
       "v_tarot_merchant": {

@@ -599,6 +599,7 @@ async function main() {
   }
 
   await import('./sync-trust-footer.mjs');
+  await import('./localize-ui.mjs');
   console.log(`Wrote ${outputs.length} files.`);
 }
 

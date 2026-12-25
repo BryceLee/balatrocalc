@@ -1,0 +1,119 @@
+// Writes the calculator interface text of the localized pages.
+//
+//   node tools/localize-ui.mjs           update <lang>/index.html and assets/i18n/ui-<lang>.js
+//   node tools/localize-ui.mjs --check   fail if a page is stale or still has English interface text
+//
+// Source: i18n/ui/<lang>.json. `strings` maps the exact English text to its
+// translation, `tips` holds [name, description] of each card modifier button.
+// The text goes into the HTML itself, so nothing is swapped after load.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const UI_LANGS = ['cn', 'tw', 'ja', 'ko', 'fr', 'de', 'es', 'ru'];
+
+// Same word in every language, or a name.
+const KEEP = new Set(['balatrocalc', 'kleinfreund/balatrolator', 'BalatroCalc', 'A', 'X', 'x', 'EN', 'English', '&nbsp;', 'Berechnung', 'Spielplan']);
+
+const squash = (text) => text.replace(/\s+/g, ' ').trim();
+const escapeHtml = (text) => text.replace(/&(?!\w+;|#)/g, '&amp;').replace(/</g, '&lt;');
+const escapeAttr = (text) => escapeHtml(text).replace(/"/g, '&quot;');
+const decode = (text) => text.replace(/&amp;/g, '&').replace(/&#39;|&rsquo;/g, "'").replace(/&quot;/g, '"');
+
+function splitPage(html) {
+  // Parts that are not interface: head, scripts, the written SEO content and the language list.
+  const skip = /<head[\s\S]*?<\/head>|<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<select[\s\S]*?<\/select>|<!--(?! I18N_SEO)[\s\S]*?-->|<div id="how-it-works"[\s\S]*?<!-- I18N_SEO_BLOCK_END -->/g;
+  const parts = [];
+  let last = 0;
+  for (const match of html.matchAll(skip)) {
+    parts.push({ ui: true, text: html.slice(last, match.index) }, { ui: false, text: match[0] });
+    last = match.index + match[0].length;
+  }
+  parts.push({ ui: true, text: html.slice(last) });
+  return parts;
+}
+
+// Pages already hold the previous translation; read it back so an edited string is replaced too.
+function renamedStrings(file, strings) {
+  if (!fs.existsSync(file)) return new Map();
+  const previous = JSON.parse(fs.readFileSync(file, 'utf8').match(/window\.UI_STRINGS = (.*);/)[1]);
+  return new Map(Object.keys(previous)
+    .filter((key) => strings[key] && strings[key] !== previous[key])
+    .map((key) => [squash(previous[key]), strings[key]]));
+}
+
+function localize(html, { strings, tips }, renamed, left) {
+  const known = new Set(Object.values(strings).map(squash));
+  const lookup = (raw) => {
+    const text = decode(squash(raw));
+    if (renamed.has(text)) return renamed.get(text);
+    if (Object.hasOwn(strings, text)) return strings[text];
+    if (/[A-Za-z]{2}/.test(text) && !known.has(text) && !KEEP.has(text)) left.push(text);
+    return null;
+  };
+
+  return splitPage(html).map((part) => {
+    if (!part.ui) return part.text;
+    const held = [];
+    let text = part.text.replace(
+      /(oggleCardModifier\('(\w+)'\)[\s\S]*?<span class="tooltiptext">)[\s\S]*?(\n\s*<\/div>)/g,
+      (match, before, modifier, after) => {
+        if (!tips[modifier]) {
+          left.push(`tooltip: ${modifier}`);
+          return match;
+        }
+        const [name, description] = tips[modifier];
+        held.push(`<span class="desc"><span class="descContent">${description}</span></span><span class="modifierName"><span class="descContent">${name}</span></span></span>`);
+        return `${before}\u0000${held.length - 1}\u0000${after}`;
+      }
+    );
+    text = text.replace(/>([^<>]+)(?=<|$)/g, (match, raw) => {
+      const translated = lookup(raw);
+      if (translated === null) return match;
+      const [, start, end] = raw.match(/^(\s*)[\s\S]*?(\s*)$/);
+      return `>${start}${escapeHtml(translated)}${end}`;
+    });
+    text = text.replace(/ (title|placeholder|aria-label|alt)="([^"]+)"/g, (match, name, raw) => {
+      const translated = lookup(raw);
+      return translated === null ? match : ` ${name}="${escapeAttr(translated)}"`;
+    });
+    return text.replace(/\u0000(\d+)\u0000/g, (match, index) => held[index]);
+  }).join('');
+}
+
+const check = process.argv.includes('--check');
+let failed = false;
+
+for (const lang of UI_LANGS) {
+  const dictionary = JSON.parse(fs.readFileSync(path.join(root, 'i18n/ui', `${lang}.json`), 'utf8'));
+  const runtimeTag = `<script type="text/javascript" src="assets/i18n/ui-${lang}.js"></script>`;
+  const runtimePath = path.join(root, 'assets/i18n', `ui-${lang}.js`);
+  const pagePath = path.join(root, lang, 'index.html');
+  const page = fs.readFileSync(pagePath, 'utf8');
+  const left = [];
+  let next = localize(page, dictionary, renamedStrings(runtimePath, dictionary.strings), left);
+  if (!next.includes(runtimeTag)) {
+    next = next.replace(/( *)<script type="text\/javascript" src="hoverCard\.js"><\/script>/, (tag, indent) => `${indent}${runtimeTag}\n${tag}`);
+  }
+
+  const outputs = [
+    [pagePath, next],
+    [runtimePath, `// Generated by tools/localize-ui.mjs from i18n/ui/${lang}.json\nwindow.UI_STRINGS = ${JSON.stringify(dictionary.strings)};\n`],
+  ];
+  for (const [file, content] of outputs) {
+    if (fs.existsSync(file) && fs.readFileSync(file, 'utf8') === content) continue;
+    if (check) {
+      console.error(`${path.relative(root, file)} is out of date: run node tools/localize-ui.mjs`);
+      failed = true;
+    } else {
+      fs.writeFileSync(file, content);
+    }
+  }
+  if (left.length) {
+    console.error(`${lang}: English left on the page: ${[...new Set(left)].join(' | ')}`);
+    failed = true;
+  }
+}
+
+if (failed) process.exitCode = 1;

@@ -122,7 +122,7 @@ for (const [filePath, documentHtml] of htmlFilesWithTopNav) {
     `${relativePath} should expose exactly one Hand Levels tab`
   );
 
-  const calculatorIndex = destinations.findIndex(([, label]) => label === 'calculator');
+  const calculatorIndex = destinations.findIndex(([href, label]) => label === 'calculator' || /^\/(?:[a-z-]+\/)?$/.test(href));
   const handLevelsIndex = destinations.findIndex(([href]) => href === '/balatro-hand-levels');
   assert.equal(
     handLevelsIndex,
