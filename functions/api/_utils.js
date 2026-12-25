@@ -73,7 +73,7 @@ export function planConfig(plan) {
       yearly: { amount: 49, days: 365 },
       lifetime: { amount: 100, days: null }
     },
-    // One-time "Remove ads" purchase on the homepage ad slot (ad-slot.js).
+    // Historical product only: retain the price for capture and existing entitlements.
     noads: {
       lifetime: { amount: 3, days: null }
     }

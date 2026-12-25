@@ -35,26 +35,18 @@ function getAllowedAdminEmails(env) {
 
 const TRACKER_TAG = '<script defer src="/bc-analytics.js"></script>';
 
-// Visitor country from Cloudflare (two letters, or '' when unknown). ad-slot.js uses it
-// to keep ads off for US visitors.
-export function countryTag(request) {
-  const raw = String(request.cf?.country || request.headers.get('cf-ipcountry') || '').toUpperCase();
-  const country = /^[A-Z]{2}$/.test(raw) ? raw : '';
-  return `<script>window.bcCountry=${JSON.stringify(country)};</script>`;
-}
-
-// Adds the first-party behavior tracker (and the visitor country) to every public HTML page.
+// Adds the first-party behavior tracker to public HTML pages.
 async function withBehaviorTracker(request, env, next) {
   const response = await next();
   if (typeof HTMLRewriter === 'undefined') return response;
   if (request.method !== 'GET' || response.status !== 200) return response;
   const type = response.headers.get('content-type') || '';
   if (!type.includes('text/html')) return response;
-  const tags = countryTag(request) + (env.BEHAVIOR_TRACKING === 'off' ? '' : TRACKER_TAG);
+  const tags = env.BEHAVIOR_TRACKING === 'off' ? '' : TRACKER_TAG;
   const rewritten = new HTMLRewriter()
-    .on('head', { element(element) { element.append(tags, { html: true }); } })
+    .on('head', { element(element) { if (tags) element.append(tags, { html: true }); } })
     .transform(response);
-  // The page now differs per visitor country, so shared caches must not reuse it.
+  // Preserve the existing cache behavior for rewritten pages.
   const headers = new Headers(rewritten.headers);
   headers.set('Cache-Control', 'private, no-cache');
   return new Response(rewritten.body, { status: rewritten.status, statusText: rewritten.statusText, headers });
@@ -101,7 +93,7 @@ async function handleRequest({ request, next, env, data }) {
     return new Response('Invalid path', { status: 400, headers: { 'Cache-Control': 'private, no-store' } });
   }
   if (!path.startsWith('/admin') && !path.startsWith('/api/admin')) {
-    // The ad frame page runs inside a sandboxed iframe; tracking it would only add fake visitors.
+    // Keep the retired frame compatibility page inert, even on cached visits.
     if (path.startsWith('/api/') || path.startsWith('/adsterra-')) return next();
     return withBehaviorTracker(request, env, next);
   }

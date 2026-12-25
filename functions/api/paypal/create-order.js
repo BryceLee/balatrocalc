@@ -21,6 +21,11 @@ export async function onRequestPost({ request, env }) {
   const plan = body.plan;
   const config = planConfig(plan);
   if (!config) return errorResponse('Invalid plan');
+  // The old advertising placement is retired; do not charge users for removing it.
+  // Capture and restore of orders created before retirement remain available.
+  if (config.feature === 'noads') {
+    return errorResponse('This ad-free product is no longer for sale.', 410);
+  }
   if (config.period !== 'lifetime') {
     return errorResponse('Plan not supported for one-time order');
   }
@@ -30,10 +35,8 @@ export async function onRequestPost({ request, env }) {
     membershipsOnly: true
   });
   if (activeLifetime) {
-    const product = config.feature === 'noads' ? 'ad-free access' : 'lifetime Seed Pro access';
-    const action = config.feature === 'noads' ? 'Restore' : 'Check subscription';
     return errorResponse(
-      `This email already has ${product}. Use ${action} instead of starting another PayPal order.`,
+      'This email already has lifetime Seed Pro access. Use Check subscription instead of starting another PayPal order.',
       409,
       activeLifetime
     );
@@ -60,7 +63,7 @@ export async function onRequestPost({ request, env }) {
         }
       ],
       application_context: {
-        brand_name: config.feature === 'noads' ? 'BalatroCalc' : 'Balatro Seed Analyzer',
+        brand_name: 'Balatro Seed Analyzer',
         return_url: returnUrl,
         cancel_url: cancelUrl,
         user_action: 'PAY_NOW'

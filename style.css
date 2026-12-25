@@ -703,61 +703,7 @@ a:hover {
   padding: 24px 18px 36px;
 }
 
-/* One small ad slot (ad-slot.js). Wide screens: beside the content column.
-   Narrower screens: a centered 300x250 box at the top of the content below the calculator. */
-.sideAdSlot {
-  width: 300px;
-  margin: 0 auto 20px;
-}
-
-.sideAdSlot[hidden] {
-  display: none;
-}
-
-.sideAdSlot iframe {
-  display: block;
-  width: 300px;
-  height: 250px;
-  border: 0;
-  overflow: hidden;
-  background: rgba(0, 0, 0, 0.12);
-  border-radius: 6px;
-}
-
-.sideAdSlot__label {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 4px;
-  font-size: 11px;
-  color: rgba(255, 255, 255, 0.55);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.sideAdSlot__remove {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: #ffd76a;
-  font: inherit;
-  text-transform: none;
-  letter-spacing: 0;
-  text-decoration: underline;
-  cursor: pointer;
-}
-
-/* 980px column + 28px gap + 300px ad must fit on both sides: 980 + 2 * 328 = 1636px. */
-@media (min-width: 1660px) {
-  .sideAdSlot {
-    position: absolute;
-    top: 24px;
-    left: calc(100% + 28px);
-    z-index: 30;
-    margin: 0;
-  }
-}
-
+/* Existing noads purchase return/restore dialog. */
 .removeAdsModal {
   position: fixed;
   inset: 0;
@@ -816,19 +762,11 @@ a:hover {
   font-size: 15px;
 }
 
-.removeAdsModal__pay,
 .removeAdsModal__restore {
   padding: 11px 12px;
   border-radius: 8px;
   font-size: 15px;
   cursor: pointer;
-}
-
-.removeAdsModal__pay {
-  border: 0;
-  background: #ffd700;
-  color: #1a1a1a;
-  font-weight: 700;
 }
 
 .removeAdsModal__restore {
