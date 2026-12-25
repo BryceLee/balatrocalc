@@ -23,7 +23,7 @@ const jokerCosts = [
    8, 4, 5, 5, 6, 8, 8, 8, 8, 8,
    5, 8, 8, 5, 7, 6, 5, 6, 8, 4,
    6, 6, 5, 4, 7, 4, 7, 5, 7, 4,
-   7, 8, 8, 6, 5, 6, 6,10, 6, 7,
+   7, 8, 8, 8, 5, 6, 6,10, 6, 7,
    7, 7, 7,20,20,20,20,20, 6, 7,
    0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
    4, 6, 6, 5, 5, 8, 3, 5, 6, 6,
@@ -119,6 +119,8 @@ const EXTRA_CHIPS = 5;
 const CARD_DISABLED = 6;
 // const CARD_ID = 7;
 const EXTRA_EXTRA_CHIPS = 8;
+// enhancement a played card scores with, after Vampire / Midas Mask changed it
+const SCORED_ENHANCEMENT = 9;
 
 const JOKER = 0;
 const VALUE = 1;
@@ -230,13 +232,9 @@ class Hand {
   SmearedJoker = false; // hearts = diamonds, clubs = spades
   Splash = false; // every card is counted in scoring
 
-  hasVampire = false;
-  Vampire = false;
   BaseballCard = 0;
 
   RaisedFist = false;
-
-  MidasMaskas = false;
 
   compiledValues = [];
 
@@ -251,14 +249,20 @@ class Hand {
   hasFlush = false;
 
   compiledChips = 0;
-  compiledMult = [1, 0];
 
   compiledInHandPlusMult = [0, 0];
   compiledInHandTimesMult = [1, 0];
   cardCast = [];
   cardExtraExtraChips = [];
 
-  actualCardsInHand = [];
+
+  actualCardsInHand = null;
+  scoringCards = []; // involved cards and Stone cards
+  vampireGains = [];
+  busSawFace = [];
+  spaceJokers = 0;
+  parkingCards = [];
+  dollars = 0; // earned while scoring, counted by Bull and Bootstraps
 
   constructor({
     cards = [],
@@ -290,6 +294,30 @@ class Hand {
     this.TheEye = TheEye;
     this.PlasmaDeck = PlasmaDeck;
     this.Observatory = Observatory;
+  }
+
+  // does an effect with a 1 in `odds` chance happen?
+  rollChance(odds) {
+    switch(this.randomMode) {
+      case 0:
+        return true;
+      case 1:
+        return this.chanceMultiplier >= odds;
+      default:
+        return Math.random() * odds < this.chanceMultiplier;
+    }
+  }
+
+  // only for played cards that aren't debuffed
+  isSuit(card, suit) {
+    if(card[SCORED_ENHANCEMENT] === STONE) return false;
+    if(card[SCORED_ENHANCEMENT] === WILD) return true;
+    return this.SmearedJoker ? card[SUIT] % 2 === suit % 2 : card[SUIT] === suit;
+  }
+
+  isFace(card, enhancement) {
+    if(card[CARD_DISABLED]) return false;
+    return this.Pareidolia || (enhancement !== STONE && card[RANK] >= JACK && card[RANK] <= KING);
   }
 
   triggerJoker(joker, j) {
@@ -474,11 +502,11 @@ class Hand {
         break;
       case 85:
         // Yorick
-        this.mult = bigTimes(joker[VALUE], this.mult);
+        this.mult = bigTimes(Math.max(1, joker[VALUE]), this.mult);
         break;
       case 89:
         // Bootstraps
-        this.mult = bigAdd(joker[VALUE] * 2, this.mult);
+        this.mult = bigAdd(this.bootstrapsMult(joker[VALUE]), this.mult);
         break;
       case 102:
         // Blackboard
@@ -534,7 +562,7 @@ class Hand {
         break;
       case 147:
         // Bull
-        this.chips += 2 * joker[VALUE] + this.jokersExtraValue[j];
+        this.chips += 2 * Math.max(0, joker[VALUE] + this.dollars);
         break;
       case 150:
         // Flash Card
@@ -542,11 +570,11 @@ class Hand {
         break;
       case 151:
         // Popcorn
-        this.mult = bigAdd(20 - joker[VALUE] * 4, this.mult);
+        this.mult = bigAdd(Math.max(0, 20 - joker[VALUE] * 4), this.mult);
         break;
       case 152:
         // Ramen
-        this.mult = bigTimes(2 - joker[VALUE] / 100, this.mult);
+        this.mult = bigTimes(Math.max(1, 2 - joker[VALUE] / 100), this.mult);
         break;
       case 154:
         // Spare Trousers
@@ -571,70 +599,38 @@ class Hand {
 
   triggerCard(card, retrigger = false) {
     if(card[CARD_DISABLED]) return;
-    const notStone = card[ENHANCEMENT] !== STONE;
+    const enhancement = card[SCORED_ENHANCEMENT];
+    const notStone = enhancement !== STONE;
+    const cardChips = (notStone ? cardValues[card[RANK]] : 50) + card[EXTRA_CHIPS] + card[EXTRA_EXTRA_CHIPS];
 
-    if(notStone || this.hasVampire) {
-      this.chips += cardValues[card[RANK]] + card[EXTRA_CHIPS] + card[EXTRA_EXTRA_CHIPS];
-    }
+    this.chips += cardChips;
 
-    let luckyMult = 0;
-    let luckyMoney = 0;
     let luckyTriggers = 0;
 
-    if(!this.hasVampire) {
-      switch(card[ENHANCEMENT]) {
-        case BOUNS:
-          this.chips += 30;
-          break;
-        case MULT:
-          this.mult = bigAdd(4, this.mult);
-          break;
-        case GLASS:
-          this.mult = bigTimes(2, this.mult);
-          break;
-        case STONE:
-          this.chips += 50;
-          break;
-        case LUCKY:
-          let triggered = false;
-          switch(this.randomMode) {
-            case 0:
-              this.mult = bigAdd(20, this.mult);
-              luckyMult++;
-              luckyMoney++;
-              luckyTriggers++;
-              break;
-            case 1:
-              if(this.chanceMultiplier >= 5) {
-                this.mult = bigAdd(20, this.mult);
-                luckyMult++;
-                triggered = true;
-              }
-              if(this.chanceMultiplier >= 20) {
-                luckyMoney++;
-                triggered = true;
-              }
-              if(triggered) {
-                luckyTriggers++;
-              }
-              break;
-            case 2:
-              if(Math.random() < 0.2 * this.chanceMultiplier) {
-                this.mult = bigAdd(20, this.mult);
-                luckyMult++;
-                triggered = true;
-              }
-              if(Math.random() < 1/15 * this.chanceMultiplier) {
-                luckyMoney++;
-                triggered = true;
-              }
-              if(triggered) {
-                luckyTriggers++;
-              }
-              break;
-          }
-          break;
-      }
+    switch(enhancement) {
+      case BOUNS:
+        this.chips += 30;
+        break;
+      case MULT:
+        this.mult = bigAdd(4, this.mult);
+        break;
+      case GLASS:
+        this.mult = bigTimes(2, this.mult);
+        break;
+      case LUCKY:
+        if(this.rollChance(5)) {
+          this.mult = bigAdd(20, this.mult);
+          luckyTriggers = 1;
+        }
+        if(this.rollChance(15)) {
+          this.dollars += 20;
+          luckyTriggers = 1;
+        }
+        break;
+    }
+
+    if(card[SEAL] === GOLD_SEAL) {
+      this.dollars += 3;
     }
 
     switch(card[EDITION]) {
@@ -649,7 +645,7 @@ class Hand {
         break;
     }
 
-    const isFace = this.Pareidolia || (notStone && card[RANK] >= JACK && card[RANK] <= KING);
+    const isFace = this.isFace(card, enhancement);
 
     if(notStone) {
       for(let j = 0; j < this.jokers.length; j++) {
@@ -658,37 +654,25 @@ class Hand {
         switch(joker[JOKER]) {
           case 16:
             // Greedy Joker
-            if(card[SUIT] === DIAMONDS || (this.SmearedJoker && card[SUIT] === HEARTS)) {
-              this.mult = bigAdd(3, this.mult);
-            }
-            else if(card[SUIT] === true) {
+            if(this.isSuit(card, DIAMONDS)) {
               this.mult = bigAdd(3, this.mult);
             }
             break;
           case 17:
             // Lusty Joker
-            if(card[SUIT] === HEARTS || (this.SmearedJoker && card[SUIT] === DIAMONDS)) {
-              this.mult = bigAdd(3, this.mult);
-            }
-            else if(card[SUIT] === true) {
+            if(this.isSuit(card, HEARTS)) {
               this.mult = bigAdd(3, this.mult);
             }
             break;
           case 18:
             // Wrathful Joker
-            if(card[SUIT] === SPADES || (this.SmearedJoker && card[SUIT] === CLUBS)) {
-              this.mult = bigAdd(3, this.mult);
-            }
-            else if(card[SUIT] === true) {
+            if(this.isSuit(card, SPADES)) {
               this.mult = bigAdd(3, this.mult);
             }
             break;
           case 19:
             // Gluttonous Joker
-            if(card[SUIT] === CLUBS || (this.SmearedJoker && card[SUIT] === SPADES)) {
-              this.mult = bigAdd(3, this.mult);
-            }
-            else if(card[SUIT] === true) {
+            if(this.isSuit(card, CLUBS)) {
               this.mult = bigAdd(3, this.mult);
             }
             break;
@@ -731,30 +715,13 @@ class Hand {
             break;
           case 76:
             // The Idol
-            if(card[SUIT] === Math.abs(joker[VALUE]) % 4 && card[RANK] === Math.floor(Math.abs(joker[VALUE]) / 4) % 13) {
+            if(this.isSuit(card, Math.abs(joker[VALUE]) % 4) && card[RANK] === Math.floor(Math.abs(joker[VALUE]) / 4) % 13) {
               this.mult = bigTimes(2, this.mult);
             }
             break;
           case 80:
             // Bloodstone
-            if(card[SUIT] === HEARTS || (this.SmearedJoker && card[SUIT] === DIAMONDS)) {
-              switch(this.randomMode) {
-                case 0:
-                  this.mult = bigTimes(1.5, this.mult);
-                  break;
-                case 1:
-                  if(this.chanceMultiplier >= 2) {
-                    this.mult = bigTimes(1.5, this.mult);
-                  }
-                  break;
-                case 2:
-                  if(Math.random() < 1/2 * this.chanceMultiplier) {
-                    this.mult = bigTimes(1.5, this.mult);
-                  }
-                  break;
-              }
-            }
-            else if(card[SUIT] === true) {
+            if(this.isSuit(card, HEARTS)) {
               switch(this.randomMode) {
                 case 0:
                   this.mult = bigTimes(1.5, this.mult);
@@ -774,19 +741,13 @@ class Hand {
             break;
           case 81:
             // Arrowhead
-            if(card[SUIT] === SPADES || (this.SmearedJoker && card[SUIT] === CLUBS)) {
-              this.chips += 50;
-            }
-            else if(card[SUIT] === true) {
+            if(this.isSuit(card, SPADES)) {
               this.chips += 50;
             }
             break;
           case 82:
             // Onyx Agate
-            if(card[SUIT] === CLUBS || (this.SmearedJoker && card[SUIT] === SPADES)) {
-              this.mult = bigAdd(7, this.mult);
-            }
-            else if(card[SUIT] === true) {
+            if(this.isSuit(card, CLUBS)) {
               this.mult = bigAdd(7, this.mult);
             }
             break;
@@ -811,9 +772,23 @@ class Hand {
             // Lucky Cat
             this.jokersExtraValue[j] += luckyTriggers;
             break;
-          case 147:
-            // Bull
-            this.jokersExtraValue[j] += luckyMoney * 40;
+          case 35:
+            // Golden Ticket
+            if(enhancement === GOLD) {
+              this.dollars += 4;
+            }
+            break;
+          case 41:
+            // Business Card
+            if(isFace && this.rollChance(2)) {
+              this.dollars += 2;
+            }
+            break;
+          case 79:
+            // Rough Gem
+            if(this.isSuit(card, DIAMONDS)) {
+              this.dollars += 1;
+            }
             break;
           case 156:
             // Smiley Face
@@ -823,7 +798,7 @@ class Hand {
             break;
           case 157:
             // Ancient Joker
-            if(card[ENHANCEMENT] === WILD || (this.SmearedJoker ? card[SUIT] % 2 === Math.abs(joker[VALUE]) % 2 : card[SUIT] === Math.abs(joker[VALUE]) % 4)) {
+            if(this.isSuit(card, Math.abs(joker[VALUE]) % 4)) {
               this.mult = bigTimes(1.5, this.mult);
             }
             break;
@@ -845,6 +820,12 @@ class Hand {
           case 32:
             // Scary Face
             this.chips += 30;
+            break;
+          case 41:
+            // Business Card
+            if(this.rollChance(2)) {
+              this.dollars += 2;
+            }
             break;
           case 110:
             // Hiker
@@ -871,7 +852,7 @@ class Hand {
         switch(joker[JOKER]) {
           case 110:
             // Hiker
-            card[EXTRA_EXTRA_CHIPS] += 4;
+            card[EXTRA_EXTRA_CHIPS] += 5;
             break;
         }
       }
@@ -895,14 +876,13 @@ class Hand {
             break;
           case 25:
             // Hack
-            if(card[RANK] <= _5) {
+            if(notStone && card[RANK] <= _5) {
               this.triggerCard(card, true);
             }
             break;
           case 69:
             // Hanging Chad
-            if(this.jokersExtraValue[j] === 0) {
-              this.jokersExtraValue[j]++;
+            if(card === this.firstScoringCard) {
               this.triggerCard(card, true);
               this.triggerCard(card, true);
             }
@@ -975,6 +955,42 @@ class Hand {
     }
   }
 
+  // every card whose rank is part of the straight scores, including duplicates
+  findStraight(cards) {
+    const ranks = [];
+    for(let c = 0; c < cards.length; c++) {
+      (ranks[cards[c][RANK]] ||= []).push(cards[c]);
+    }
+
+    const needed = this.FourFingers ? 4 : 5;
+    let straight = [];
+    let length = 0;
+    let found = false;
+    let skipped = false;
+
+    // the Ace is both below 2 and above King
+    for(let i = 0; i < 14; i++) {
+      const rank = ranks[i === 0 ? ACE : i - 1];
+      if(rank) {
+        length++;
+        skipped = false;
+        straight.push(...rank);
+      }
+      else if(this.Shortcut && !skipped && i !== 13) {
+        skipped = true;
+      }
+      else {
+        if(found) break;
+        length = 0;
+        skipped = false;
+        straight = [];
+      }
+      if(length >= needed) found = true;
+    }
+
+    return found ? straight : false;
+  }
+
   getTypeOfHand() {
     // ES2019 apparently mandates stable sort
     const sortedCards = this.cards.filter(a => a[ENHANCEMENT] !== STONE).sort((a, b) => b[RANK] - a[RANK]);
@@ -984,37 +1000,7 @@ class Hand {
     let straight = false;
 
     if(sortedCards.length >= (this.FourFingers ? 4 : 5)) {
-      const lines = [
-        [sortedCards[0]],
-        [sortedCards[1]],
-      ];
-      if(this.FourFingers) {
-        lines.push([sortedCards[2]]);
-      }
-
-      for(let i = 1; i < sortedCards.length; i++) {
-        for(let l = 0; l < lines.length; l++) {
-          const val = lines[l][lines[l].length - 1][RANK];
-          if(sortedCards[i][RANK] + 1 === val) {
-            lines.push([...lines[l], sortedCards[i]]);
-          }
-          else if(this.Shortcut && sortedCards[i][RANK] + 2 === val) {
-            lines.push([...lines[l], sortedCards[i]]);
-          }
-        }
-      }
-
-      for(let i = 0; i < sortedCards.length; i++) {
-        for(let l = 0; l < lines.length; l++) {
-          const val = lines[l][lines[l].length - 1][RANK];
-          if(val === _2 && sortedCards[i][0] === ACE) {
-            lines.push([...lines[l], sortedCards[i]]);
-          }
-          else if(this.Shortcut && val === _3 && sortedCards[i][0] === ACE) {
-            lines.push([...lines[l], sortedCards[i]]);
-          }
-        }
-      }
+      straight = this.findStraight(sortedCards);
 
       let flushes = [
         [],[],[],[]
@@ -1023,21 +1009,14 @@ class Hand {
       for(let c = 0; c < this.cards.length; c++) {
         const card = this.cards[c];
         for(let i = 0; i < 4; i++) {
-          if(card[ENHANCEMENT] !== STONE && (card[ENHANCEMENT] === WILD || (this.SmearedJoker ? card[SUIT] % 2 == i : card[SUIT] === i))) {
+          if(card[ENHANCEMENT] !== STONE && ((card[ENHANCEMENT] === WILD && !card[CARD_DISABLED]) || (this.SmearedJoker ? card[SUIT] % 2 === i % 2 : card[SUIT] === i))) {
             flushes[i].push(card);
           }
         }
       }
 
-      for(let i = 0; i < flushes.length; i++) {
-        if(flushes[i].length > flush.length) {
-          flush = flushes[i];
-        }
-      }
-
-      if(lines[lines.length - 1].length >= (this.FourFingers ? 4 : 5)) {
-        straight = lines[lines.length - 1];
-      }
+      // the game takes the first suit that makes a flush, not the longest one
+      flush = [SPADES, HEARTS, CLUBS, DIAMONDS].map(suit => flushes[suit]).find(cards => cards.length >= (this.FourFingers ? 4 : 5)) || [];
     }
 
     if(flush.length < (this.FourFingers ? 4 : 5)) flush = false;
@@ -1078,7 +1057,7 @@ class Hand {
       this.hasPair = true;
     }
 
-    if(sortedCards.length >= 4) {
+    if(sortedCards.length >= 4 && !this.hasFourOfAKind) {
       if(sortedCards[0][RANK] === sortedCards[1][RANK]) {
         if(sortedCards[2][RANK] === sortedCards[3][RANK]) {
           this.hasTwoPair = true;
@@ -1215,28 +1194,18 @@ class Hand {
     this.hasStraight = false;
     this.hasFlush = false;
 
-    this.Vampire = false;
-
     this.compiledChips = 0;
-    this.compiledMult = [1, 0];
 
     this.compiledInHandPlusMult = [0, 0];
     this.compiledInHandTimesMult = [1, 0];
 
-    if(this.actualCardsInHand.length === 0) {
+    if(this.actualCardsInHand === null) {
       this.actualCardsInHand = this.cardsInHand.slice();
     }
-    else {
-      this.cardsInHand = this.actualCardsInHand.slice();
-    }
+    // a copy, because DNA adds a card
+    this.cardsInHand = this.actualCardsInHand.slice();
 
     this.lowestCard = false;
-
-    for(let c = 0; c < this.cards.length; c++) {
-      if(this.cards[c][ENHANCEMENT] === WILD) {
-        this.cards[c][SUIT] = true;
-      }
-    }
 
     // get hand type
     [this.typeOfHand, this.involvedCards] = this.getTypeOfHand();
@@ -1245,15 +1214,7 @@ class Hand {
       this.involvedCards = this.cards;
     }
 
-    if(this.typeOfHand >= 0) {
-      this.compiledChips = handChips[this.typeOfHand][0] + handChips[this.typeOfHand][2] * (this.hands[this.typeOfHand][LEVEL] - 1);
-      this.compiledMult = [handChips[this.typeOfHand][1] + handChips[this.typeOfHand][3] * (this.hands[this.typeOfHand][LEVEL] - 1), 0];
-
-      if(this.TheFlint) {
-        this.compiledChips /= 2;
-        this.compiledMult[0] /= 2;
-      }
-    }
+    this.compileBeforeScoring();
 
     // resolve jokers that require knowledge of hand
     for(let j = 0; j < this.jokers.length; j++) {
@@ -1267,13 +1228,6 @@ class Hand {
         case 9:
           // Stone Joker
           this.compiledChips += joker[VALUE] * 25;
-          if(this.hasVampire) {
-            for(let c = 0; c < this.involvedCards.length; c++) {
-              if(this.involvedCards[c][ENHANCEMENT] === STONE) {
-                this.compiledChips -= 25;
-              }
-            }
-          }
           break;
         case 21:
           // Banner
@@ -1281,18 +1235,7 @@ class Hand {
           break;
         case 27:
           // Steel Joker
-          if(this.hasVampire) {
-            let amount = joker[VALUE];
-            for(let c = 0; c < this.involvedCards.length; c++) {
-              if(this.involvedCards[c][ENHANCEMENT] === STEEL) {
-                amount++;
-              }
-            }
-            this.compiledValues[j] = 1 + (joker[VALUE] - amount) * 0.2;
-          }
-          else {
-            this.compiledValues[j] = 1 + joker[VALUE] * 0.2;
-          }
+          this.compiledValues[j] = 1 + joker[VALUE] * 0.2;
           break;
         case 28:
           // Raised Fist
@@ -1318,32 +1261,7 @@ class Hand {
           break;
         case 31:
           // Glass Joker
-          if(this.hasVampire) {
-            let amount = joker[VALUE];
-            for(let c = 0; c < this.cards.length; c++) {
-              if(this.cards[c][ENHANCEMENT] === GLASS) {
-                switch(this.randomMode) {
-                  case 0:
-                    amount++;
-                    break;
-                  case 1:
-                    if(this.chanceMultiplier >= 4) {
-                      amount++;
-                    }
-                    break;
-                  case 2:
-                    if(Math.random() < 0.25 * this.chanceMultiplier) {
-                      amount++;
-                    }
-                    break;
-                }
-              }
-            }
-            this.compiledValues[j] = 1 + (joker[VALUE] - amount) * 0.75;
-          }
-          else {
-            this.compiledValues[j] = 1 + joker[VALUE] * 0.75;
-          }
+          this.compiledValues[j] = 1 + joker[VALUE] * 0.75;
           break;
         case 40:
           // Wee Joker
@@ -1354,19 +1272,16 @@ class Hand {
           let club = false;
           let nonClub = false;
           let wildC = 0;
-          for(let c = 0; c < this.involvedCards.length; c++) {
-            if(this.involvedCards[c][CARD_DISABLED]) continue;
-            if(this.involvedCards[c][ENHANCEMENT] !== STONE) {
-              if(this.involvedCards[c][ENHANCEMENT] === WILD) {
-                wildC++;
-              }
-              else if(this.involvedCards[c][SUIT] === CLUBS) {
-                club = true;
-              }
-              else {
-                nonClub = true;
-              }
+          for(let c = 0; c < this.scoringCards.length; c++) {
+            const card = this.scoringCards[c];
+            if(card[CARD_DISABLED] || card[SCORED_ENHANCEMENT] === STONE) continue;
+            if(card[SCORED_ENHANCEMENT] === WILD) {
+              wildC++;
+              continue;
             }
+            // with Smeared Joker a black card is both a Club and a Spade
+            if(this.isSuit(card, CLUBS)) club = true;
+            if(card[SUIT] !== CLUBS || this.SmearedJoker) nonClub = true;
           }
           for(let i = 0; i < wildC; i++) {
             if(!club) club = true;
@@ -1379,49 +1294,34 @@ class Hand {
           break;
         case 60:
           // Flower Pot
-          let hearts = 0;
-          let diamonds = 0;
-          let clubs = 0;
-          let spades = 0;
+          const suitCounts = [0, 0, 0, 0];
           let wild = 0;
-          for(let c = 0; c < this.involvedCards.length; c++) {
-            if(this.involvedCards[c][CARD_DISABLED] && this.involvedCards[c][ENHANCEMENT] === WILD) continue;// seems to be a bug in balatro itself, remove when fixed?
-            if(this.involvedCards[c][ENHANCEMENT] !== STONE) {
-              if(this.involvedCards[c][ENHANCEMENT] === WILD && !this.involvedCards[c][CARD_DISABLED]) {
-                wild++;
-              }
-              else if(this.involvedCards[c][SUIT] === HEARTS) {
-                hearts = 1;
-              }
-              else if(this.involvedCards[c][SUIT] === DIAMONDS) {
-                diamonds = 1;
-              }
-              else if(this.involvedCards[c][SUIT] === CLUBS) {
-                clubs = 1;
-              }
-              else if(this.involvedCards[c][SUIT] === SPADES) {
-                spades = 1;
-              }
+          for(let c = 0; c < this.scoringCards.length; c++) {
+            const card = this.scoringCards[c];
+            if(card[SCORED_ENHANCEMENT] === STONE) continue;
+            if(card[SCORED_ENHANCEMENT] === WILD) {
+              if(!card[CARD_DISABLED]) wild++;
+            }
+            else {
+              // debuffed cards do count here, the same as in the game
+              suitCounts[card[SUIT]]++;
             }
           }
-          if(hearts + diamonds + clubs + spades + wild >= 4) {
+          let suitsFound = wild;
+          if(this.SmearedJoker) {
+            suitsFound += Math.min(2, suitCounts[HEARTS] + suitCounts[DIAMONDS]) + Math.min(2, suitCounts[CLUBS] + suitCounts[SPADES]);
+          }
+          else {
+            suitsFound += suitCounts.filter(count => count > 0).length;
+          }
+          if(suitsFound >= 4) {
             this.compiledValues[j] = true;
           }
           break;
         case 61:
           // Ride the Bus
-          if(!this.Pareidolia) {
-            let playedFace = false;
-            for(let c = 0; c < this.involvedCards.length; c++) {
-              if(this.involvedCards[c][CARD_DISABLED]) continue;
-              if(this.involvedCards[c][ENHANCEMENT] !== STONE && this.involvedCards[c][RANK] >= JACK && this.involvedCards[c][RANK] <= KING) {
-                playedFace = true;
-                break;
-              }
-            }
-            if(!playedFace) {
-              this.compiledValues[j] = joker[VALUE] + 1;
-            }
+          if(!this.busSawFace[j]) {
+            this.compiledValues[j] = joker[VALUE] + 1;
           }
           break;
         case 68:
@@ -1432,7 +1332,7 @@ class Hand {
           // Blackboard
           let allBlack = true;
           for(let c = 0; c < this.cardsInHand.length; c++) {
-            if(this.cardsInHand[c][ENHANCEMENT] === STONE || (this.cardsInHand[c][ENHANCEMENT] !== WILD && (this.cardsInHand[c][SUIT] === HEARTS || this.cardsInHand[c][SUIT] === DIAMONDS))) {
+            if(this.cardsInHand[c][ENHANCEMENT] === STONE || ((this.cardsInHand[c][ENHANCEMENT] !== WILD || this.cardsInHand[c][CARD_DISABLED]) && (this.cardsInHand[c][SUIT] === HEARTS || this.cardsInHand[c][SUIT] === DIAMONDS))) {
               allBlack = false;
               break;
             }
@@ -1452,13 +1352,7 @@ class Hand {
           break;
         case 104:
           // Ice Cream
-          this.compiledChips += 100 - 5 * joker[VALUE];
-          break;
-        case 105:
-          // DNA
-          if(this.cards.length === 1) {
-            this.cardsInHand.push(this.cards[0]);
-          }
+          this.compiledChips += Math.max(0, 100 - 5 * joker[VALUE]);
           break;
         case 107:
           //Blue joker
@@ -1475,22 +1369,7 @@ class Hand {
           break;
         case 122:
           // Vampire
-          this.compiledValues[j] = joker[VALUE];
-          if(this.Vampire) {
-            break;
-          }
-          this.Vampire = true;
-          for(let c = 0; c < this.involvedCards.length; c++) {
-            const card = this.involvedCards[c];
-            if((this.MidasMaskas && card[RANK] >= JACK && card[RANK] <= KING) || (this.MidasMaskas && this.Pareidolia)) {
-              this.compiledValues[j]++;
-            }
-            else {
-              if(card[ENHANCEMENT] > 0) {
-                this.compiledValues[j]++;
-              }
-            }
-          }
+          this.compiledValues[j] = joker[VALUE] + (this.vampireGains[j] || 0);
           break;
         case 129:
           // Obelisk
@@ -1521,7 +1400,7 @@ class Hand {
           break;
         case 142:
           // Clever Joker
-          if(this.hasTwoPair && !this.hasFourOfAKind) {
+          if(this.hasTwoPair) {
             this.compiledChips += 80;
           }
           break;
@@ -1555,7 +1434,9 @@ class Hand {
         case 30:
         case 77:
           // Blueprint
-          this.compiledValues[j] = this.compiledValues[this.cardCast[j]];
+          if(this.cardCast[j] !== undefined) {
+            this.compiledValues[j] = this.compiledValues[this.cardCast[j]];
+          }
           break;
       }
     }
@@ -1564,6 +1445,162 @@ class Hand {
     for(let c = 0; c < this.cardsInHand.length; c++) {
       this.triggerCardInHand(this.cardsInHand[c]);
     }
+
+    this.compileReservedParking();
+  }
+
+  // effects that happen, in joker order, before any card scores
+  compileBeforeScoring() {
+    this.vampireGains = [];
+    this.busSawFace = [];
+    this.spaceJokers = 0;
+
+    for(let c = 0; c < this.cards.length; c++) {
+      this.cards[c][SCORED_ENHANCEMENT] = this.cards[c][ENHANCEMENT];
+    }
+    this.scoringCards = this.cards.filter(card => card[ENHANCEMENT] === STONE || this.involvedCards.indexOf(card) >= 0);
+
+    for(let j = 0; j < this.jokers.length; j++) {
+      const joker = this.jokers[j];
+      if(joker[JOKER_DISABLED]) continue;
+      // Blueprint and Brainstorm can't copy Midas Mask or the growth of Vampire
+      const isCopy = this.cardCast[j] !== undefined;
+
+      switch(joker[JOKER]) {
+        case 53:
+          // Space Joker
+          this.spaceJokers++;
+          break;
+        case 61:
+          // Ride the Bus, checked here as Vampire can still reveal a face under a Stone Card
+          this.busSawFace[j] = this.scoringCards.some(card => this.isFace(card, card[SCORED_ENHANCEMENT]));
+          break;
+        case 105:
+          // DNA
+          if(this.cards.length === 1) {
+            const copy = this.cards[0].slice();
+            copy[ENHANCEMENT] = copy[SCORED_ENHANCEMENT];
+            this.cardsInHand.push(copy);
+          }
+          break;
+        case 122:
+          // Vampire
+          if(isCopy) break;
+          this.vampireGains[j] = 0;
+          for(let c = 0; c < this.scoringCards.length; c++) {
+            const card = this.scoringCards[c];
+            if(card[SCORED_ENHANCEMENT] > 0 && !card[CARD_DISABLED]) {
+              card[SCORED_ENHANCEMENT] = 0;
+              this.vampireGains[j]++;
+            }
+          }
+          break;
+        case 130:
+          // Midas Mask
+          if(isCopy) break;
+          for(let c = 0; c < this.scoringCards.length; c++) {
+            const card = this.scoringCards[c];
+            if(this.isFace(card, card[SCORED_ENHANCEMENT])) {
+              card[SCORED_ENHANCEMENT] = GOLD;
+            }
+          }
+          break;
+      }
+    }
+  }
+
+  // Its value is a number of $5, so the exact amount is only known next to a Bull
+  bootstrapsMult(value) {
+    const bull = this.actualJokers.find(joker => joker[JOKER] === 147 && Math.floor(joker[VALUE] / 5) === value);
+    const dollars = bull ? bull[VALUE] : value * 5;
+    return 2 * Math.max(0, Math.floor((dollars + this.dollars) / 5));
+  }
+
+  // Reserved Parking only matters for the score through Bull and Bootstraps
+  compileReservedParking() {
+    this.parkingCards = [];
+
+    const has = id => this.jokers.some(joker => !joker[JOKER_DISABLED] && joker[JOKER] === id);
+    if(!has(136) || !(has(147) || has(89))) return;
+
+    const count = id => this.jokers.filter(joker => !joker[JOKER_DISABLED] && joker[JOKER] === id).length;
+    for(let c = 0; c < this.cardsInHand.length; c++) {
+      const card = this.cardsInHand[c];
+      if(!this.isFace(card, card[ENHANCEMENT])) continue;
+      const notStone = card[ENHANCEMENT] !== STONE;
+
+      this.parkingCards.push({
+        chances: count(136),
+        retriggers: (card[SEAL] === RED_SEAL ? 1 : 0) + count(14),
+        // cards held in hand are only retriggered if they did something
+        hasOtherEffect: card[ENHANCEMENT] === STEEL ||
+          (notStone && card[RANK] === KING && has(126)) ||
+          (notStone && card[RANK] === QUEEN && has(62)) ||
+          this.jokers.some((joker, j) => !joker[JOKER_DISABLED] && joker[JOKER] === 28 && this.compiledValues[j] === card)
+      });
+    }
+  }
+
+  // hand level, Space Joker, The Flint, and money earned outside of played cards
+  startScoring() {
+    let level = this.hands[this.typeOfHand][LEVEL];
+    for(let i = 0; i < this.spaceJokers; i++) {
+      if(this.rollChance(4)) level++;
+    }
+
+    this.chips = handChips[this.typeOfHand][0] + handChips[this.typeOfHand][2] * (level - 1);
+    this.mult = [handChips[this.typeOfHand][1] + handChips[this.typeOfHand][3] * (level - 1), 0];
+
+    if(this.TheFlint) {
+      this.chips = Math.max(0, Math.floor(this.chips / 2 + 0.5));
+      this.mult = [Math.max(1, Math.floor(this.mult[0] / 2 + 0.5)), 0];
+    }
+
+    this.dollars = 0;
+    for(let j = 0; j < this.jokers.length; j++) {
+      const joker = this.jokers[j];
+      // To Do List
+      if(!joker[JOKER_DISABLED] && joker[JOKER] === 114 && 11 - Math.abs(joker[VALUE]) % 12 === this.typeOfHand) {
+        this.dollars += 4;
+      }
+    }
+
+    for(let c = 0; c < this.parkingCards.length; c++) {
+      const card = this.parkingCards[c];
+      let earned = 0;
+      for(let i = 0; i < card.chances; i++) {
+        if(this.rollChance(2)) earned++;
+      }
+      if(card.hasOtherEffect || earned > 0) {
+        for(let i = 0; i < card.chances * card.retriggers; i++) {
+          if(this.rollChance(2)) earned++;
+        }
+      }
+      this.dollars += earned;
+    }
+  }
+
+  // index of the joker whose ability this one uses, or -1 if it copies nothing
+  resolveCopy(j) {
+    let at = j;
+    for(let i = 0; i <= this.actualJokers.length; i++) {
+      const joker = this.actualJokers[at];
+      if(!joker || joker[JOKER_DISABLED]) return -1;
+
+      if(joker[JOKER] === 30) {
+        // Blueprint
+        at++;
+      }
+      else if(joker[JOKER] === 77) {
+        // Brainstorm
+        if(at === 0) return -1;
+        at = 0;
+      }
+      else {
+        return at;
+      }
+    }
+    return -1;
   }
 
   // knowledge of joker order, not cards-played
@@ -1585,40 +1622,15 @@ class Hand {
 
       if(joker[JOKER_DISABLED]) continue;
 
-      let resolved = false;
+      const at = this.resolveCopy(j);
+      if(at < 0) continue;
+      if(at !== j) {
+        joker[JOKER] = this.actualJokers[at][JOKER];
+        joker[VALUE] = this.actualJokers[at][VALUE];
+        this.cardCast[j] = at;
+      }
+
       switch(joker[JOKER]) {
-        case 30:
-          // resolve Blueprint
-          if(j + 1 < this.jokers.length) {
-            let at = j + 1;
-            let t = 0;
-            while(!resolved && t++ < this.jokers.length) {
-              switch(this.jokers[at][JOKER]) {
-                case 30:
-                  if(at + 1 < this.jokers.length) {
-                    at++;
-                  }
-                  break;
-                case 77:
-                  if(at !== 0 && this.jokers[0][0] !== 77) {
-                    at = 0;
-                  }
-                  break;
-                default:
-                  resolved = true;
-              }
-            }
-            if(resolved) {
-              this.jokers[j][JOKER] = this.jokers[at][JOKER];
-              this.jokers[j][VALUE] = this.jokers[at][VALUE];
-              this.jokers[j][JOKER_DISABLED] = this.jokers[at][JOKER_DISABLED];
-              this.cardCast[j] = at;
-              j--;
-              this.compiledValues.pop();
-              this.jokerRarities.pop();
-            }
-          }
-          break;
         case 59:
           // resolve Swashbuckler
           for(let k = 0; k < this.jokers.length; k++) {
@@ -1626,38 +1638,6 @@ class Hand {
               continue;
             }
             this.compiledValues[j] += this.jokers[k][SELL_VALUE];
-          }
-          break;
-        case 77:
-          // resolve Brainstorm
-          if(j > 0 && this.jokers[0][0] !== 77) {
-            let at = 0;
-            let t = 0;
-            while(!resolved && t++ < this.jokers.length) {
-              switch(this.jokers[at][JOKER]) {
-                case 30:
-                  if(at + 1 < this.jokers.length) {
-                    at++;
-                  }
-                  break;
-                case 77:
-                  if(at !== 0 && this.jokers[0][0] !== 77) {
-                    at = 0;
-                  }
-                  break;
-                default:
-                  resolved = true;
-              }
-            }
-            if(resolved) {
-              this.jokers[j][JOKER] = this.jokers[at][JOKER];
-              this.jokers[j][VALUE] = this.jokers[at][VALUE];
-              this.jokers[j][JOKER_DISABLED] = this.jokers[at][JOKER_DISABLED];
-              this.cardCast[j] = at;
-              j--;
-              this.compiledValues.pop();
-              this.jokerRarities.pop();
-            }
           }
           break;
         case 146:
@@ -1673,7 +1653,7 @@ class Hand {
     // set standard values; probability modifier (Oops! All 6s), vampire, etc.
 
     // set global variables' default values
-    this.actualCardsInHand = [];
+    this.actualCardsInHand = null;
 
     this.chanceMultiplier = 1;
 
@@ -1684,9 +1664,6 @@ class Hand {
 
     this.RaisedFist = false;
     this.Splash = false;
-    this.MidasMaskas = false;
-
-    this.hasVampire = false;
 
     // resolve joker global effects that are card and joker order agnostic
     for(let j = 0; j < this.jokers.length; j++) {
@@ -1711,14 +1688,8 @@ class Hand {
         case 106:
           this.Splash = true;
           break;
-        case 122:
-          this.hasVampire = true;
-          break;
         case 123:
           this.Shortcut = true;
-          break;
-        case 130:
-          this.MidasMaskas = true;
           break;
       }
     }
@@ -1732,8 +1703,6 @@ class Hand {
 
   // simulate what wasn't compiled
   simulate() {
-    this.chips = this.compiledChips;
-    this.mult = [this.compiledMult[0], this.compiledMult[1]];
     this.jokersExtraValue = [];
 
     if(this.TheEye && this.hands[this.typeOfHand][PLAYED_THIS_ROUND]) {
@@ -1744,6 +1713,10 @@ class Hand {
       this.jokersExtraValue.push(0);
     }
 
+    this.startScoring();
+    this.chips += this.compiledChips;
+    this.firstScoringCard = this.cards.find(card => card[ENHANCEMENT] === STONE || this.involvedCards.indexOf(card) >= 0);
+
     // score cards
     for(let c = 0; c < this.cards.length; c++) {
       const card = this.cards[c];
@@ -1751,18 +1724,6 @@ class Hand {
 
       if(card[ENHANCEMENT] === STONE || this.involvedCards.indexOf(card) >= 0) {
         this.triggerCard(card);
-      }
-      else {
-        for(let j = 0; j < this.jokers.length; j++) {
-          const joker = this.jokers[j];
-          if(joker[JOKER_DISABLED]) continue;
-          switch(joker[JOKER]) {
-            // Hanging Chad
-            case 69:
-              this.jokersExtraValue[j]++;
-            break;
-          }
-        }
       }
     }
 
@@ -1774,7 +1735,7 @@ class Hand {
     for(let j = 0; j < this.jokers.length; j++) {
       this.triggerJoker(this.jokers[j], j);
 
-      if(this.BaseballCard && this.jokerRarities[j] === 2 && !this.jokers[j][JOKER_DISABLED]) {
+      if(this.BaseballCard && this.jokerRarities[j] === 2) {
         for(let i = 0; i < this.BaseballCard; i++) {
           this.mult = bigTimes(1.5, this.mult);
         }

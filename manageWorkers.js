@@ -222,7 +222,7 @@ function terminateThreads() {
         playfieldCards[a].type[0],
         getEdition(playfieldCards[a].modifiers),
         getEnhancement(playfieldCards[a].modifiers),
-        playfieldCards[a].modifiers.double ? 2 : 0,
+        playfieldCards[a].modifiers.double ? 2 : playfieldCards[a].modifiers.goldSeal ? 1 : 0,
         0, // extra chips
         playfieldCards[a].modifiers.disabled,
         index

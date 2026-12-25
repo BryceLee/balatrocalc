@@ -30,6 +30,11 @@ planet cards:
 non-zero - 1 bit
 value - 16 bits
 
+gold cards and gold seals don't fit in the format above, so when there are any
+they go in a second parameter, "g". For each card, in the same order:
+gold card - 1 bit
+gold seal - 1 bit
+
 */
 
 function editionBinary(modifiers) {
@@ -129,6 +134,7 @@ function base64ToBits(base64String) {
 
 function compileHand() {
   let binary = [];
+  let gold = [];
 
   // number of jokers - 16 bits
   binary.push(...intToBinary(Object.keys(playfieldJokers).length, 16));
@@ -155,7 +161,7 @@ function compileHand() {
     }
 
     // non-expected sell value? - 1 bit
-    if(joker.sell === Math.floor((jokerPrice[joker.type[0]][joker.type[1]] + ((joker.modifiers.foil || joker.modifiers.holographic || joker.modifiers.polychrome) ? 1 : 0)) / 2)) {
+    if(joker.sell === defaultSellValue(joker.type, joker.modifiers)) {
       binary.push(0);
     }
     else {
@@ -184,6 +190,7 @@ function compileHand() {
 
     // modifier - 4 bits
     binary.push(...modifiersBinary(card.modifiers));
+    gold.push(card.modifiers.gold ? 1 : 0, card.modifiers.goldSeal ? 1 : 0);
   }
 
   for(let id in playfieldCards) {
@@ -201,6 +208,7 @@ function compileHand() {
 
     // modifier - 4 bits
     binary.push(...modifiersBinary(card.modifiers));
+    gold.push(card.modifiers.gold ? 1 : 0, card.modifiers.goldSeal ? 1 : 0);
   }
 
   binary.push(theFlint ? 1 : 0);
@@ -264,6 +272,12 @@ function compileHand() {
   else {
     let queryParams = new URLSearchParams(window.location.search);
     queryParams.set("h", toUrlSafe(bitsToBase64(binary)));
+    if(gold.includes(1)) {
+      queryParams.set("g", toUrlSafe(bitsToBase64(gold)));
+    }
+    else {
+      queryParams.delete("g");
+    }
     history.replaceState(null, null, '?' + queryParams.toString());
   }
 }
@@ -426,8 +440,10 @@ function parseOldHand(bits) {
   modifiers.chance = false;
   modifiers.glass = false;
   modifiers.steel = false;
+  modifiers.gold = false;
 
   modifiers.double = false;
+  modifiers.goldSeal = false;
 
   if(theFlint != intFromBits(1, bits)) {
     toggleTheFlint();
@@ -460,7 +476,7 @@ function parseOldHand(bits) {
   redrawPlayfield();
 }
 
-function parseHand(bits) {
+function parseHand(bits, gold = []) {
   if(bits.length === 0) {
     return;
   }
@@ -567,6 +583,8 @@ function parseHand(bits) {
     }
 
     modifiers.double = intFromBits(1, bits) ? true : false;
+    modifiers.gold = Boolean(gold[i * 2]);
+    modifiers.goldSeal = Boolean(gold[i * 2 + 1]);
 
     setModifierString();
 
@@ -590,8 +608,10 @@ function parseHand(bits) {
   modifiers.chance = false;
   modifiers.glass = false;
   modifiers.steel = false;
+  modifiers.gold = false;
 
   modifiers.double = false;
+  modifiers.goldSeal = false;
 
   setModifierString();
 
@@ -643,11 +663,12 @@ function parseHand(bits) {
   redrawPlayfield();
 }
 
-(new URL(window.location.href)).searchParams.forEach((x, y) => {
+const handParams = (new URL(window.location.href)).searchParams;
+handParams.forEach((x, y) => {
   if(y === 'hand') {
     parseOldHand(base64ToBits(fromUrlSafe(x)));
   }
   else if(y === 'h') {
-    parseHand(base64ToBits(fromUrlSafe(x)));
+    parseHand(base64ToBits(fromUrlSafe(x)), base64ToBits(fromUrlSafe(handParams.get('g') || '')));
   }
 });

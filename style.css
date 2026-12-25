@@ -1276,6 +1276,10 @@ body.calculatorModuleModeBalatrolator .calculatorModuleFrameShell {
   width: 100%;
 }
 
+#handModifiers > .tooltip:last-child {
+  flex-shrink: 0;
+}
+
 html {
   overflow-x: hidden;
 }

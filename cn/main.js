@@ -709,7 +709,7 @@ function addJoker(i, j, sell = false) {
       type: [i, j],
       modifiers: {...jmodifiers},
       value: jokerValue,
-      sell: sell !== false ? sell : Math.floor((jokerPrice[i][j] + ((jmodifiers.foil || jmodifiers.holographic || jmodifiers.polychrome) ? 1 : 0)) / 2),
+      sell: sell !== false ? sell : Math.max(1, Math.floor((jokerPrice[i][j] + (jmodifiers.foil ? 2 : jmodifiers.holographic ? 3 : jmodifiers.polychrome ? 5 : 0)) / 2)),
       string: jokerString(i, j, jmodifiers),
       tooltip: (jokerTexts.length > i && jokerTexts[i].length > j) ? [jokerTexts[i][j][0], renderJokerDescription(i, j, { jokerValue })] : ['WIP', 'WIP']
     };

@@ -439,7 +439,8 @@ const modifiers = {
   steel: false,
   gold: false,
   double: false,
-  disabled: false
+  disabled: false,
+  goldSeal: false
 };
 
 let modifierString = ', url(assets/Enhancers.png) -71px 0px';
@@ -500,6 +501,9 @@ function setModifierString() {
   if (modifiers.double) {
     modifierPostString = 'url(assets/Enhancers.png) 142px 95px, ';
   }
+  else if (modifiers.goldSeal) {
+    modifierPostString = 'url(assets/Enhancers.png) -142px 0px, ';
+  }
   else {
     modifierPostString = 'url(assets/Jokers.png) 0px -855px, ';
   }
@@ -537,6 +541,8 @@ function toggleCardModifier(name) {
     modifiers.polychrome = false;
     modifiers.disabled = false;
   }
+  if (name === 'double') modifiers.goldSeal = false;
+  if (name === 'goldSeal') modifiers.double = false;
   modifiers[name] = !modifiers[name];
 
   setModifierString();
@@ -711,6 +717,11 @@ function updateTooltips() {
   }
 }
 
+function defaultSellValue([i, j], modifiers) {
+  const editionPrice = modifiers.foil ? 2 : modifiers.holographic ? 3 : modifiers.polychrome ? 5 : 0;
+  return Math.max(1, Math.floor((jokerPrice[i][j] + editionPrice) / 2));
+}
+
 function addJoker(i, j, sell = false) {
   for (let k = 0; k < jokerCount; k++) {
     let id = 'j' + (Math.random() + '').slice(2);
@@ -723,7 +734,7 @@ function addJoker(i, j, sell = false) {
       type: [i, j],
       modifiers: { ...jmodifiers },
       value: jokerValue,
-      sell: sell !== false ? sell : Math.floor((jokerPrice[i][j] + ((jmodifiers.foil || jmodifiers.holographic || jmodifiers.polychrome) ? 1 : 0)) / 2),
+      sell: sell !== false ? sell : defaultSellValue([i, j], jmodifiers),
       string: jokerString(i, j, jmodifiers),
       tooltip: (jokerTexts.length > i && jokerTexts[i].length > j) ? [jokerTexts[i][j][0], renderJokerDescription(i, j, { jokerValue })] : ['WIP', 'WIP']
     };
@@ -770,8 +781,9 @@ function addCard(i, j) {
   handLimitDiv.innerText = Object.keys(playfieldCards).length;
   if (window.bcAnalytics) window.bcAnalytics.action('calc_card_added');
 
-  if (Object.keys(playfieldCards).length >= 9 && optimizeJokers) {
-    toggleCard();
+  // too many combinations for both: keep picking the best hand, and the Jokers in their order
+  if (Object.keys(playfieldCards).length >= 9 && optimizeJokers && optimizeCards) {
+    toggleJoker();
   }
 
   redrawPlayfield();
