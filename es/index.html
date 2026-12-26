@@ -8,16 +8,21 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1275876891096923"
     crossorigin="anonymous"></script>
   <meta name="google-adsense-account" content="ca-pub-1275876891096923">
-  <title>Balatro Calculator - Calcula puntuaciones y optimiza Jokers</title>
+  <title>Calculadora de Balatro - Calcula la puntuación y optimiza Jokers</title>
     <base href="../">
   <link rel="stylesheet" href="style.css?v=20261112-ui-1">
-  <meta name="description" content="Calcula el score de manos Balatro y entiende el orden de Chips/Mult/Jokers">
+  <meta name="description" content="Calculadora de Balatro gratis: calcula la puntuación de cada mano, ordena tus Jokers y revisa paso a paso cómo se suman las fichas y el multi.">
   <meta name="keywords"
     content="Balatro calculator,joker,wiki, chips, score, seeds, tool, card, mods, balatulator, balatrolator,balatro 攻略">
   <meta name="author" content="@EFHIII">
-  <meta property="og:title" content="Balatro Calculator">
-  <meta property="og:description" content="Calculate the score of any Balatro hand">
+  <meta property="og:title" content="Calculadora de Balatro">
+  <meta property="og:description" content="Calcula la puntuación de cualquier mano de Balatro">
   <meta property="og:url" content="https://balatrocalc.com/es/">
+  <meta property="og:image" content="https://balatrocalc.com/assets/og-home.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Balatro calculator scoring a pair of tens with two Jokers for 600">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://balatrocalc.com/es/">
   <!-- I18N_HREFLANG_START -->
   <link rel="alternate" hreflang="en" href="https://balatrocalc.com/">
@@ -86,8 +91,8 @@
 
   <canvas id="backgroundCanvas"></canvas>
   <div id="titleBar">
-    <h1>balatrocalc</h1>
-    <span class="subtitle">calculadora de Balatro</span>
+    <div class="titleBarBrand">balatrocalc</div>
+    <h1 class="subtitle">Calculadora de Balatro</h1>
   </div>
   <nav id="topNav">
     <a href="/es/" class="nav-link">calculadora</a>
@@ -193,7 +198,6 @@
         </div>
         <div id="consumables" style="display: none"></div>
       </div>
-      <!-- <a href="https://discord.gg/ARHq4BbyjY"><img src="assets/Discord-Logo-Color.svg" style="height: 48px; position: relative"></a> -->
       <button id="ui_play_hand" type="button" class="resetBtn" onClick="playHand()">Jugar mano</button>
       <button id="ui_clear_hand" type="button" class="resetBtn" onClick="clearHand()">Vaciar mano</button>
       <button type="button" class="resetBtn" onClick="resetHand()" style="display: none;">Restablecer</button>
@@ -551,15 +555,15 @@
 
   <div id="footer">
     <a href='https://www.playbalatro.com/' alt='Balatro Website'><img src='assets/Balatro logo-new.png'
-        alt='Balatro Game Logo' style='height: 3em;'></a><br>
+        alt='Balatro Game Logo' width='2000' height='800' style='height: 3em; width: auto;'></a><br>
     <!-- <a href='https://www.github.com/EFHIII/balatro-calculator'>view code on GitHub</a> -->
     <div id="footerLinks">
       <a href="/contact/" lang="en">Contacto</a>
       <a href="/es/#how-it-works">cómo funciona</a>
       <a href="/es/#guide">guía</a>
-      <a href="/es/about/">acerca de</a>
-      <a href="/es/privacy-policy/">privacidad</a>
-      <a href="/es/terms/">términos</a>
+      <a href="/about/">acerca de</a>
+      <a href="/privacy-policy/">privacidad</a>
+      <a href="/terms/">términos</a>
     </div>
     <p class="siteTrustNotice" lang="en">BalatroCalc es una herramienta de fans no oficial, sin relación con LocalThunk ni Playstack ni respaldo de ellos. Balatro y sus recursos pertenecen a sus respectivos titulares.</p>
   </div>

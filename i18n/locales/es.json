@@ -1,7 +1,8 @@
 {
   "index": {
-    "title": "Balatro Calculator - Calcula puntuaciones y optimiza Jokers",
-    "description": "Calcula el score de manos Balatro y entiende el orden de Chips/Mult/Jokers"
+    "title": "Calculadora de Balatro - Calcula la puntuación y optimiza Jokers",
+    "description": "Calculadora de Balatro gratis: calcula la puntuación de cada mano, ordena tus Jokers y revisa paso a paso cómo se suman las fichas y el multi.",
+    "ogTitle": "Calculadora de Balatro",
+    "ogDescription": "Calcula la puntuación de cualquier mano de Balatro"
   }
 }
-

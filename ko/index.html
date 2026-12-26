@@ -18,6 +18,11 @@
   <meta property="og:title" content="Balatro Calculator">
   <meta property="og:description" content="Calculate the score of any Balatro hand">
   <meta property="og:url" content="https://balatrocalc.com/ko/">
+  <meta property="og:image" content="https://balatrocalc.com/assets/og-home.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Balatro calculator scoring a pair of tens with two Jokers for 600">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://balatrocalc.com/ko/">
   <!-- I18N_HREFLANG_START -->
   <link rel="alternate" hreflang="en" href="https://balatrocalc.com/">
@@ -86,8 +91,8 @@
 
   <canvas id="backgroundCanvas"></canvas>
   <div id="titleBar">
-    <h1>balatrocalc</h1>
-    <span class="subtitle">Balatro 점수 계산기</span>
+    <div class="titleBarBrand">balatrocalc</div>
+    <h1 class="subtitle">Balatro 점수 계산기</h1>
   </div>
   <nav id="topNav">
     <a href="/ko/" class="nav-link">계산기</a>
@@ -193,7 +198,6 @@
         </div>
         <div id="consumables" style="display: none"></div>
       </div>
-      <!-- <a href="https://discord.gg/ARHq4BbyjY"><img src="assets/Discord-Logo-Color.svg" style="height: 48px; position: relative"></a> -->
       <button id="ui_play_hand" type="button" class="resetBtn" onClick="playHand()">핸드 플레이</button>
       <button id="ui_clear_hand" type="button" class="resetBtn" onClick="clearHand()">핸드 비우기</button>
       <button type="button" class="resetBtn" onClick="resetHand()" style="display: none;">초기화</button>
@@ -557,7 +561,7 @@
 
   <div id="footer">
     <a href='https://www.playbalatro.com/' alt='Balatro Website'><img src='assets/Balatro logo-new.png'
-        alt='Balatro Game Logo' style='height: 3em;'></a><br>
+        alt='Balatro Game Logo' width='2000' height='800' style='height: 3em; width: auto;'></a><br>
     <!-- <a href='https://www.github.com/EFHIII/balatro-calculator'>view code on GitHub</a> -->
     <div id="footerLinks">
       <a href="/contact/" lang="en">문의</a>

@@ -80,6 +80,8 @@
       '/balatro-max-hand-size',
       '/balatro-max-hand-size.html',
     ]);
+    // Spanish has no copies of these pages; they redirect to English.
+    if (lang === 'es') ['/about/', '/privacy-policy/', '/terms/'].forEach((page) => rootOnlyPages.add(page));
     const effectiveRestPath = (lang !== 'en' && rootOnlyPages.has(restPath)) ? '/' : restPath;
     const prefix = lang === 'en' ? '' : `/${lang}`;
     const target = `${prefix}${effectiveRestPath}` || '/';

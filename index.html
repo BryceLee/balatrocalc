@@ -15,6 +15,11 @@
   <meta property="og:title" content="Balatro Calculator">
   <meta property="og:description" content="Calculate the score of any Balatro hand">
   <meta property="og:url" content="https://balatrocalc.com/">
+  <meta property="og:image" content="https://balatrocalc.com/assets/og-home.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Balatro calculator scoring a pair of tens with two Jokers for 600">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://balatrocalc.com/">
   <!-- I18N_HREFLANG_START -->
   <link rel="alternate" hreflang="en" href="https://balatrocalc.com/">
@@ -83,8 +88,8 @@
 
   <canvas id="backgroundCanvas"></canvas>
   <div id="titleBar">
-    <h1>balatrocalc</h1>
-    <span class="subtitle">balatro calculator</span>
+    <div class="titleBarBrand">balatrocalc</div>
+    <h1 class="subtitle">Balatro Calculator</h1>
   </div>
   <nav id="topNav">
     <a href="/" class="nav-link nav-link--active">calculator</a>
@@ -192,7 +197,6 @@
         </div>
         <div id="consumables" style="display: none"></div>
       </div>
-      <!-- <a href="https://discord.gg/ARHq4BbyjY"><img src="assets/Discord-Logo-Color.svg" style="height: 48px; position: relative"></a> -->
       <div class="handActions">
         <div class="handActions__buttons">
           <button id="ui_play_hand" type="button" class="resetBtn" onClick="playHand()">Play hand</button>
@@ -606,7 +610,7 @@
       <p>Why does Glass add only 120 points? It doubles the Mult available when the card scores. Moving The Duo to the right lets it double Jolly’s bonus too. Moving Glass to the rightmost played position still leaves it in the card scoring phase.</p>
     </section>
     <section id="guide" class="contentCard scoreExamples">
-      <h2>Check your own hand</h2>
+      <h2>Check your own hand with the Balatro calculator</h2>
       <ol>
         <li>Start with the cards you actually played. Match the <a href="/balatro-hand-levels">hand level</a> and compare base Chips and Mult before adding any Jokers.</li>
         <li>Add enhancements and held cards. If the first difference appears before your Jokers, check for a missing Steel card, Red Seal or debuffed card.</li>
@@ -622,7 +626,7 @@
 
   <div id="footer">
     <a href='https://www.playbalatro.com/' alt='Balatro Website'><img src='assets/Balatro logo-new.png'
-        alt='Balatro Game Logo' style='height: 3em;'></a><br>
+        alt='Balatro Game Logo' width='2000' height='800' style='height: 3em; width: auto;'></a><br>
     <!-- <a href='https://www.github.com/EFHIII/balatro-calculator'>view code on GitHub</a> -->
     <div id="footerLinks">
       <a href="/contact/" lang="en">Contact</a>

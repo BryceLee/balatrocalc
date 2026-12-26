@@ -10,12 +10,13 @@ const SITEMAP_EXCLUDE_PATHS = new Set([
   '404.html',
   'seed-2F4TYFD8.html',
   'apk.html',
-  'balatro-code-dbd.html',
   'balatro-deck.html',
   'debug.html',
   'paywall-test.html',
 ]);
 const IGNORE_DIRS = new Set(['.git', 'node_modules', 'admin', 'blueprint', 'blueprint-dist']);
+// Languages whose about/privacy/terms copies redirect to the English pages (see _redirects).
+const NO_LEGAL_COPIES = new Set(['es']);
 const FALLBACK_INDEX_NOTICE = {
   it: {
     heading: 'Aggiornamento della pagina in italiano',
@@ -220,6 +221,10 @@ function setHreflangs(html, links) {
 
 function setOgUrl(html, url) {
   return html.replace(/<meta property="og:url" content="[^"]*">/i, `<meta property="og:url" content="${url}">`);
+}
+
+function setOgText(html, name, value) {
+  return html.replace(new RegExp(`<meta property="og:${name}" content="[^"]*">`, 'i'), () => `<meta property="og:${name}" content="${value}">`);
 }
 
 function prefixLanguageLinks(
@@ -452,6 +457,8 @@ async function localizeIndex({ baseHtml, languages, lang, localizedIndexCodes })
     html = setHreflangs(html, buildIndexHreflangLinks(localizedIndexCodes, languages));
   }
   html = setOgUrl(html, canonical);
+  if (locale.index?.ogTitle) html = setOgText(html, 'title', locale.index.ogTitle);
+  if (locale.index?.ogDescription) html = setOgText(html, 'description', locale.index.ogDescription);
   html = setMetaRobots(html, hasLocalizedIndexCopy ? 'index, follow' : 'noindex, follow');
 
   // Make root assets work from /<lang>/... both on HTTP and file://
@@ -460,7 +467,7 @@ async function localizeIndex({ baseHtml, languages, lang, localizedIndexCodes })
     localizedHome: true,
     localizedHomeAnchors: true,
     localizedSeeds: true,
-    localizedLegal: true,
+    localizedLegal: !NO_LEGAL_COPIES.has(lang.code),
   });
   return html;
 }
@@ -487,7 +494,7 @@ async function localizeSeeds({ baseHtml, languages, lang }) {
     localizedHome: true,
     localizedHomeAnchors: true,
     localizedSeeds: true,
-    localizedLegal: true,
+    localizedLegal: !NO_LEGAL_COPIES.has(lang.code),
   });
   return html;
 }
@@ -510,7 +517,7 @@ async function localizeLegal({ baseHtml, languages, lang, pagePath }) {
     localizedHome: true,
     localizedHomeAnchors: true,
     localizedSeeds: true,
-    localizedLegal: true,
+    localizedLegal: !NO_LEGAL_COPIES.has(lang.code),
   });
   return html;
 }
@@ -579,6 +586,7 @@ async function main() {
 
     outputs.push([path.join(lang.code, 'index.html'), localizedIndex]);
     outputs.push([path.join(lang.code, 'balatro-seeds.html'), localizedSeeds]);
+    if (NO_LEGAL_COPIES.has(lang.code)) continue;
     outputs.push([path.join(lang.code, 'about', 'index.html'), localizedAbout]);
     outputs.push([path.join(lang.code, 'privacy-policy', 'index.html'), localizedPrivacy]);
     outputs.push([path.join(lang.code, 'terms', 'index.html'), localizedTerms]);
