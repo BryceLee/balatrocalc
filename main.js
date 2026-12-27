@@ -16,6 +16,15 @@ const tabs = [
 
 let searchVal = '';
 
+window.bcPvuv?.('calc_open');
+menuBtns[3].addEventListener('click', () => window.bcPvuv?.('calc_breakdown_open'));
+
+// Only catalog selections count. Restoring a shared hand also calls addCard/addJoker.
+function selectForCalculator(kind) {
+  window.bcPvuv?.(kind === 'card' ? 'calc_card_added' : 'calc_joker_added');
+  window.bcScorePending = true;
+}
+
 for (let i = 0; i < menuBtns.length; i++) {
   menuBtns[i].addEventListener('click', (function (tabIndex) {
     return function () { changeTab(tabIndex)(); };
@@ -591,7 +600,7 @@ function redrawCards() {
   for (let i = 0; i < 4; i++) {
     txt += '<div>';
     for (let j = 0; j < 13; j++) {
-      txt += `<div class="tooltip"><div class="playingCard${cardString((i + 3) % 4, j)} onclick="addCard(${i}, ${j})" onmousemove = 'hoverCard(event)' onmouseout = 'noHoverCard(event)'></div></div>`;
+      txt += `<div class="tooltip"><div class="playingCard${cardString((i + 3) % 4, j)} onclick="selectForCalculator('card');addCard(${i}, ${j})" onmousemove = 'hoverCard(event)' onmouseout = 'noHoverCard(event)'></div></div>`;
     }
     txt += '</div>';
   }
@@ -665,7 +674,7 @@ function jredrawCards() {
       let entry = jokerCatalogCache[index];
       if (!entry || entry.title !== title || entry.template !== template || entry.value !== jokerValue || entry.editionKey !== editionKey) {
         const description = template ? renderJokerDescription(i, j, { jokerValue }) : 'WIP';
-        const html = `<div class='tooltip'><div class="jokerCard${jokerString(i, j, jmodifiers)} onclick="addJoker(${i}, ${j})" onmousemove = 'hoverCard(event)' onmouseout = 'noHoverCard(event)'></div><span class='tooltiptext'>` +
+        const html = `<div class='tooltip'><div class="jokerCard${jokerString(i, j, jmodifiers)} onclick="selectForCalculator('joker');addJoker(${i}, ${j})" onmousemove = 'hoverCard(event)' onmouseout = 'noHoverCard(event)'></div><span class='tooltiptext'>` +
           `<div class='title'>${title}</div><br style="display: none">` +
           `<div class='desc'><span class='descContent'>${description}</span></span>` +
           `</div></div>`;

@@ -35,7 +35,21 @@ function getAllowedAdminEmails(env) {
 
 const TRACKER_TAG = '<script defer src="/bc-analytics.js"></script>';
 
-const PVUV_TAG = '<script defer src="https://www.pvuv.ai/f.js" data-site="3XoK5rYY" data-api="https://in.pvuv.ai" data-ns="lqeijwbt"></script>';
+// Classic page scripts can run before the deferred SDK. Its loader drains pvuv.q.
+const PVUV_TAG = `<script>
+window.bcPvuv = function (name, props) {
+  try {
+    if (navigator.globalPrivacyControl === true) return;
+    if (!window.pvuv) {
+      window.pvuv = function () {
+        if (window.pvuv.q.length < 64) window.pvuv.q.push(arguments);
+      };
+      window.pvuv.q = [];
+    }
+    window.pvuv('event', name, props);
+  } catch (_) {}
+};
+</script><script defer src="https://www.pvuv.ai/f.js" data-site="3XoK5rYY" data-api="https://in.pvuv.ai" data-ns="lqeijwbt"></script>`;
 
 // Keep preview and local traffic out of the production PVUV report.
 async function withBehaviorTracker(request, env, next) {

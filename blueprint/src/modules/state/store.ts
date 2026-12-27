@@ -387,6 +387,9 @@ export const useCardStore = create(
                                 lockedCards
                             }
                             prev.applicationState.analyzedResults = analyzeSeed(analyzeState, options);
+                            if (prev.applicationState.analyzedResults) {
+                                window.dispatchEvent(new Event('bc:seed-result'));
+                            }
                             prev.applicationState.hasSettingsChanged = false; // Reset flag after analyzing
                         }, undefined, 'Global/AnalyzeSeed'), 100);
                         },

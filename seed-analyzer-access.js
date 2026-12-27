@@ -159,6 +159,12 @@
     refreshSubscriptionState();
     trackPaidSessionStarted();
     keepVisit();
+    window.bcPvuv?.('seed_open');
+    window.addEventListener('bc:seed-result', () => {
+      if (!pendingAnalysis) return;
+      window.bcPvuv?.('seed_result_ready', pendingAnalysis);
+      pendingAnalysis = null;
+    });
     consumeSeedPageRedirect();
     setupPaywallActions();
     setupAnalyzeIntercept();
@@ -198,7 +204,39 @@
     };
   }
 
+  let pendingAnalysis = null;
+  const seedEvents = {
+    free_limit_reached: 'seed_limit_reached',
+    paywall_viewed: 'seed_paywall_viewed',
+    plan_selected: 'seed_plan_selected',
+    pay_clicked: 'seed_pay_clicked',
+    checkout_started: 'seed_checkout_started',
+    checkout_create_failed: 'seed_checkout_failed',
+    payment_cancelled: 'seed_payment_cancelled',
+    payment_success: 'seed_payment_success'
+  };
+
+  // Never forward the first-party payload, user inputs, or payment identifiers.
+  function trackPvuv(name, properties) {
+    if (!window.bcPvuv) return;
+    if (name === 'seed_analyze_started') {
+      pendingAnalysis = null;
+      window.bcPvuv(name, { source: properties.source === 'analyzer_button' ? 'button' : 'redirect' });
+    } else if (name === 'seed_analyze_allowed_free' || name === 'seed_analyze_allowed_paid') {
+      pendingAnalysis = { access: name.endsWith('_paid') ? 'paid' : 'free' };
+      window.bcPvuv('seed_analyze_allowed', pendingAnalysis);
+    } else if (name === 'paywall_viewed') {
+      // PayPal returns and existing members reopening account settings aren't sales impressions.
+      if (properties.trigger === 'unknown' || getPaidInfo().active) return;
+      window.bcPvuv(seedEvents[name], { trigger: properties.trigger });
+    } else if (seedEvents[name]) {
+      const plan = /^seed-(monthly|yearly|lifetime)$/.test(properties.plan) ? properties.plan : undefined;
+      window.bcPvuv(seedEvents[name], plan ? { plan } : {});
+    }
+  }
+
   function track(eventName, properties = {}) {
+    try { trackPvuv(eventName, properties); } catch (_) {}
     try {
       const context = getAnalyticsContext();
       const payload = {
@@ -726,9 +764,11 @@
         checkoutSourceMeta: getCheckoutSourceMeta()
       });
       if (!data.approvalUrl) {
+        track('checkout_create_failed', { plan, reason: 'missing_approval_url' });
         setStatus('Missing PayPal approval link.', true);
         return;
       }
+      window.bcPvuv?.('seed_checkout_redirect', { plan });
       window.location.href = data.approvalUrl;
     } catch (error) {
       track('checkout_create_failed', { plan, reason: error.message || 'request_failed' });

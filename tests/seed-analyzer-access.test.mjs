@@ -1,3 +1,4 @@
+import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -89,3 +90,29 @@ assert.doesNotMatch(middlewareSrc, /bcCountry|countryTag/);
 assert.match(middlewareSrc, /bc-analytics\.js/);
 assert.match(middlewareSrc, /path\.startsWith\('\/adsterra-'\)/);
 console.log('seed analyzer access checks passed');
+
+test('PVUV only gets allowed properties and consumes one result per allowed analysis', () => {
+  const events = [];
+  const window = { bcPvuv: (...args) => events.push(args) };
+  const helpers = accessScript.slice(accessScript.indexOf('  let pendingAnalysis'), accessScript.indexOf('  function track(eventName'));
+  const listener = accessScript.slice(accessScript.indexOf("    window.addEventListener('bc:seed-result'"), accessScript.indexOf('    consumeSeedPageRedirect();'));
+  window.addEventListener = (_, fn) => { window.result = fn; };
+  const track = vm.runInNewContext(helpers + listener + 'trackPvuv', { window, getPaidInfo: () => ({active:false}) });
+  window.result();
+  track('seed_analyze_started', {source:'analyzer_button'});
+  track('seed_analyze_allowed_free', {});
+  window.result();
+  window.result();
+  track('paywall_viewed', {trigger:'unknown'});
+  track('pay_clicked', {plan:'seed-monthly', email:'private@example.test'});
+  track('checkout_create_failed', {reason:'private error', plan:'unknown'});
+  track('payment_success', {plan:'seed-lifetime', token:'private'});
+  assert.deepEqual(JSON.parse(JSON.stringify(events)), [
+    ['seed_analyze_started', {source:'button'}],
+    ['seed_analyze_allowed', {access:'free'}],
+    ['seed_result_ready', {access:'free'}],
+    ['seed_pay_clicked', {plan:'seed-monthly'}],
+    ['seed_checkout_failed', {}],
+    ['seed_payment_success', {plan:'seed-lifetime'}]
+  ]);
+});

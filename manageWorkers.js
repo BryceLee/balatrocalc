@@ -422,6 +422,10 @@ function workerMessage(msg) {
 
       document.body.style.cursor = '';
 
+      if (globalThis.bcScorePending && bestHand.length) {
+        globalThis.bcScorePending = false;
+        globalThis.bcPvuv?.('calc_score_ready');
+      }
       breakdownHand.jokers = tmpBestJokers;
       breakdownHand.cards = tmpBestCards;
       breakdownHand.cardsInHand = tmpBestCardsInHand;
