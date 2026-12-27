@@ -35,14 +35,17 @@ function getAllowedAdminEmails(env) {
 
 const TRACKER_TAG = '<script defer src="/bc-analytics.js"></script>';
 
-// Adds the first-party behavior tracker to public HTML pages.
+const PVUV_TAG = '<script defer src="https://www.pvuv.ai/f.js" data-site="3XoK5rYY" data-api="https://in.pvuv.ai" data-ns="lqeijwbt"></script>';
+
+// Keep preview and local traffic out of the production PVUV report.
 async function withBehaviorTracker(request, env, next) {
   const response = await next();
   if (typeof HTMLRewriter === 'undefined') return response;
   if (request.method !== 'GET' || response.status !== 200) return response;
   const type = response.headers.get('content-type') || '';
   if (!type.includes('text/html')) return response;
-  const tags = env.BEHAVIOR_TRACKING === 'off' ? '' : TRACKER_TAG;
+  const pvuv = new URL(request.url).hostname === 'balatrocalc.com' ? PVUV_TAG : '';
+  const tags = env.BEHAVIOR_TRACKING === 'off' ? '' : TRACKER_TAG + pvuv;
   const rewritten = new HTMLRewriter()
     .on('head', { element(element) { if (tags) element.append(tags, { html: true }); } })
     .transform(response);
