@@ -11,7 +11,7 @@
     "test:worker": "node tests/worker-score.test.mjs",
     "test:score": "node --test tests/score-engine.test.mjs",
     "test:version2": "node --test tests/version2-score.test.mjs",
-    "test:paypal": "node --experimental-vm-modules tests/paypal-capture.test.mjs",
+    "test:paypal": "node --experimental-vm-modules tests/paypal-capture.test.mjs && node --experimental-sqlite --test tests/paypal-renewal.test.mjs",
     "test:ai": "node --experimental-vm-modules tests/ai-assistant.test.mjs",
     "test:ai-conversations": "node --experimental-vm-modules tests/ai-conversations.test.mjs",
     "test:ai-paypal-risk": "node --experimental-vm-modules tests/ai-payment-risk.test.mjs",
