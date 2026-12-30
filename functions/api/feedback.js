@@ -48,17 +48,24 @@ async function verify(token, secret, hostname) {
   return result?.success === true && result.action === ACTION && result.hostname === hostname;
 }
 
-async function sendToFeishu(webhook, signingSecret, email, message) {
+async function sendToFeishu(webhook, signingSecret, email, message, survey) {
+  const toolNames = { calculator: "分数计算器", seed_analyzer: "种子分析器" };
+  const rows = survey ? [
+    [{ tag: "text", text: `工具：${toolNames[survey.tool]}` }],
+    [{ tag: "text", text: `需求满足度：${survey.rating}/5` }],
+    [{ tag: "text", text: `修改建议：\n${message || "未填写"}` }],
+    [{ tag: "text", text: `联系邮箱：${email || "未填写（匿名反馈）"}` }]
+  ] : [
+    [{ tag: "text", text: `邮箱：${email}` }],
+    [{ tag: "text", text: `反馈：\n${message}` }]
+  ];
   const payload = {
     msg_type: 'post',
     content: {
       post: {
         zh_cn: {
-          title: 'BalatroCalc 网站反馈',
-          content: [
-            [{ tag: 'text', text: `邮箱：${email}` }],
-            [{ tag: 'text', text: `反馈：\n${message}` }]
-          ]
+          title: survey ? 'BalatroCalc 用户需求调查' : 'BalatroCalc 网站反馈',
+          content: rows
         }
       }
     }
@@ -114,7 +121,11 @@ export async function onRequest({ request, env }) {
   const email = typeof body?.email === 'string' ? body.email.trim() : '';
   const message = typeof body?.message === 'string' ? body.message.trim() : '';
   const token = body?.token;
-  if (email.length > 254 || !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email) || !message || message.length > 2000) {
+  const isSurvey = body?.kind === 'satisfaction';
+  if (!body || (body.kind !== undefined && !isSurvey) || (body.email !== undefined && typeof body.email !== 'string') || (body.message !== undefined && typeof body.message !== 'string')) return reply({ error: 'invalid' }, 400);
+  const survey = isSurvey ? { tool: body.tool, rating: body.rating } : null;
+  if (survey && (!['calculator', 'seed_analyzer'].includes(survey.tool) || !Number.isInteger(survey.rating) || survey.rating < 0 || survey.rating > 5)) return reply({ error: 'invalid' }, 400);
+  if (email.length > 254 || (email && !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email)) || (!isSurvey && (!email || !message)) || message.length > 2000) {
     return reply({ error: 'invalid' }, 400);
   }
   if (typeof token !== 'string' || !token.trim() || token.length > 2048) {
@@ -129,7 +140,7 @@ export async function onRequest({ request, env }) {
   }
 
   try {
-    if (await sendToFeishu(webhook, env.FEEDBACK_FEISHU_SIGNING_SECRET?.trim(), email, message)) {
+    if (await sendToFeishu(webhook, env.FEEDBACK_FEISHU_SIGNING_SECRET?.trim(), email, message, survey)) {
       return reply({ ok: true });
     }
   } catch {

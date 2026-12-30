@@ -164,6 +164,7 @@
       if (!pendingAnalysis) return;
       window.bcPvuv?.('seed_result_ready', pendingAnalysis);
       pendingAnalysis = null;
+      import('/feedback/satisfaction.mjs?v=20261230').then(m => m.recordSatisfactionUse('seed_analyzer')).catch(() => {});
     });
     consumeSeedPageRedirect();
     setupPaywallActions();
@@ -218,20 +219,19 @@
 
   // Never forward the first-party payload, user inputs, or payment identifiers.
   function trackPvuv(name, properties) {
-    if (!window.bcPvuv) return;
     if (name === 'seed_analyze_started') {
       pendingAnalysis = null;
-      window.bcPvuv(name, { source: properties.source === 'analyzer_button' ? 'button' : 'redirect' });
+      window.bcPvuv?.(name, { source: properties.source === 'analyzer_button' ? 'button' : 'redirect' });
     } else if (name === 'seed_analyze_allowed_free' || name === 'seed_analyze_allowed_paid') {
       pendingAnalysis = { access: name.endsWith('_paid') ? 'paid' : 'free' };
-      window.bcPvuv('seed_analyze_allowed', pendingAnalysis);
+      window.bcPvuv?.('seed_analyze_allowed', pendingAnalysis);
     } else if (name === 'paywall_viewed') {
       // PayPal returns and existing members reopening account settings aren't sales impressions.
       if (properties.trigger === 'unknown' || getPaidInfo().active) return;
-      window.bcPvuv(seedEvents[name], { trigger: properties.trigger });
+      window.bcPvuv?.(seedEvents[name], { trigger: properties.trigger });
     } else if (seedEvents[name]) {
       const plan = /^seed-(monthly|yearly|lifetime)$/.test(properties.plan) ? properties.plan : undefined;
-      window.bcPvuv(seedEvents[name], plan ? { plan } : {});
+      window.bcPvuv?.(seedEvents[name], plan ? { plan } : {});
     }
   }
 

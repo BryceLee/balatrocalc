@@ -32,6 +32,10 @@ The `/feedback/` page sends the visitor's reply email and feedback to a private 
 2. Create a free Managed Turnstile widget for `balatrocalc.com`. In the same Pages environment, set `FEEDBACK_TURNSTILE_SITE_KEY` to its public site key and store its secret as the encrypted `FEEDBACK_TURNSTILE_SECRET`.
 3. Deploy and submit a test from `/feedback/`. Confirm the success notice and check that the message and reply email both appear in the receiving group. For a preview deployment, use a widget configured for the preview hostname and a test group's webhook.
 
+### Satisfaction survey
+
+After three successful, user-initiated score recalculations (classic calculator) or allowed Seed Analyzer results, the tool invites a 0–5 needs-met rating, an optional improvement suggestion and optional contact email. Counts and the 30-day per-tool cooldown stay in local browser storage; the form is dismissible and does not require login. Feedback is sent to the existing private Feishu bot through the same Turnstile-verified endpoint. It includes the tool, rating, suggestion and any voluntarily provided email, not the user's hand, seed or account identifiers. No additional feedback database or analytics export is created. Keep the normal feedback form intact. Run `npm run test:satisfaction`; its webhook is mocked, so tests do not send real group messages.
+
 [Pages secrets](https://developers.cloudflare.com/pages/functions/bindings/#secrets) · [Turnstile dashboard setup](https://developers.cloudflare.com/turnstile/get-started/widget-management/dashboard/) · [Feishu custom bot setup](https://open.feishu.cn/document/client-docs/bot-v3/add-custom-bot)
 
 
