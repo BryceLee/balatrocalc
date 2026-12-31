@@ -50,18 +50,30 @@ DYN_UI = {
 
 @font-face {
   font-family: 'm6x11Plus';
-  src: url('assets/m6x11plus.ttf') format('truetype');
+  src: url('assets/m6x11plus.woff2') format('woff2'), url('assets/m6x11plus.ttf') format('truetype');
   /* Its em dash floats above the line; take that one glyph from the fallback. */
   unicode-range: U+0000-2013, U+2015-FFFF;
   /* Keep the first painted layout when a slow font arrives after rendering. */
   font-display: optional;
 }
 
+/* Stands in when the pixel font is late. Scaled to its width and height, so the
+   header still fits on one row and nothing moves. */
+@font-face {
+  font-family: 'm6x11Fallback';
+  src: local('Arial'), local('ArialMT'), local('Roboto'), local('Liberation Sans');
+  unicode-range: U+0020-007E, U+00A0-00FF, U+2013-2014, U+2018-201D;
+  size-adjust: 87%;
+  ascent-override: 86.2%;
+  descent-override: 28.7%;
+  line-gap-override: 0%;
+}
+
 :root {
   /* Two voices. The pixel face is for the calculator, headings, navigation,
      buttons and scores; it only covers Latin, so system fonts stay as glyph
      fallbacks. Anything meant to be read as sentences uses the readable face. */
-  --ui-font: 'm6x11Plus', "Noto Sans SC", "Noto Sans JP", "Noto Sans KR", "PingFang SC", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
+  --ui-font: 'm6x11Plus', 'm6x11Fallback', "Noto Sans SC", "Noto Sans JP", "Noto Sans KR", "PingFang SC", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
   --pixel-font: var(--ui-font);
   --readable-font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
 
@@ -278,6 +290,30 @@ select,
 
 .nav-link.nav-link--feedback:hover {
   background: #ffd766;
+}
+
+/* Tighter links where the longest menus would otherwise wrap to a second row. */
+@media (min-width: 1241px) and (max-width: 1340px) {
+  #topNav {
+    gap: 2px;
+    padding-inline: 196px 12px;
+  }
+
+  .nav-link {
+    padding: 0 6px;
+  }
+}
+
+/* The seed 2F4TYFD8 page carries three extra links. */
+@media (min-width: 1241px) and (max-width: 1480px) {
+  #topNav:has(> a:nth-of-type(13)) {
+    gap: 2px;
+  }
+
+  #topNav:has(> a:nth-of-type(13)) .nav-link {
+    padding: 0 6px;
+    font-size: var(--fs-sm);
+  }
 }
 
 @media (max-width: 1240px) {
