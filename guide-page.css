@@ -1,18 +1,18 @@
 .guidePageWrap {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 120px 20px 40px;
+  padding: var(--page-top) 20px 40px;
 }
 
 .guideHero {
   margin-bottom: 18px;
   padding: 24px;
-  border-radius: 20px;
+  border-radius: var(--radius-lg);
   background:
-    radial-gradient(circle at top right, rgba(255, 215, 0, 0.12), transparent 28%),
-    linear-gradient(180deg, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.28));
-  border: 1px solid rgba(255, 215, 0, 0.18);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.22);
+    radial-gradient(circle at top right, rgba(245, 197, 66, 0.12), transparent 28%),
+    var(--bc-surface);
+  border: 1px solid rgba(245, 197, 66, 0.18);
+  box-shadow: var(--bc-drop);
 }
 
 .guideBadge,
@@ -20,26 +20,26 @@
   display: inline-flex;
   padding: 8px 12px;
   border-radius: 999px;
-  background: rgba(255, 215, 0, 0.1);
-  border: 1px solid rgba(255, 215, 0, 0.22);
-  color: #ffe38c;
-  font-size: 13px;
+  background: rgba(245, 197, 66, 0.1);
+  border: 1px solid rgba(245, 197, 66, 0.22);
+  color: var(--bc-gold-soft);
+  font-size: var(--fs-xs);
   letter-spacing: 0.8px;
   text-transform: uppercase;
 }
 
 .guideTitle {
   margin: 14px 0 10px;
-  color: #fff3c3;
-  font-size: clamp(34px, 5vw, 52px);
+  color: var(--bc-cream);
+  font-size: var(--fs-hero);
   font-weight: normal;
   line-height: 1;
 }
 
 .guideLead {
   margin: 0;
-  color: #d1dbd7;
-  font-size: 18px;
+  color: var(--bc-text-soft);
+  font-size: var(--fs-lg);
   line-height: 1.8;
 }
 
@@ -56,16 +56,16 @@
   justify-content: center;
   min-height: 44px;
   padding: 11px 16px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 215, 0, 0.24);
+  border-radius: var(--bc-radius);
+  border: 1px solid rgba(245, 197, 66, 0.24);
   background: rgba(0, 0, 0, 0.22);
-  color: #fff0bf;
+  color: var(--bc-cream);
   text-decoration: none;
   transition: transform 0.18s ease, border-color 0.18s ease;
 }
 
 .guideBtn--primary {
-  background: linear-gradient(180deg, #ffd978 0%, #e8ad29 100%);
+  background: var(--bc-gold);
   color: #201404;
   border-color: rgba(255, 217, 120, 0.7);
 }
@@ -82,16 +82,22 @@
   gap: 18px;
 }
 
+.guidePanelGrid {
+  margin-top: 18px;
+}
+
 .guidePanel {
+  box-sizing: border-box;
   height: 100%;
+  margin-top: 0;
 }
 
 .guidePanel h3,
 .guideStep h3,
 .guideRelatedCard h3 {
   margin: 0 0 8px;
-  color: #fff0bc;
-  font-size: 20px;
+  color: var(--bc-cream);
+  font-size: var(--fs-xl);
   font-weight: normal;
 }
 
@@ -99,8 +105,8 @@
 .guidePanel li,
 .guideStep p,
 .guideRelatedCard p {
-  color: #cad3d0;
-  font-size: 15px;
+  color: var(--bc-text-soft);
+  font-size: var(--fs-md);
   line-height: 1.75;
 }
 
@@ -119,7 +125,7 @@
   grid-template-columns: auto 1fr;
   gap: 12px;
   padding: 14px;
-  border-radius: 16px;
+  border-radius: var(--radius-lg);
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
@@ -130,11 +136,11 @@
   justify-content: center;
   width: 38px;
   height: 38px;
-  border-radius: 10px;
-  background: rgba(255, 215, 0, 0.14);
-  border: 1px solid rgba(255, 215, 0, 0.22);
-  color: #ffd700;
-  font-size: 18px;
+  border-radius: var(--bc-radius);
+  background: rgba(245, 197, 66, 0.14);
+  border: 1px solid rgba(245, 197, 66, 0.22);
+  color: var(--bc-gold);
+  font-size: var(--fs-lg);
 }
 
 .guideRelatedGrid {
@@ -144,7 +150,7 @@
 .guideRelatedCard {
   display: block;
   padding: 16px;
-  border-radius: 16px;
+  border-radius: var(--radius-lg);
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.06);
   color: inherit;
@@ -164,8 +170,8 @@
 }
 
 .guideFaqItem {
-  border-radius: 14px;
-  border: 1px solid rgba(255, 215, 0, 0.16);
+  border-radius: var(--bc-radius);
+  border: 1px solid rgba(245, 197, 66, 0.16);
   background: rgba(0, 0, 0, 0.14);
   overflow: hidden;
 }
@@ -173,16 +179,16 @@
 .guideFaqItem h3 {
   margin: 0;
   padding: 15px 16px 8px;
-  color: #fff2be;
-  font-size: 18px;
+  color: var(--bc-cream);
+  font-size: var(--fs-lg);
   font-weight: normal;
 }
 
 .guideFaqItem > p {
   margin: 0;
   padding: 0 16px 16px;
-  color: #cfdbd5;
-  font-size: 15px;
+  color: var(--bc-text-soft);
+  font-size: var(--fs-md);
   line-height: 1.75;
 }
 
@@ -194,10 +200,10 @@
   gap: 12px;
   padding: 15px 16px;
   background: transparent;
-  color: #fff2be;
+  color: var(--bc-cream);
   border: 0;
-  font-family: 'm6x11Plus', monospace;
-  font-size: 18px;
+  font-family: var(--pixel-font);
+  font-size: var(--fs-lg);
   text-align: left;
   cursor: pointer;
 }
@@ -213,21 +219,21 @@
 
 .guideFaqAnswer p {
   margin: 0;
-  color: #cfdbd5;
-  font-size: 15px;
+  color: var(--bc-text-soft);
+  font-size: var(--fs-md);
   line-height: 1.75;
 }
 
 @media (max-width: 920px) {
   .guidePanelGrid,
   .guideRelatedGrid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 640px) {
   .guidePageWrap {
-    padding-top: 132px;
+    padding-top: var(--page-top);
   }
 
   .guideActions {

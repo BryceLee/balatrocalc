@@ -3,9 +3,20 @@
   <link rel="preload" href="/assets/m6x11plus.ttf" as="font" type="font/ttf" crossorigin><meta charset="utf-8">
 <title>Balatro Score Troubleshooting — BalatroCalc</title><meta name="description" content="Reproduce a Balatro score mismatch with worked arithmetic, hand checks, trigger order, held cards, deck effects, and a support checklist.">
 <meta name="viewport" content="width=device-width, initial-scale=1"><link rel="canonical" href="https://balatrocalc.com/blog/balatro-score-troubleshooting/">
-<link rel="stylesheet" href="/style.css?v=20261108-gsc-1"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css?v=20261231-ui"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head><body><canvas id="backgroundCanvas"></canvas><div id="titleBar"><div class="titleBarBrand">balatrocalc</div><span class="subtitle">Balatro Score Troubleshooting</span></div>
-<nav id="topNav" aria-label="Main navigation"><a href="/" class="nav-link">calculator</a><a href="/balatro-hand-levels" class="nav-link">hand levels</a><a class="nav-link" href="/blog/">guides</a><a class="nav-link" href="/about/">about</a><a class="nav-link" href="/contact/">contact</a></nav>
+<nav id="topNav" aria-label="Main navigation">
+    <a href="/" class="nav-link">calculator</a>
+    <a href="/balatro-hand-levels" class="nav-link">hand levels</a>
+    <a href="/balatro-seeds" class="nav-link">seeds</a>
+    <a href="/balatro-seed-analyzer" class="nav-link nav-link--proper-case">Seed Analyzer</a>
+    <a href="/balatro-save-editor" class="nav-link nav-link--proper-case">Save Editor</a>
+    <a href="/balatro-mod-manager" class="nav-link nav-link--proper-case">Mod Manager</a>
+    <a href="/balatro-ai-assistant" class="nav-link nav-link--proper-case">AI Advisor</a>
+    <a href="/blog/" class="nav-link nav-link--active">guides</a>
+    <a href="/support" class="nav-link">support</a>
+    <a href="/feedback/" class="nav-link nav-link--feedback">feedback</a>
+  </nav>
 <main id="mainContainer"><div class="contentPageWrap"><article class="contentCard"><h1 class="contentTitle">Why Does My Balatro Score Differ? A Reproducible Checklist</h1>
 <p class="contentLead">A score mismatch is easiest to solve when you compare two copies of the same state. Before replacing a Joker or reporting a bug, write down the exact hand you played and find the first scoring step that differs. This guide separates arithmetic, missing inputs, order effects, and unsupported conditions so a surprising total becomes a specific question you can test.</p>
 <h2>1. Capture the state before changing anything</h2>

@@ -7,7 +7,7 @@
   <base href="/">
   <meta name="robots" content="index, follow">
   <title>Balatro Gameplay Guide - A Clear Winning Playbook</title>
-  <link rel="stylesheet" href="style.css?v=20261108-gsc-1">
+  <link rel="stylesheet" href="style.css?v=20261231-ui">
   <meta name="description"
     content="A practical Balatro gameplay guide with clear strategy, left-side table of contents, and section-based learning from early ante to late game.">
   <meta name="keywords"
@@ -35,7 +35,7 @@
     .gameplay-layout {
       max-width: 1240px;
       margin: 0 auto;
-      padding: 110px 18px 42px;
+      padding: var(--page-top) 18px 42px;
       display: grid;
       grid-template-columns: 280px minmax(0, 1fr);
       gap: 20px;
@@ -49,26 +49,26 @@
     }
 
     .toc-card {
-      border-radius: 14px;
+      border-radius: var(--bc-radius);
       padding: 14px 12px;
       background: rgba(7, 9, 10, 0.42);
-      border: 1px solid rgba(255, 215, 0, 0.28);
+      border: 1px solid rgba(245, 197, 66, 0.28);
       backdrop-filter: blur(2px);
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+      box-shadow: var(--bc-drop);
     }
 
     .toc-kicker {
       margin: 0;
       color: #ffb347;
       letter-spacing: 1px;
-      font-size: 14px;
+      font-size: var(--fs-sm);
       text-transform: uppercase;
     }
 
     .toc-title {
       margin: 4px 0 10px;
-      color: #ffd700;
-      font-size: 22px;
+      color: var(--bc-gold);
+      font-size: var(--fs-xl);
       font-weight: normal;
       letter-spacing: 0.8px;
       line-height: 1.25;
@@ -85,28 +85,28 @@
 
     .toc-link {
       display: block;
-      color: #c8d1dd;
+      color: var(--bc-text-soft);
       text-decoration: none;
       padding: 8px 9px;
-      border-radius: 8px;
+      border-radius: var(--radius-sm);
       border: 1px solid transparent;
       background: rgba(20, 24, 27, 0.42);
       transition: all 0.16s ease;
-      font-size: 15px;
+      font-size: var(--fs-md);
       line-height: 1.45;
     }
 
     .toc-link:hover {
       color: #ffffff;
-      border-color: rgba(255, 215, 0, 0.5);
+      border-color: rgba(245, 197, 66, 0.5);
       transform: translateX(1px);
     }
 
     .toc-link.is-active {
-      color: #ffe8a3;
-      border-color: rgba(255, 215, 0, 0.72);
-      background: rgba(255, 215, 0, 0.13);
-      box-shadow: inset 0 0 0 1px rgba(255, 215, 0, 0.22);
+      color: var(--bc-gold-soft);
+      border-color: rgba(245, 197, 66, 0.72);
+      background: rgba(245, 197, 66, 0.13);
+      box-shadow: inset 0 0 0 1px rgba(245, 197, 66, 0.22);
     }
 
     .guide-article {
@@ -116,7 +116,7 @@
 
     .guide-header {
       padding-bottom: 4px;
-      border-bottom: 1px solid rgba(255, 215, 0, 0.18);
+      border-bottom: 1px solid rgba(245, 197, 66, 0.18);
       margin-bottom: 6px;
     }
 
@@ -130,7 +130,7 @@
       border-radius: 999px;
       letter-spacing: 0.6px;
       text-transform: uppercase;
-      font-size: 12px;
+      font-size: var(--fs-xs);
     }
 
     .guide-section {
@@ -144,7 +144,7 @@
     }
 
     .guide-note {
-      border-radius: 10px;
+      border-radius: var(--bc-radius);
       background: rgba(0, 157, 255, 0.11);
       border: 1px solid rgba(0, 157, 255, 0.3);
       padding: 10px 12px;
@@ -153,9 +153,9 @@
 
     .resource-table-wrap {
       margin-top: 10px;
-      border-radius: 12px;
+      border-radius: var(--bc-radius);
       overflow: auto;
-      border: 1px solid rgba(255, 215, 0, 0.24);
+      border: 1px solid rgba(245, 197, 66, 0.24);
       background: rgba(0, 0, 0, 0.24);
     }
 
@@ -169,16 +169,16 @@
     .resource-table td {
       padding: 10px 12px;
       text-align: left;
-      border-bottom: 1px solid rgba(255, 215, 0, 0.14);
-      color: #d3dbe7;
-      font-size: 15px;
+      border-bottom: 1px solid rgba(245, 197, 66, 0.14);
+      color: var(--bc-text-soft);
+      font-size: var(--fs-md);
       line-height: 1.55;
       vertical-align: top;
     }
 
     .resource-table th {
-      color: #ffe290;
-      background: rgba(255, 215, 0, 0.08);
+      color: var(--bc-gold-soft);
+      background: rgba(245, 197, 66, 0.08);
       letter-spacing: 0.4px;
     }
 
@@ -188,9 +188,9 @@
 
     @media (max-width: 1000px) {
       .gameplay-layout {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 14px;
-        padding-top: 100px;
+        padding-top: var(--page-top);
       }
 
       .toc-sidebar {
@@ -214,11 +214,11 @@
       }
 
       .toc-title {
-        font-size: 20px;
+        font-size: var(--fs-xl);
       }
 
       .toc-link {
-        font-size: 14px;
+        font-size: var(--fs-sm);
         padding: 7px 8px;
       }
     }
@@ -229,7 +229,7 @@
   <canvas id="backgroundCanvas"></canvas>
 
   <div id="titleBar">
-    <h1>Balatro Gameplay Guide</h1>
+    <div class="titleBarBrand">balatrocalc</div>
     <span class="subtitle">clear strategy · section by section</span>
   </div>
 
@@ -237,9 +237,13 @@
     <a href="/" class="nav-link">calculator</a>
     <a href="/balatro-hand-levels" class="nav-link">hand levels</a>
     <a href="/balatro-seeds" class="nav-link">seeds</a>
-    <a href="/balatro-seed-analyzer" class="nav-link">analyzer</a>
-    <a href="/blog/" class="nav-link nav-link--active">blog</a>
-    <a href="/balatro-save-editor" class="nav-link nav-link--proper-case">Balatro Save Editor</a>
+    <a href="/balatro-seed-analyzer" class="nav-link nav-link--proper-case">Seed Analyzer</a>
+    <a href="/balatro-save-editor" class="nav-link nav-link--proper-case">Save Editor</a>
+    <a href="/balatro-mod-manager" class="nav-link nav-link--proper-case">Mod Manager</a>
+    <a href="/balatro-ai-assistant" class="nav-link nav-link--proper-case">AI Advisor</a>
+    <a href="/blog/" class="nav-link nav-link--active">guides</a>
+    <a href="/support" class="nav-link">support</a>
+    <a href="/feedback/" class="nav-link nav-link--feedback">feedback</a>
   </nav>
 
   <main class="gameplay-layout">

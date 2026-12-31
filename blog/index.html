@@ -7,7 +7,7 @@
   <base href="/">
   <meta name="robots" content="index, follow">
   <title>Balatro Guides Hub - Seed Analyzer, Plasma Deck, Vouchers, and Builds</title>
-  <link rel="stylesheet" href="style.css?v=20261108-gsc-1">
+  <link rel="stylesheet" href="style.css?v=20261231-ui">
   <meta name="description" content="Balatro guides hub for seed analyzer routing, Plasma Deck planning, voucher decisions, mods, save tools, joker roles, builds, and decks.">
   <meta name="keywords" content="balatro guides, balatro seed analyzer, balatro plasma deck, balatro blank voucher, balatro vouchers, balatro jokers, balatro builds, balatro deck">
   <meta property="og:title" content="Balatro Guides Hub">
@@ -31,46 +31,47 @@
       margin-top: 8px;
     }
 
-    .blog-card {
+    .contentCard .blog-card {
       display: block;
       padding: 16px;
-      border-radius: 12px;
+      border-radius: var(--bc-radius);
       background: rgba(0, 0, 0, 0.28);
-      border: 1px solid rgba(255, 215, 0, 0.3);
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
-      color: #d8dee7;
+      border: 1px solid rgba(245, 197, 66, 0.3);
+      box-shadow: var(--bc-drop);
+      color: var(--bc-text-soft);
       text-decoration: none;
       transition: transform 0.16s ease, border-color 0.16s ease;
     }
 
     .blog-card:hover {
       transform: translateY(-2px);
-      border-color: rgba(255, 215, 0, 0.7);
+      border-color: rgba(245, 197, 66, 0.7);
     }
 
     .blog-card h3 {
       margin: 0 0 8px;
-      font-size: 22px;
-      color: #ffd700;
+      font-size: var(--fs-xl);
+      color: var(--bc-gold);
+      line-height: 1.2;
       font-weight: normal;
       text-transform: none;
     }
 
     .blog-card p {
       margin: 0 0 10px;
-      font-size: 16px;
+      font-size: var(--fs-md);
       line-height: 1.55;
-      color: #c9d2df;
+      color: var(--bc-text-soft);
     }
 
     .blog-path {
       display: inline-block;
-      font-size: 14px;
+      font-size: var(--fs-sm);
       color: #ffb347;
       background: rgba(0, 0, 0, 0.35);
       border: 1px solid rgba(255, 179, 71, 0.35);
       padding: 5px 8px;
-      border-radius: 8px;
+      border-radius: var(--radius-sm);
     }
   </style>
 </head>
@@ -79,7 +80,7 @@
   <canvas id="backgroundCanvas"></canvas>
 
   <div id="titleBar">
-    <h1>balatro guides</h1>
+    <div class="titleBarBrand">balatrocalc</div>
     <span class="subtitle">tools, pages, and practical guides</span>
   </div>
 
@@ -87,9 +88,11 @@
     <a href="/" class="nav-link">calculator</a>
     <a href="/balatro-hand-levels" class="nav-link">hand levels</a>
     <a href="/balatro-seeds" class="nav-link">seeds</a>
-    <a href="/blog/" class="nav-link nav-link--active">blog</a>
-    <a href="/balatro-mod-manager" class="nav-link nav-link--proper-case">Balatro Mod Manager</a>
-    <a href="/balatro-save-editor" class="nav-link nav-link--proper-case">Balatro Save Editor</a>
+    <a href="/balatro-seed-analyzer" class="nav-link nav-link--proper-case">Seed Analyzer</a>
+    <a href="/balatro-save-editor" class="nav-link nav-link--proper-case">Save Editor</a>
+    <a href="/balatro-mod-manager" class="nav-link nav-link--proper-case">Mod Manager</a>
+    <a href="/balatro-ai-assistant" class="nav-link nav-link--proper-case">AI Advisor</a>
+    <a href="/blog/" class="nav-link nav-link--active">guides</a>
     <a href="/support" class="nav-link">support</a>
     <a href="/feedback/" class="nav-link nav-link--feedback">feedback</a>
     <div class="language-switcher">
@@ -102,6 +105,7 @@
 
   <div id="mainContainer">
     <div class="contentPageWrap">
+      <h1 class="pageTitle">Balatro Guides</h1>
       <div class="contentCard">
         <h2 class="contentTitle">Guides &amp; tools hub</h2>
         <p class="contentLead">New to scoring? <a href="/#how-it-works">Try five versions of the same Pair</a> to see which changes clear 650 points. If your own score looks wrong, start with Score Troubleshooting.</p>

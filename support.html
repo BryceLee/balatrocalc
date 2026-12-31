@@ -5,7 +5,7 @@
     <meta charset="utf-8">
   <meta name="google-adsense-account" content="ca-pub-1275876891096923">
     <title>Support — Balatro Calculator</title>
-    <link rel="stylesheet" href="style.css?v=20261108-gsc-1">
+    <link rel="stylesheet" href="style.css?v=20261231-ui">
     <meta name="description" content="Get help with Balatro Calculator. Email our support team about scoring bugs, feature requests, billing questions or general help using the calculator and tools.">
     <link rel="canonical" href="https://balatrocalc.com/support">
     <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1.0" />
@@ -21,19 +21,20 @@
   <body>
     <canvas id="backgroundCanvas"></canvas>
     <div id="titleBar">
-      <h1>balatrocalc</h1>
-      <span class="subtitle">support</span>
+      <div class="titleBarBrand">balatrocalc</div>
+      <h1 class="subtitle">support</h1>
     </div>
     <nav id="topNav">
       <a href="/" class="nav-link">calculator</a>
       <a href="/balatro-hand-levels" class="nav-link">hand levels</a>
       <a href="/balatro-seeds" class="nav-link">seeds</a>
+      <a href="/balatro-seed-analyzer" class="nav-link nav-link--proper-case">Seed Analyzer</a>
+      <a href="/balatro-save-editor" class="nav-link nav-link--proper-case">Save Editor</a>
+      <a href="/balatro-mod-manager" class="nav-link nav-link--proper-case">Mod Manager</a>
       <a href="/balatro-ai-assistant" class="nav-link nav-link--proper-case">AI Advisor</a>
-      <a href="/blog/" class="nav-link">blog</a>
-      <a href="/balatro-mod-manager" class="nav-link nav-link--proper-case">Balatro Mod Manager</a>
-      <a href="/balatro-save-editor" class="nav-link nav-link--proper-case">Balatro Save Editor</a>
-      <a href="/support" class="nav-link active">support</a>
-    <a href="/feedback/" class="nav-link nav-link--feedback">feedback</a>
+      <a href="/blog/" class="nav-link">guides</a>
+      <a href="/support" class="nav-link nav-link--active">support</a>
+      <a href="/feedback/" class="nav-link nav-link--feedback">feedback</a>
       <div class="language-switcher">
         <select id="langSelect" onchange="switchLanguage()">
           <option value="en" selected>EN</option>
@@ -49,31 +50,31 @@
     </nav>
 
     <div id="mainContainer">
-      <div style="max-width: 880px; margin: 0 auto; padding: 120px 20px 40px; text-align: center;">
-        <div class="handLevel" style="margin-bottom: 1.5em;">
-          <span class="handName">Get Support</span>
-        </div>
-        <p style="color:#bfc7d5; font-size: 18px; line-height: 1.6; margin-bottom: 20px;">
+      <div class="contentPageWrap">
+      <div class="contentCard supportCard">
+        <h2 class="contentTitle">Get Support</h2>
+        <p style="color:var(--bc-text-soft); font-size: var(--fs-md); line-height: 1.6; margin-bottom: 20px;">
           Need help with the Balatro Calculator? Have a bug report or feature request?
         </p>
-        <p style="color:#bfc7d5; font-size: 18px; line-height: 1.6; margin-bottom: 20px;">
+        <p style="color:var(--bc-text-soft); font-size: var(--fs-md); line-height: 1.6; margin-bottom: 20px;">
           Contact us at:
         </p>
         <div style="margin: 30px 0;">
-          <a id="emailLink" href="mailto:support@balatrocalc.com" style="color:#ffd700; font-size: 24px; font-weight: bold;" aria-label="Copy support email">support@balatrocalc.com</a>
+          <a id="emailLink" href="mailto:support@balatrocalc.com" style="color:var(--bc-gold); font-size: 24px; font-weight: bold;" aria-label="Copy support email">support@balatrocalc.com</a>
           <div style="margin-top: 10px;">
-            <span id="copyHint" style="color:#ffd700; cursor:pointer; text-decoration: underline; font-size: 16px;" aria-label="Copy email">
+            <span id="copyHint" style="color:var(--bc-gold); cursor:pointer; text-decoration: underline; font-size: 16px;" aria-label="Copy email">
               Click to copy email address
             </span>
           </div>
         </div>
-        <div id="copiedMsg" style="display:none; color:#35bd87; font-size:18px; margin: 20px 0;">✓ Email copied to clipboard!</div>
-        <p style="color:#bfc7d5; font-size: 16px; line-height: 1.6; margin-top: 30px;">
+        <div id="copiedMsg" style="display:none; color:#35bd87; font-size: var(--fs-md); margin: 20px 0;">✓ Email copied to clipboard!</div>
+        <p style="color:var(--bc-text-soft); font-size: 16px; line-height: 1.6; margin-top: 30px;">
           Response time depends on the request. Please include enough detail to reproduce your issue. See <a href="/contact/">Contact</a> for billing, privacy, and correction requests.
         </p>
         <div style="margin-top: 40px;">
           <a class="resetBtn" href="/">Back to Calculator</a>
         </div>
+      </div>
       </div>
     </div>
     <script type="text/javascript" src="balatro-background.js"></script>

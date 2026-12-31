@@ -6,7 +6,7 @@
     radial-gradient(ellipse at top, #2a4c45, transparent 70%),
     repeating-linear-gradient(135deg, transparent 0 7px, rgb(255 255 255 / 3%) 7px 8px);
   padding: 0;
-  font-size: 19px;
+  font-size: var(--fs-lg);
 }
 
 .feedback-wrap {
@@ -25,14 +25,14 @@
   padding: clamp(16px, 5vw, 32px);
   border: 1px solid #536965;
   border-top: 4px solid var(--feedback-gold);
-  border-radius: 10px;
+  border-radius: var(--bc-radius);
   background: #263638;
   box-shadow: 0 4px 0 rgb(0 0 0 / 35%);
 }
 
 .feedback-card h1 {
   color: var(--feedback-gold);
-  font-size: clamp(34px, 8vw, 50px);
+  font-size: var(--fs-hero);
   font-weight: normal;
   line-height: 1;
   margin: 0 0 10px;
@@ -54,7 +54,7 @@
   display: block;
   width: 100%;
   border: 1px solid #708681;
-  border-radius: 7px;
+  border-radius: var(--radius-sm);
   background: #142123;
   padding: 9px 12px;
   color: #fff;
@@ -69,7 +69,7 @@
 .feedback-note {
   margin: 5px 0 0;
   color: #c1d0cc;
-  font-size: 17px;
+  font-size: var(--fs-lg);
 }
 
 #feedback-verification {
@@ -80,12 +80,13 @@
   min-height: 44px;
   min-width: 164px;
   border: 0;
-  border-radius: 7px;
+  border-radius: var(--radius-sm);
   background: var(--feedback-gold);
   box-shadow: 0 4px 0 var(--feedback-gold-deep);
   padding: 6px 18px;
   color: #231a06;
   font: inherit;
+  font-family: var(--pixel-font);
   cursor: pointer;
 }
 
@@ -124,5 +125,5 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px 20px;
-  font-size: 17px;
+  font-size: var(--fs-lg);
 }

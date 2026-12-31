@@ -14,7 +14,7 @@
 .save-editor-views .save-editor-btn[aria-pressed="false"] {
   background: rgba(0, 0, 0, 0.45);
   border-color: rgba(255, 255, 255, 0.25);
-  color: #d1dbd7;
+  color: var(--bc-text-soft);
 }
 
 .save-editor-row.is-visual {
@@ -43,8 +43,8 @@
 
 .save-visual-heading {
   margin: 0 auto 0 0;
-  color: #fff0bc;
-  font-size: 22px;
+  color: var(--bc-cream);
+  font-size: var(--fs-xl);
   font-weight: normal;
 }
 
@@ -52,8 +52,8 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #d1dbd7;
-  font-size: 15px;
+  color: var(--bc-text-soft);
+  font-size: var(--fs-md);
 }
 
 .save-visual-slots .save-editor-input {
@@ -63,7 +63,7 @@
 .save-visual-warning {
   margin: 0 0 14px;
   color: #ffb27a;
-  font-size: 15px;
+  font-size: var(--fs-md);
 }
 
 .save-visual-list,
@@ -97,7 +97,7 @@
   gap: 8px;
   padding: 12px;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
+  border-radius: var(--bc-radius);
   background: rgba(255, 255, 255, 0.04);
   color: #ffffff;
   font-family: var(--readable-font);
@@ -111,8 +111,8 @@
 
 .save-visual-option:hover,
 .save-visual-option:focus-visible {
-  border-color: #ffd700;
-  background: rgba(255, 215, 0, 0.1);
+  border-color: var(--bc-gold);
+  background: rgba(245, 197, 66, 0.1);
 }
 
 .save-visual-sprite {
@@ -135,18 +135,18 @@
   display: grid;
   place-items: center;
   border: 1px dashed rgba(255, 255, 255, 0.4);
-  border-radius: 6px;
-  font-size: 32px;
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-hero);
 }
 
 .save-visual-name {
-  font-size: 16px;
+  font-size: var(--fs-md);
   line-height: 1.25;
 }
 
 .save-visual-rarity {
   color: #bfcbd0;
-  font-size: 13px;
+  font-size: var(--fs-xs);
 }
 
 .save-visual-card .save-editor-select {
@@ -163,7 +163,7 @@
 
 .save-visual-actions .save-editor-btn {
   padding: 8px 6px;
-  font-size: 14px;
+  font-size: var(--fs-sm);
 }
 
 .save-visual-actions .save-editor-btn:disabled {
@@ -189,8 +189,8 @@
 .save-visual-field {
   display: grid;
   gap: 4px;
-  color: #d1dbd7;
-  font-size: 15px;
+  color: var(--bc-text-soft);
+  font-size: var(--fs-md);
 }
 
 .save-visual-field .save-editor-select {
@@ -208,7 +208,7 @@
 .save-visual-hint {
   margin: 12px 0 4px;
   color: #bfcbd0;
-  font-size: 15px;
+  font-size: var(--fs-md);
 }
 
 .save-visual-suit {
@@ -216,16 +216,16 @@
   padding: 4px 0;
   border: 0;
   background: none;
-  color: #fff0bc;
+  color: var(--bc-cream);
   font: inherit;
-  font-size: 17px;
+  font-size: var(--fs-lg);
   text-decoration: underline;
   text-underline-offset: 4px;
   cursor: pointer;
 }
 
 .save-visual-suit[aria-pressed="true"] {
-  color: #ffd700;
+  color: var(--bc-gold);
 }
 
 .save-visual-deck {
@@ -237,7 +237,7 @@
 .save-visual-tile {
   padding: 3px;
   border: 2px solid transparent;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: none;
   cursor: pointer;
 }
@@ -253,6 +253,6 @@
 }
 
 .save-visual-tile[aria-pressed="true"] {
-  border-color: #ffd700;
-  background: rgba(255, 215, 0, 0.3);
+  border-color: var(--bc-gold);
+  background: rgba(245, 197, 66, 0.3);
 }

@@ -90,9 +90,9 @@ export function build(page) {
   <meta name="google-adsense-account" content="ca-pub-1275876891096923">
   <meta name="robots" content="index, follow">
   <title>${escape(page.title)}</title>
-  <link rel="stylesheet" href="/style.css?v=20261108-gsc-1">
-  <link rel="stylesheet" href="/guide-page.css">
-  <link rel="stylesheet" href="/jokers/jokers.css?v=${VERSION}">
+  <link rel="stylesheet" href="/style.css?v=20261231-ui">
+  <link rel="stylesheet" href="/guide-page.css?v=20261231-ui">
+  <link rel="stylesheet" href="/jokers/jokers.css?v=20261231-ui">
   <meta name="description" content="${escape(page.meta)}">
   <meta property="og:title" content="${escape(page.title)}">
   <meta property="og:description" content="${escape(page.meta)}">
