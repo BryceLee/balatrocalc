@@ -6,7 +6,7 @@
   <meta charset="utf-8">
   <title>Balatro Seed 2F4TYFD8 Guide - balatrocalc</title>
   <base href="/">
-  <link rel="stylesheet" href="style.css?v=20261108-gsc-1">
+  <link rel="stylesheet" href="style.css?v=20261231-ui">
   <meta name="description" content="Balatro seed 2F4TYFD8 detailed guide, key jokers, vouchers, and strategy flow.">
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://balatrocalc.com/seed-2F4TYFD8">
@@ -27,23 +27,23 @@
       align-items: flex-start;
       gap: 24px;
       padding: 24px;
-      border-radius: 14px;
+      border-radius: var(--bc-radius);
       background: rgba(0, 0, 0, 0.32);
-      border: 1px solid rgba(255, 215, 0, 0.25);
+      border: 1px solid rgba(245, 197, 66, 0.25);
       margin-bottom: 24px;
     }
 
     .seed-detail-hero h2 {
       margin: 0 0 8px;
-      color: #ffd700;
-      font-family: 'm6x11Plus', monospace;
-      font-size: 26px;
+      color: var(--bc-gold);
+      font-family: var(--pixel-font);
+      font-size: var(--fs-2xl);
     }
 
     .seed-detail-hero p {
       margin: 0;
-      color: #bfc7d5;
-      font-size: 15px;
+      color: var(--bc-text-soft);
+      font-size: var(--fs-md);
       line-height: 1.6;
     }
 
@@ -55,61 +55,61 @@
     }
 
     .seed-hero-actions code {
-      color: #ffd700;
-      font-family: 'm6x11Plus', monospace;
+      color: var(--bc-gold);
+      font-family: var(--pixel-font);
       font-weight: bold;
-      font-size: 20px;
-      background: rgba(255, 215, 0, 0.1);
+      font-size: var(--fs-xl);
+      background: rgba(245, 197, 66, 0.1);
       padding: 8px 12px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 215, 0, 0.2);
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(245, 197, 66, 0.2);
     }
 
     .detailsBtn {
-      background: linear-gradient(135deg, #ffb347 0%, #ff7a00 100%);
+      background: var(--bc-orange);
       border: none;
-      border-radius: 6px;
+      border-radius: var(--radius-sm);
       color: #1f1f1f;
       padding: 6px 12px;
-      font-family: 'm6x11Plus', monospace;
-      font-size: 14px;
+      font-family: var(--pixel-font);
+      font-size: var(--fs-sm);
       text-decoration: none;
       cursor: pointer;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      box-shadow: var(--bc-drop-sm);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .detailsBtn:hover {
       transform: translateY(-1px);
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+      box-shadow: var(--bc-drop-sm);
     }
 
     .seed-detail-section {
       margin-bottom: 24px;
       padding: 20px;
-      border-radius: 12px;
+      border-radius: var(--bc-radius);
       background: rgba(0, 0, 0, 0.3);
-      border: 1px solid rgba(255, 215, 0, 0.2);
+      border: 1px solid rgba(245, 197, 66, 0.2);
     }
 
     .seed-detail-section h3 {
       margin: 0 0 12px;
-      color: #ffd700;
-      font-family: 'm6x11Plus', monospace;
-      font-size: 20px;
+      color: var(--bc-gold);
+      font-family: var(--pixel-font);
+      font-size: var(--fs-xl);
     }
 
     .seed-guide h4 {
-      color: #ffd700;
-      font-family: 'm6x11Plus', monospace;
-      font-size: 16px;
+      color: var(--bc-gold);
+      font-family: var(--pixel-font);
+      font-size: var(--fs-md);
       margin: 18px 0 8px;
     }
 
     .seed-guide p,
     .seed-guide li {
-      color: #bfc7d5;
-      font-size: 15px;
+      color: var(--bc-text-soft);
+      font-size: var(--fs-md);
       line-height: 1.7;
     }
 
@@ -129,13 +129,13 @@
       gap: 10px;
       padding: 10px;
       background: rgba(0, 0, 0, 0.3);
-      border-radius: 10px;
-      border: 1px solid rgba(255, 215, 0, 0.2);
+      border-radius: var(--bc-radius);
+      border: 1px solid rgba(245, 197, 66, 0.2);
     }
 
     .seed-card-tile span {
-      color: #bfc7d5;
-      font-size: 13px;
+      color: var(--bc-text-soft);
+      font-size: var(--fs-xs);
     }
 
     .seed-spotlight-badges {
@@ -145,11 +145,11 @@
     }
 
     .seed-badge {
-      color: #ffd700;
-      border: 1px solid rgba(255, 215, 0, 0.35);
+      color: var(--bc-gold);
+      border: 1px solid rgba(245, 197, 66, 0.35);
       padding: 4px 8px;
-      border-radius: 8px;
-      font-size: 12px;
+      border-radius: var(--radius-sm);
+      font-size: var(--fs-xs);
       background: rgba(0, 0, 0, 0.25);
     }
 
@@ -157,9 +157,9 @@
       flex-shrink: 0;
       width: 71px;
       height: 95px;
-      border-radius: 6px;
+      border-radius: var(--radius-sm);
       overflow: hidden;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+      box-shadow: var(--bc-drop-sm);
     }
 
     .joker-sprite {
@@ -234,21 +234,28 @@
 <body>
   <canvas id="backgroundCanvas"></canvas>
   <div id="titleBar">
-    <h1>Seed 2F4TYFD8</h1>
+    <div class="titleBarBrand">balatrocalc</div>
     <span class="subtitle">Endless-friendly guide</span>
   </div>
   <nav id="topNav">
     <a href="/" class="nav-link">calculator</a>
     <a href="/balatro-hand-levels" class="nav-link">hand levels</a>
     <a href="/balatro-seeds" class="nav-link">seeds</a>
-      <a href="/balatro-save-editor" class="nav-link nav-link--proper-case">Balatro Save Editor</a>
+    <a href="/balatro-seed-analyzer" class="nav-link nav-link--proper-case">Seed Analyzer</a>
+    <a href="/balatro-save-editor" class="nav-link nav-link--proper-case">Save Editor</a>
+    <a href="/balatro-mod-manager" class="nav-link nav-link--proper-case">Mod Manager</a>
+    <a href="/balatro-ai-assistant" class="nav-link nav-link--proper-case">AI Advisor</a>
+    <a href="/blog/" class="nav-link">guides</a>
     <a href="https://printabc.co/balatro-calendar-generator/" class="nav-link" target="_blank" rel="noopener">balatro calendar generator</a>
     <a href="https://www.playbalatro.com/" target="_blank" class="nav-link">apk</a>
     <a href="https://x.com/LocalThunk" target="_blank" class="nav-link">localthunk</a>
+    <a href="/support" class="nav-link">support</a>
+    <a href="/feedback/" class="nav-link nav-link--feedback">feedback</a>
   </nav>
 
   <div id="mainContainer">
-    <div style="max-width: 1120px; margin: 0 auto; padding: 100px 20px 40px;">
+    <div style="max-width: 1120px; margin: 0 auto; padding: var(--page-top) 20px 40px;">
+      <h1 class="pageTitle">Seed 2F4TYFD8</h1>
       <section class="seed-detail-hero">
         <div>
           <h2>2F4TYFD8</h2>

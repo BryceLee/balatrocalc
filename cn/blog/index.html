@@ -7,7 +7,7 @@
   <base href="/">
   <meta name="robots" content="index, follow">
   <title>Balatro 指南中心 - Mods、存档、Jokers 与 Builds</title>
-  <link rel="stylesheet" href="style.css?v=20261108-gsc-1">
+  <link rel="stylesheet" href="style.css?v=20261231-ui">
   <meta name="description" content="Balatro 攻略与工具指南：查看模组管理器与 Mod 安装步骤，找到 Windows、macOS、Linux 和 Steam Deck 的存档位置与备份方法，了解小丑牌分工、常见 Build 思路，以及 15 种牌组的效果和解锁条件。还可以直接在浏览器里打开、修改并导出 .jkr 存档文件，或用计分器计算手牌得分。">
   <meta name="keywords" content="balatro 指南, balatro mod, balatro 存档, balatro jokers, balatro builds, balatro deck">
   <meta property="og:title" content="Balatro 指南中心">
@@ -31,46 +31,47 @@
       margin-top: 8px;
     }
 
-    .blog-card {
+    .contentCard .blog-card {
       display: block;
       padding: 16px;
-      border-radius: 12px;
+      border-radius: var(--bc-radius);
       background: rgba(0, 0, 0, 0.28);
-      border: 1px solid rgba(255, 215, 0, 0.3);
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
-      color: #d8dee7;
+      border: 1px solid rgba(245, 197, 66, 0.3);
+      box-shadow: var(--bc-drop);
+      color: var(--bc-text-soft);
       text-decoration: none;
       transition: transform 0.16s ease, border-color 0.16s ease;
     }
 
     .blog-card:hover {
       transform: translateY(-2px);
-      border-color: rgba(255, 215, 0, 0.7);
+      border-color: rgba(245, 197, 66, 0.7);
     }
 
     .blog-card h3 {
       margin: 0 0 8px;
-      font-size: 22px;
-      color: #ffd700;
+      font-size: var(--fs-xl);
+      color: var(--bc-gold);
+      line-height: 1.2;
       font-weight: normal;
       text-transform: none;
     }
 
     .blog-card p {
       margin: 0 0 10px;
-      font-size: 16px;
+      font-size: var(--fs-md);
       line-height: 1.55;
-      color: #c9d2df;
+      color: var(--bc-text-soft);
     }
 
     .blog-path {
       display: inline-block;
-      font-size: 14px;
+      font-size: var(--fs-sm);
       color: #ffb347;
       background: rgba(0, 0, 0, 0.35);
       border: 1px solid rgba(255, 179, 71, 0.35);
       padding: 5px 8px;
-      border-radius: 8px;
+      border-radius: var(--radius-sm);
     }
   </style>
 </head>
@@ -87,9 +88,11 @@
     <a href="/cn/" class="nav-link">calculator</a>
     <a href="/balatro-hand-levels" class="nav-link">hand levels</a>
     <a href="/cn/balatro-seeds" class="nav-link">seeds</a>
-    <a href="/cn/blog/" class="nav-link nav-link--active">blog</a>
-    <a href="/balatro-mod-manager" class="nav-link nav-link--proper-case">Balatro Mod Manager</a>
-    <a href="/balatro-save-editor" class="nav-link nav-link--proper-case">Balatro Save Editor</a>
+    <a href="/balatro-seed-analyzer" class="nav-link nav-link--proper-case">Seed Analyzer</a>
+    <a href="/balatro-save-editor" class="nav-link nav-link--proper-case">Save Editor</a>
+    <a href="/balatro-mod-manager" class="nav-link nav-link--proper-case">Mod Manager</a>
+    <a href="/balatro-ai-assistant" class="nav-link nav-link--proper-case">AI Advisor</a>
+    <a href="/cn/blog/" class="nav-link nav-link--active">guides</a>
     <a href="/support" class="nav-link">support</a>
     <a href="/feedback/" class="nav-link nav-link--feedback">feedback</a>
     <div class="language-switcher">

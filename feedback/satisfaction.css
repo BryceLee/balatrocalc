@@ -1,29 +1,29 @@
 dialog.bc-satisfaction {
   box-sizing: border-box; width: min(92vw, 470px); max-height: 90dvh; margin: auto;
-  padding: 22px; border: 1px solid #617582; border-radius: 14px; background: #142d35; color: #f4f7f1;
+  padding: 22px; border: 1px solid #617582; border-radius: var(--bc-radius); background: #142d35; color: #f4f7f1;
   font: 15px/1.45 system-ui, sans-serif; text-align: start; overflow-y: auto;
   box-shadow: 0 14px 60px #0009; color-scheme: dark;
 }
 .bc-satisfaction::backdrop { background: #0b151bd9; }
 .bc-satisfaction * { box-sizing: border-box; }
 .bc-satisfaction h2 { font: 700 21px/1.25 system-ui,sans-serif; margin: 0 0 3px; color: #fff; }
-.bc-satisfaction .bc-survey-tool { color: #a6c5c9; font-weight: 600; margin: 0 0 16px; font-size: 13px; }
+.bc-satisfaction .bc-survey-tool { color: #a6c5c9; font-weight: 600; margin: 0 0 16px; font-size: var(--fs-xs); }
 .bc-satisfaction fieldset { border: 0; padding: 0; margin: 0 0 16px; min-width: 0; }
 .bc-satisfaction legend, .bc-satisfaction form > label { font-weight: 650; display:block; margin:0 0 8px; }
 .bc-survey-ratings { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 5px; }
 .bc-survey-ratings label { cursor:pointer; position: relative; display:block; }
 .bc-survey-ratings input { position: absolute; opacity:0; width:100%; height:100%; inset:0; cursor:pointer; margin:0; }
-.bc-survey-ratings label > span { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:45px; padding:3px; border:1px solid #78909c; border-radius:8px; background:#203e48; color:#eee; font-weight:700; }
-.bc-survey-ratings label > span span { color:#f6c762; font-size:13px; line-height:1; }
+.bc-survey-ratings label > span { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:45px; padding:3px; border:1px solid #78909c; border-radius: var(--radius-sm); background:#203e48; color:#eee; font-weight:700; }
+.bc-survey-ratings label > span span { color:#f6c762; font-size: var(--fs-xs); line-height:1; }
 .bc-survey-ratings input:checked + span { background:#f6c762; color:#15212b; border-color:#ffe59b; }
 .bc-survey-ratings input:checked + span span { color:#543905; }
 .bc-survey-ratings input:focus-visible + span { outline:2px solid white; outline-offset:2px; }
-.bc-survey-anchors { display:flex; justify-content:space-between; gap:8px; color:#d6e5e4; font-size:12px; margin-top:6px; }
-.bc-satisfaction textarea, .bc-satisfaction input[type=email] { font:inherit; display:block; width:100%; border:1px solid #78909c; border-radius:8px; background:#0d262f; color:#fff; padding:9px; margin:0 0 14px; resize:vertical; }
+.bc-survey-anchors { display:flex; justify-content:space-between; gap:8px; color:#d6e5e4; font-size: var(--fs-xs); margin-top:6px; }
+.bc-satisfaction textarea, .bc-satisfaction input[type=email] { font:inherit; display:block; width:100%; border:1px solid #78909c; border-radius: var(--radius-sm); background:#0d262f; color:#fff; padding:9px; margin:0 0 14px; resize:vertical; }
 .bc-satisfaction .bc-survey-note, .bc-satisfaction .bc-survey-status { font:12px/1.4 system-ui,sans-serif; color:#d6e5e4; margin:0 0 10px; }
 .bc-satisfaction .bc-survey-note a { color:#a0e4ff; text-decoration:underline; }
 .bc-survey-actions { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:8px; }
-.bc-survey-actions button { border:1px solid #8fa3ab; border-radius:8px; padding:10px 14px; font:650 14px system-ui,sans-serif; color:white; background:#244751; cursor:pointer; min-height:42px; }
+.bc-survey-actions button { border:1px solid #8fa3ab; border-radius: var(--radius-sm); padding:10px 14px; font:650 14px system-ui,sans-serif; color:white; background:#244751; cursor:pointer; min-height:42px; }
 .bc-survey-actions button[type=submit] { background:#f6c762; color:#172731; border-color:#f6c762; }
 .bc-survey-actions button:disabled { opacity:.5; cursor:default; }
 @media(max-width:400px) { dialog.bc-satisfaction { padding:16px; } .bc-survey-ratings label > span { min-height:42px; } }

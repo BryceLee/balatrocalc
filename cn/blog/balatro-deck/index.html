@@ -9,7 +9,7 @@
     crossorigin="anonymous"></script>
   <meta name="google-adsense-account" content="ca-pub-1275876891096923">
   <title>Balatro Deck 牌组总览 - 15 种牌组效果与解锁条件</title>
-    <link rel="stylesheet" href="style.css?v=20261108-gsc-1">
+    <link rel="stylesheet" href="style.css?v=20261231-ui">
   <meta name="description" content="Balatro 全部 15 种牌组一览：用一张表格查清每副牌组的效果说明与解锁条件，从 Red Deck、Blue Deck 到 Plasma Deck 和 Erratic Deck 都有收录，方便你对照解锁进度，挑选合适的开局牌组。选好后，可用免费的 Balatro 计分器计算每一手牌的得分，并查看小丑牌的触发顺序。">
   <meta name="keywords" content="balatro deck, balatro牌组, balatro全牌组">
   <meta name="robots" content="index, follow">
@@ -34,21 +34,24 @@
   </script>
   <style>
     .deck-page-wrap {
-      max-width: 1420px;
-      padding-top: 120px;
+      box-sizing: border-box;
+      width: 100%;
+      min-width: 0;
+      max-width: 1120px;
+      padding-top: var(--page-top);
       padding-bottom: 42px;
     }
 
     .deck-card-wrap {
-      background: rgba(0, 0, 0, 0.3);
-      border: 1px solid rgba(255, 215, 0, 0.28);
+      background: var(--bc-surface);
+      border: 1px solid rgba(245, 197, 66, 0.28);
       overflow: hidden;
     }
 
     .deck-table-scroller {
       overflow-x: auto;
       border: 1px solid rgba(148, 170, 178, 0.25);
-      border-radius: 8px;
+      border-radius: var(--radius-sm);
     }
 
     .deck-table {
@@ -69,7 +72,8 @@
     .deck-table th {
       background: rgba(1, 10, 16, 0.95);
       color: #e8edf4;
-      font-size: 38px;
+      font-family: var(--pixel-font);
+      font-size: var(--fs-lg);
       font-weight: normal;
       text-transform: none;
       letter-spacing: 0.4px;
@@ -95,7 +99,8 @@
 
     .cell-nr {
       text-align: center;
-      font-size: 38px;
+      font-family: var(--pixel-font);
+      font-size: var(--fs-xl);
       color: #ecf0f6;
     }
 
@@ -109,32 +114,33 @@
     .deck-sprite {
       width: 71px;
       height: 95px;
-      border-radius: 8px;
+      border-radius: var(--radius-sm);
       background-image: url('images/Enhancers.png');
       background-repeat: no-repeat;
       background-size: 497px 475px;
       border: 2px solid rgba(255, 255, 255, 0.45);
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+      box-shadow: var(--bc-drop);
       image-rendering: pixelated;
       display: inline-block;
     }
 
     .deck-name {
-      font-size: 42px;
-      color: #ffd700;
+      font-family: var(--pixel-font);
+      font-size: var(--fs-lg);
+      color: var(--bc-gold);
       line-height: 1.2;
       text-transform: none;
     }
 
     .deck-name-zh {
-      font-size: 34px;
-      color: #d8dee7;
+      font-size: var(--fs-hero);
+      color: var(--bc-text-soft);
       line-height: 1.2;
     }
 
     .cell-desc,
     .cell-unlock {
-      font-size: 38px;
+      font-size: var(--fs-md);
       line-height: 1.55;
       color: #e3e8ef;
     }
@@ -158,7 +164,7 @@
 
     @media (max-width: 900px) {
       .deck-page-wrap {
-        padding-top: 108px;
+        padding-top: var(--page-top);
       }
 
       .deck-table {
@@ -172,7 +178,7 @@
       .deck-name,
       .deck-name-zh,
       .cell-nr {
-        font-size: 26px;
+        font-size: var(--fs-sm);
       }
     }
   </style>
@@ -182,7 +188,7 @@
   <canvas id="backgroundCanvas"></canvas>
 
   <div id="titleBar">
-    <h1>Balatro Deck 牌组总览</h1>
+    <div class="titleBarBrand">balatrocalc</div>
     <span class="subtitle">15 decks · description · unlock condition</span>
   </div>
 
@@ -190,9 +196,13 @@
     <a href="/cn/" class="nav-link">calculator</a>
     <a href="/balatro-hand-levels" class="nav-link">hand levels</a>
     <a href="/cn/balatro-seeds" class="nav-link">seeds</a>
-    <a href="/balatro-seed-analyzer" class="nav-link">analyzer</a>
-    <a href="/cn/blog/balatro-deck/" class="nav-link nav-link--active">decks</a>
-    <a href="/balatro-save-editor" class="nav-link nav-link--proper-case">Balatro Save Editor</a>
+    <a href="/balatro-seed-analyzer" class="nav-link nav-link--proper-case">Seed Analyzer</a>
+    <a href="/balatro-save-editor" class="nav-link nav-link--proper-case">Save Editor</a>
+    <a href="/balatro-mod-manager" class="nav-link nav-link--proper-case">Mod Manager</a>
+    <a href="/balatro-ai-assistant" class="nav-link nav-link--proper-case">AI Advisor</a>
+    <a href="/blog/" class="nav-link nav-link--active">guides</a>
+    <a href="/support" class="nav-link">support</a>
+    <a href="/feedback/" class="nav-link nav-link--feedback">feedback</a>
     <div class="language-switcher">
       <select id="langSelect" onchange="switchLanguage()">
         <option value="en">EN</option>
@@ -203,6 +213,7 @@
 
   <div id="mainContainer">
     <div class="contentPageWrap deck-page-wrap">
+      <h1 class="pageTitle">Balatro Deck 牌组总览</h1>
       <section class="contentCard deck-card-wrap">
         <h2 class="contentTitle">All 15 Balatro Decks</h2>
         <p class="contentLead">Description 描述 · Unlock condition 解锁条件</p>

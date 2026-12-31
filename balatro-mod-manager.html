@@ -9,7 +9,7 @@
   <meta name="google-adsense-account" content="ca-pub-1275876891096923">
   <meta name="robots" content="index, follow">
   <title>Balatro Mod Manager Download &amp; Setup - Install Mods in a Few Clicks</title>
-  <link rel="stylesheet" href="style.css?v=20261108-gsc-1">
+  <link rel="stylesheet" href="style.css?v=20261231-ui">
   <meta name="description"
     content="Get the official Balatro Mod Manager download link and install Balatro mods in a few clicks. Covers the Steam version requirement, Steamodded, and first-time setup.">
   <meta name="keywords"
@@ -94,13 +94,13 @@
       position: relative;
       overflow: hidden;
       margin-bottom: 18px;
-      border-radius: 22px;
-      border: 1px solid rgba(255, 215, 0, 0.22);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(245, 197, 66, 0.22);
       background:
         radial-gradient(circle at top right, rgba(255, 196, 61, 0.18), transparent 32%),
         radial-gradient(circle at bottom left, rgba(64, 184, 136, 0.2), transparent 28%),
         linear-gradient(135deg, rgba(9, 14, 16, 0.72), rgba(22, 32, 29, 0.9));
-      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.28);
+      box-shadow: var(--bc-drop);
     }
 
     .modHeroGlow {
@@ -130,33 +130,33 @@
       gap: 8px;
       padding: 8px 12px;
       border-radius: 999px;
-      background: rgba(255, 215, 0, 0.12);
-      border: 1px solid rgba(255, 215, 0, 0.22);
-      color: #ffe79a;
-      font-size: 13px;
+      background: rgba(245, 197, 66, 0.12);
+      border: 1px solid rgba(245, 197, 66, 0.22);
+      color: var(--bc-gold-soft);
+      font-size: var(--fs-xs);
       letter-spacing: 1px;
       text-transform: uppercase;
     }
 
     .modHeroTitle {
       margin: 16px 0 14px;
-      max-width: 12ch;
-      color: #fff6d4;
-      font-size: clamp(34px, 5vw, 60px);
-      line-height: 0.98;
+      max-width: none;
+      color: var(--bc-cream);
+      font-size: var(--fs-hero);
+      line-height: 1.05;
       font-weight: normal;
       text-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
     }
 
     .modHeroLead {
       max-width: 62ch;
-      color: #d5e0da;
-      font-size: 18px;
+      color: var(--bc-text-soft);
+      font-size: var(--fs-lg);
       line-height: 1.8;
     }
 
     .modHeroLead strong {
-      color: #fff6d4;
+      color: var(--bc-cream);
       font-weight: normal;
     }
 
@@ -175,15 +175,15 @@
       justify-content: center;
       min-height: 46px;
       padding: 12px 16px;
-      border-radius: 12px;
+      border-radius: var(--bc-radius);
       text-decoration: none;
       transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
-      font-size: 16px;
+      font-size: var(--fs-md);
       line-height: 1.2;
     }
 
     .modPrimaryBtn {
-      background: linear-gradient(180deg, #ffd978 0%, #e8ad29 100%);
+      background: var(--bc-gold);
       color: #201404;
       border: 1px solid rgba(255, 217, 120, 0.7);
       box-shadow: 0 12px 22px rgba(232, 173, 41, 0.18);
@@ -191,8 +191,8 @@
 
     .modSecondaryBtn {
       background: rgba(0, 0, 0, 0.28);
-      color: #fff2c3;
-      border: 1px solid rgba(255, 215, 0, 0.28);
+      color: var(--bc-cream);
+      border: 1px solid rgba(245, 197, 66, 0.28);
     }
 
     .modTertiaryBtn {
@@ -222,17 +222,17 @@
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.08);
-      color: #c8d7cf;
-      font-size: 14px;
+      color: var(--bc-text-soft);
+      font-size: var(--fs-sm);
     }
 
     .modSnapshotCard {
       align-self: stretch;
       padding: 18px;
-      border-radius: 18px;
+      border-radius: var(--radius-lg);
       background:
         linear-gradient(180deg, rgba(12, 17, 19, 0.86), rgba(20, 29, 27, 0.92));
-      border: 1px solid rgba(255, 215, 0, 0.18);
+      border: 1px solid rgba(245, 197, 66, 0.18);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
     }
 
@@ -245,13 +245,13 @@
     }
 
     .modSnapshotLabel {
-      color: #ffd700;
-      font-size: 16px;
+      color: var(--bc-gold);
+      font-size: var(--fs-md);
     }
 
     .modSnapshotDate {
       color: rgba(202, 213, 210, 0.78);
-      font-size: 13px;
+      font-size: var(--fs-xs);
     }
 
     .modSnapshotList {
@@ -263,20 +263,20 @@
       display: grid;
       gap: 6px;
       padding: 12px;
-      border-radius: 12px;
+      border-radius: var(--bc-radius);
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.06);
     }
 
     .modSnapshotItem strong {
       font-weight: normal;
-      font-size: 18px;
+      font-size: var(--fs-lg);
     }
 
     .modSnapshotKey,
     .modSnapshotNote {
-      color: #c7d3cd;
-      font-size: 14px;
+      color: var(--bc-text-soft);
+      font-size: var(--fs-sm);
       line-height: 1.65;
     }
 
@@ -291,7 +291,7 @@
     }
 
     .modSnapshotItem--neutral strong {
-      color: #fff1b3;
+      color: var(--bc-cream);
     }
 
     .platformChooser {
@@ -305,39 +305,39 @@
       appearance: none;
       padding: 10px 14px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 215, 0, 0.22);
+      border: 1px solid rgba(245, 197, 66, 0.22);
       background: rgba(0, 0, 0, 0.22);
-      color: #f5d97a;
+      color: var(--bc-gold-soft);
       cursor: pointer;
-      font-family: 'm6x11Plus', monospace;
-      font-size: 14px;
+      font-family: var(--pixel-font);
+      font-size: var(--fs-sm);
       transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
     }
 
     .platformBtn--active {
-      background: rgba(255, 215, 0, 0.14);
-      border-color: rgba(255, 215, 0, 0.52);
-      color: #fff8d8;
+      background: rgba(245, 197, 66, 0.14);
+      border-color: rgba(245, 197, 66, 0.52);
+      color: var(--bc-cream);
     }
 
     .platformResultCard {
       padding: 16px;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 215, 0, 0.18);
+      border-radius: var(--bc-radius);
+      border: 1px solid rgba(245, 197, 66, 0.18);
       background: rgba(0, 0, 0, 0.2);
     }
 
     .platformResultCard h3 {
       margin: 0 0 8px;
-      color: #ffd700;
-      font-size: 20px;
+      color: var(--bc-gold);
+      font-size: var(--fs-xl);
       font-weight: normal;
     }
 
     .platformResultCard p {
       margin: 0;
-      color: #cfdbd5;
-      font-size: 16px;
+      color: var(--bc-text-soft);
+      font-size: var(--fs-md);
       line-height: 1.75;
     }
 
@@ -354,9 +354,9 @@
     .platformInlineLink {
       display: inline-flex;
       margin-top: 12px;
-      color: #fff5cf;
+      color: var(--bc-cream);
       text-decoration: none;
-      border-bottom: 1px solid rgba(255, 215, 0, 0.35);
+      border-bottom: 1px solid rgba(245, 197, 66, 0.35);
       transition: transform 0.18s ease;
     }
 
@@ -364,10 +364,13 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 18px;
+      margin-top: 18px;
     }
 
     .modPanel {
+      box-sizing: border-box;
       height: 100%;
+      margin-top: 0;
     }
 
     .modFeatureList {
@@ -382,7 +385,7 @@
       gap: 12px;
       align-items: start;
       padding: 12px;
-      border-radius: 14px;
+      border-radius: var(--bc-radius);
       background: rgba(255, 255, 255, 0.035);
       border: 1px solid rgba(255, 255, 255, 0.05);
     }
@@ -394,19 +397,19 @@
       justify-content: center;
       width: 42px;
       height: 42px;
-      border-radius: 12px;
-      background: linear-gradient(180deg, rgba(255, 215, 0, 0.18), rgba(255, 215, 0, 0.08));
-      border: 1px solid rgba(255, 215, 0, 0.2);
-      color: #ffd700;
-      font-size: 17px;
+      border-radius: var(--bc-radius);
+      background: linear-gradient(180deg, rgba(245, 197, 66, 0.18), rgba(245, 197, 66, 0.08));
+      border: 1px solid rgba(245, 197, 66, 0.2);
+      color: var(--bc-gold);
+      font-size: var(--fs-lg);
     }
 
     .modFeature h3,
     .modTimelineItem h3,
     .modRelatedCard h3 {
       margin: 0 0 6px;
-      color: #fff3c0;
-      font-size: 20px;
+      color: var(--bc-cream);
+      font-size: var(--fs-xl);
       font-weight: normal;
     }
 
@@ -414,8 +417,8 @@
     .modTimelineItem p,
     .modRelatedCard p {
       margin: 0;
-      color: #c7d2cf;
-      font-size: 15px;
+      color: var(--bc-text-soft);
+      font-size: var(--fs-md);
       line-height: 1.7;
     }
 
@@ -433,16 +436,16 @@
       grid-template-columns: auto 1fr;
       gap: 14px;
       padding: 14px;
-      border-radius: 14px;
+      border-radius: var(--bc-radius);
       background: rgba(255, 255, 255, 0.035);
       border: 1px solid rgba(255, 255, 255, 0.05);
     }
 
     .modMatrix {
       margin-top: 10px;
-      border-radius: 16px;
+      border-radius: var(--radius-lg);
       overflow: hidden;
-      border: 1px solid rgba(255, 215, 0, 0.18);
+      border: 1px solid rgba(245, 197, 66, 0.18);
       background: rgba(0, 0, 0, 0.16);
     }
 
@@ -456,17 +459,17 @@
     }
 
     .modMatrixHead {
-      background: rgba(255, 215, 0, 0.1);
-      color: #ffe58f;
-      font-size: 14px;
+      background: rgba(245, 197, 66, 0.1);
+      color: var(--bc-gold-soft);
+      font-size: var(--fs-sm);
       text-transform: uppercase;
       letter-spacing: 0.8px;
     }
 
     .modMatrixRow {
       border-top: 1px solid rgba(255, 255, 255, 0.05);
-      color: #d2ddd8;
-      font-size: 15px;
+      color: var(--bc-text-soft);
+      font-size: var(--fs-md);
       line-height: 1.65;
     }
 
@@ -480,17 +483,17 @@
       display: block;
       height: 100%;
       padding: 18px;
-      border-radius: 16px;
+      border-radius: var(--radius-lg);
       text-decoration: none;
       background:
         linear-gradient(180deg, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.28));
-      border: 1px solid rgba(255, 215, 0, 0.18);
+      border: 1px solid rgba(245, 197, 66, 0.18);
       transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
     .modRelatedCard:hover {
-      border-color: rgba(255, 215, 0, 0.5);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      border-color: rgba(245, 197, 66, 0.5);
+      box-shadow: var(--bc-drop);
     }
 
     .modRelatedTag {
@@ -501,7 +504,7 @@
       background: rgba(0, 157, 255, 0.14);
       border: 1px solid rgba(0, 157, 255, 0.18);
       color: #9fddff;
-      font-size: 13px;
+      font-size: var(--fs-xs);
     }
 
     .faqList {
@@ -510,8 +513,8 @@
     }
 
     .faqItem {
-      border-radius: 14px;
-      border: 1px solid rgba(255, 215, 0, 0.16);
+      border-radius: var(--bc-radius);
+      border: 1px solid rgba(245, 197, 66, 0.16);
       background: rgba(0, 0, 0, 0.14);
       overflow: hidden;
     }
@@ -524,17 +527,17 @@
       gap: 12px;
       padding: 15px 16px;
       background: transparent;
-      color: #fff2be;
+      color: var(--bc-cream);
       border: 0;
-      font-family: 'm6x11Plus', monospace;
-      font-size: 18px;
+      font-family: var(--pixel-font);
+      font-size: var(--fs-lg);
       text-align: left;
       cursor: pointer;
     }
 
     .faqIcon {
-      color: #ffd700;
-      font-size: 22px;
+      color: var(--bc-gold);
+      font-size: var(--fs-xl);
       line-height: 1;
     }
 
@@ -549,8 +552,8 @@
 
     .faqAnswer p {
       margin: 0;
-      color: #cfdbd5;
-      font-size: 15px;
+      color: var(--bc-text-soft);
+      font-size: var(--fs-md);
       line-height: 1.75;
     }
 
@@ -569,7 +572,7 @@
 
     @media (max-width: 640px) {
       .modPageWrap {
-        padding-top: 128px;
+        padding-top: var(--page-top);
       }
 
       .modHeroGrid {
@@ -578,11 +581,11 @@
 
       .modHeroTitle {
         max-width: none;
-        font-size: 34px;
+        font-size: var(--fs-hero);
       }
 
       .modHeroLead {
-        font-size: 16px;
+        font-size: var(--fs-md);
       }
 
       .platformChooser,
@@ -604,7 +607,7 @@
   <canvas id="backgroundCanvas"></canvas>
 
   <div id="titleBar">
-    <div class="titleBarBrand">balatro mods</div>
+    <div class="titleBarBrand">balatrocalc</div>
     <span class="subtitle">mod manager guide &amp; setup path</span>
   </div>
 
@@ -612,10 +615,11 @@
     <a href="/" class="nav-link">calculator</a>
     <a href="/balatro-hand-levels" class="nav-link">hand levels</a>
     <a href="/balatro-seeds" class="nav-link">seeds</a>
+    <a href="/balatro-seed-analyzer" class="nav-link nav-link--proper-case">Seed Analyzer</a>
+    <a href="/balatro-save-editor" class="nav-link nav-link--proper-case">Save Editor</a>
+    <a href="/balatro-mod-manager" class="nav-link nav-link--active nav-link--proper-case">Mod Manager</a>
     <a href="/balatro-ai-assistant" class="nav-link nav-link--proper-case">AI Advisor</a>
-    <a href="/blog/" class="nav-link">blog</a>
-    <a href="/balatro-mod-manager" class="nav-link nav-link--active nav-link--proper-case">Balatro Mod Manager</a>
-    <a href="/balatro-save-editor" class="nav-link nav-link--proper-case">Balatro Save Editor</a>
+    <a href="/blog/" class="nav-link">guides</a>
     <a href="/support" class="nav-link">support</a>
     <a href="/feedback/" class="nav-link nav-link--feedback">feedback</a>
     <div class="language-switcher">

@@ -7,8 +7,8 @@
   <meta name="google-adsense-account" content="ca-pub-1275876891096923">
   <meta name="robots" content="index, follow">
   <title>Balatro Save Editor - Open, Edit, and Download .jkr Save Files</title>
-  <link rel="stylesheet" href="style.css?v=20261110-se-1">
-  <link rel="stylesheet" href="save-editor-visual.css?v=20261225-1">
+  <link rel="stylesheet" href="style.css?v=20261231-ui">
+  <link rel="stylesheet" href="save-editor-visual.css?v=20261231-ui">
   <meta name="description"
     content="Balatro Save Editor for .jkr files. Open settings, meta, profile, and save files in the browser, edit safely, and download your updated Balatro save.">
   <meta name="keywords" content="balatro save editor, balatro save file editor, balatro jkr, balatro profile save, balatro meta save">
@@ -86,41 +86,41 @@
     .save-editor-shell {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 120px 20px 40px;
+      padding: var(--page-top) 20px 40px;
     }
 
     .save-editor-card--hero {
       padding: 22px;
-      border-radius: 20px;
+      border-radius: var(--radius-lg);
       background:
-        radial-gradient(circle at top right, rgba(255, 215, 0, 0.12), transparent 25%),
-        linear-gradient(180deg, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.28));
+        radial-gradient(circle at top right, rgba(245, 197, 66, 0.12), transparent 25%),
+        var(--bc-surface);
     }
 
     .save-editor-badge {
       display: inline-flex;
       padding: 8px 12px;
       border-radius: 999px;
-      background: rgba(255, 215, 0, 0.1);
-      border: 1px solid rgba(255, 215, 0, 0.22);
-      color: #ffe38c;
-      font-size: 13px;
+      background: rgba(245, 197, 66, 0.1);
+      border: 1px solid rgba(245, 197, 66, 0.22);
+      color: var(--bc-gold-soft);
+      font-size: var(--fs-xs);
       letter-spacing: 0.8px;
       text-transform: uppercase;
     }
 
     .save-editor-title {
       margin: 14px 0 10px;
-      color: #fff3c3;
-      font-size: clamp(34px, 5vw, 52px);
+      color: var(--bc-cream);
+      font-size: var(--fs-hero);
       font-weight: normal;
       line-height: 1;
     }
 
     .save-editor-intro {
       margin: 0 0 18px;
-      color: #d1dbd7;
-      font-size: 18px;
+      color: var(--bc-text-soft);
+      font-size: var(--fs-lg);
       line-height: 1.8;
     }
 
@@ -132,9 +132,10 @@
     }
 
     .save-editor-subtext {
-      color: #c7d2cf;
+      white-space: normal;
+      color: var(--bc-text-soft);
       line-height: 1.8;
-      font-size: 16px;
+      font-size: var(--fs-md);
       margin-bottom: 18px;
     }
 
@@ -152,24 +153,24 @@
 
     .save-editor-subtext code,
     .faqAnswer code {
-      color: #ffd700;
+      color: var(--bc-gold);
       background: rgba(0, 0, 0, 0.25);
-      border: 1px solid rgba(255, 215, 0, 0.16);
+      border: 1px solid rgba(245, 197, 66, 0.16);
       padding: 2px 6px;
-      border-radius: 6px;
+      border-radius: var(--radius-sm);
       word-break: break-word;
     }
 
     .save-editor-sidepanel {
       padding: 16px;
-      border-radius: 16px;
+      border-radius: var(--radius-lg);
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.07);
     }
 
     .save-editor-sidepanel-title {
-      color: #ffd700;
-      font-size: 20px;
+      color: var(--bc-gold);
+      font-size: var(--fs-xl);
       margin-bottom: 10px;
     }
 
@@ -182,7 +183,7 @@
 
     .save-editor-sidepanel-note {
       color: #bfcbd0;
-      font-size: 15px;
+      font-size: var(--fs-md);
       line-height: 1.7;
     }
 
@@ -201,7 +202,7 @@
     .save-related-card {
       display: block;
       padding: 16px;
-      border-radius: 16px;
+      border-radius: var(--radius-lg);
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.06);
       color: inherit;
@@ -215,32 +216,32 @@
       width: 34px;
       height: 34px;
       margin-bottom: 10px;
-      border-radius: 10px;
-      background: rgba(255, 215, 0, 0.14);
-      border: 1px solid rgba(255, 215, 0, 0.22);
-      color: #ffd700;
-      font-size: 18px;
+      border-radius: var(--bc-radius);
+      background: rgba(245, 197, 66, 0.14);
+      border: 1px solid rgba(245, 197, 66, 0.22);
+      color: var(--bc-gold);
+      font-size: var(--fs-lg);
     }
 
     .save-guide-card h3,
     .save-related-card h3 {
       margin: 0 0 8px;
-      color: #fff0bc;
-      font-size: 20px;
+      color: var(--bc-cream);
+      font-size: var(--fs-xl);
       font-weight: normal;
     }
 
     .save-guide-card p,
     .save-related-card p {
       margin: 0;
-      color: #cad3d0;
-      font-size: 15px;
+      color: var(--bc-text-soft);
+      font-size: var(--fs-md);
       line-height: 1.7;
     }
 
     .save-related-card:hover {
       transform: translateY(-2px);
-      border-color: rgba(255, 215, 0, 0.35);
+      border-color: rgba(245, 197, 66, 0.35);
     }
 
     .save-related-tag {
@@ -251,7 +252,7 @@
       background: rgba(0, 157, 255, 0.14);
       border: 1px solid rgba(0, 157, 255, 0.18);
       color: #a9deff;
-      font-size: 13px;
+      font-size: var(--fs-xs);
     }
 
     .faqList {
@@ -260,8 +261,8 @@
     }
 
     .faqItem {
-      border-radius: 14px;
-      border: 1px solid rgba(255, 215, 0, 0.16);
+      border-radius: var(--bc-radius);
+      border: 1px solid rgba(245, 197, 66, 0.16);
       background: rgba(0, 0, 0, 0.14);
       overflow: hidden;
     }
@@ -274,17 +275,17 @@
       gap: 12px;
       padding: 15px 16px;
       background: transparent;
-      color: #fff2be;
+      color: var(--bc-cream);
       border: 0;
-      font-family: 'm6x11Plus', monospace;
-      font-size: 18px;
+      font-family: var(--pixel-font);
+      font-size: var(--fs-lg);
       text-align: left;
       cursor: pointer;
     }
 
     .faqIcon {
-      color: #ffd700;
-      font-size: 22px;
+      color: var(--bc-gold);
+      font-size: var(--fs-xl);
       line-height: 1;
     }
 
@@ -299,8 +300,8 @@
 
     .faqAnswer p {
       margin: 0;
-      color: #cfdbd5;
-      font-size: 15px;
+      color: var(--bc-text-soft);
+      font-size: var(--fs-md);
       line-height: 1.75;
     }
 
@@ -326,10 +327,11 @@
     <a href="/" class="nav-link">calculator</a>
     <a href="/balatro-hand-levels" class="nav-link">hand levels</a>
     <a href="/balatro-seeds" class="nav-link">seeds</a>
+    <a href="/balatro-seed-analyzer" class="nav-link nav-link--proper-case">Seed Analyzer</a>
+    <a href="/balatro-save-editor" class="nav-link nav-link--active nav-link--proper-case">Save Editor</a>
+    <a href="/balatro-mod-manager" class="nav-link nav-link--proper-case">Mod Manager</a>
     <a href="/balatro-ai-assistant" class="nav-link nav-link--proper-case">AI Advisor</a>
-    <a href="/blog/" class="nav-link">blog</a>
-    <a href="/balatro-mod-manager" class="nav-link nav-link--proper-case">Balatro Mod Manager</a>
-    <a href="/balatro-save-editor" class="nav-link nav-link--proper-case nav-link--active">Balatro Save Editor</a>
+    <a href="/blog/" class="nav-link">guides</a>
     <a href="/support" class="nav-link">support</a>
     <a href="/feedback/" class="nav-link nav-link--feedback">feedback</a>
     <div class="language-switcher">

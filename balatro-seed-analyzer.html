@@ -5,7 +5,7 @@
   <link rel="preload" href="/assets/m6x11plus.ttf" as="font" type="font/ttf" crossorigin>
   <meta charset="utf-8">
   <title>Free Balatro Seed Analyzer &amp; Seed Checker - See Every Shop by Ante</title>
-  <link rel="stylesheet" href="style.css?v=20261210-seo">
+  <link rel="stylesheet" href="style.css?v=20261231-ui">
   <link rel="stylesheet" href="/blueprint-dist/assets/index.css" crossorigin>
   <meta name="description" content="Free Balatro seed analyzer and seed checker. Enter any seed to see shop jokers, vouchers, packs, and boss blinds ante by ante. Runs instantly in your browser.">
   <meta name="keywords" content="balatro seed analyzer, balatro seeds, balatro seed routing, balatro seed analysis, balatro seed calculator">
@@ -123,7 +123,7 @@
       width: min(1180px, calc(100% - 40px));
       height: 1px;
       transform: translateX(-50%);
-      background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.45), transparent);
+      background: linear-gradient(90deg, transparent, rgba(245, 197, 66, 0.45), transparent);
     }
 
     .seedAnalyzerSeoWrap {
@@ -138,11 +138,11 @@
 
     .seedAnalyzerHeroCard {
       background:
-        radial-gradient(circle at top right, rgba(255, 215, 0, 0.08), transparent 24%),
+        radial-gradient(circle at top right, rgba(245, 197, 66, 0.08), transparent 24%),
         radial-gradient(circle at bottom left, rgba(0, 157, 255, 0.08), transparent 24%),
         linear-gradient(180deg, rgba(7, 21, 17, 0.94), rgba(5, 14, 11, 0.82));
-      border-radius: 24px;
-      border-color: rgba(255, 215, 0, 0.18);
+      border-radius: var(--radius-lg);
+      border-color: rgba(245, 197, 66, 0.18);
       box-shadow:
         0 18px 40px rgba(0, 0, 0, 0.2),
         inset 0 1px 0 rgba(255, 255, 255, 0.04);
@@ -166,16 +166,16 @@
       display: grid;
       gap: 12px;
       padding: 16px 16px 14px;
-      border-radius: 18px;
-      border: 1px solid rgba(255, 215, 0, 0.16);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(245, 197, 66, 0.16);
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(0, 0, 0, 0.12));
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
     }
 
     .seedAnalyzerHeroRailLabel {
-      color: #ffe38c;
-      font-family: 'm6x11Plus', monospace;
-      font-size: 13px;
+      color: var(--bc-gold-soft);
+      font-family: var(--pixel-font);
+      font-size: var(--fs-xs);
       letter-spacing: 0.7px;
       text-transform: uppercase;
     }
@@ -192,7 +192,7 @@
       position: relative;
       padding-left: 18px;
       color: #d2dbd3;
-      font-size: 14px;
+      font-size: var(--fs-sm);
       line-height: 1.6;
     }
 
@@ -204,15 +204,15 @@
       width: 7px;
       height: 7px;
       border-radius: 999px;
-      background: #ffd700;
-      box-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+      background: var(--bc-gold);
+      box-shadow: 0 0 10px rgba(245, 197, 66, 0.4);
     }
 
     .seedAnalyzerHeroMiniNote {
       padding-top: 14px;
-      border-top: 1px solid rgba(255, 215, 0, 0.12);
+      border-top: 1px solid rgba(245, 197, 66, 0.12);
       color: rgba(210, 219, 211, 0.82);
-      font-size: 13px;
+      font-size: var(--fs-xs);
       line-height: 1.55;
     }
 
@@ -221,10 +221,10 @@
       display: inline-flex;
       padding: 8px 12px;
       border-radius: 999px;
-      background: rgba(255, 215, 0, 0.1);
-      border: 1px solid rgba(255, 215, 0, 0.22);
-      color: #ffe38c;
-      font-size: 13px;
+      background: rgba(245, 197, 66, 0.1);
+      border: 1px solid rgba(245, 197, 66, 0.22);
+      color: var(--bc-gold-soft);
+      font-size: var(--fs-xs);
       letter-spacing: 0.8px;
       text-transform: uppercase;
     }
@@ -246,8 +246,8 @@
       justify-content: center;
       min-height: 44px;
       padding: 11px 16px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 215, 0, 0.2);
+      border-radius: var(--bc-radius);
+      border: 1px solid rgba(245, 197, 66, 0.2);
       background: rgba(11, 24, 19, 0.64);
       color: #f6eab9;
       text-decoration: none;
@@ -257,8 +257,8 @@
 
     .seedAnalyzerAction--primary {
       background: linear-gradient(180deg, rgba(74, 63, 16, 0.98), rgba(41, 34, 9, 0.98));
-      color: #ffe38c;
-      border-color: rgba(255, 215, 0, 0.4);
+      color: var(--bc-gold-soft);
+      border-color: rgba(245, 197, 66, 0.4);
       box-shadow:
         inset 0 1px 0 rgba(255, 249, 196, 0.08),
         0 12px 24px rgba(0, 0, 0, 0.12);
@@ -284,10 +284,10 @@
     .seedAnalyzerSectionCard {
       margin-top: 0;
       padding: 18px 18px 16px;
-      border-radius: 22px;
+      border-radius: var(--radius-lg);
       background:
         linear-gradient(180deg, rgba(8, 24, 19, 0.72), rgba(6, 15, 12, 0.58));
-      border: 1px solid rgba(255, 215, 0, 0.18);
+      border: 1px solid rgba(245, 197, 66, 0.18);
       backdrop-filter: blur(6px);
       box-shadow:
         0 18px 36px rgba(0, 0, 0, 0.2),
@@ -307,7 +307,7 @@
       grid-template-columns: auto 1fr;
       gap: 12px;
       padding: 14px;
-      border-radius: 18px;
+      border-radius: var(--radius-lg);
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.02));
       border: 1px solid rgba(255, 255, 255, 0.07);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02);
@@ -319,20 +319,20 @@
       justify-content: center;
       width: 38px;
       height: 38px;
-      border-radius: 10px;
-      background: linear-gradient(180deg, rgba(255, 215, 0, 0.16), rgba(255, 215, 0, 0.08));
-      border: 1px solid rgba(255, 215, 0, 0.22);
-      color: #ffd700;
-      font-size: 17px;
-      box-shadow: 0 8px 18px rgba(255, 215, 0, 0.08);
+      border-radius: var(--bc-radius);
+      background: linear-gradient(180deg, rgba(245, 197, 66, 0.16), rgba(245, 197, 66, 0.08));
+      border: 1px solid rgba(245, 197, 66, 0.22);
+      color: var(--bc-gold);
+      font-size: var(--fs-lg);
+      box-shadow: 0 8px 18px rgba(245, 197, 66, 0.08);
     }
 
     .seedAnalyzerFeature h3,
     .seedAnalyzerTimelineItem h3,
     .seedAnalyzerCompareCard h3 {
       margin: 0 0 8px;
-      color: #fff0bc;
-      font-size: 18px;
+      color: var(--bc-cream);
+      font-size: var(--fs-lg);
       font-weight: normal;
     }
 
@@ -341,7 +341,7 @@
     .seedAnalyzerCompareCard p {
       margin: 0;
       color: #c8d3cf;
-      font-size: 14px;
+      font-size: var(--fs-sm);
       line-height: 1.7;
     }
 
@@ -364,8 +364,8 @@
     }
 
     .faqItem {
-      border-radius: 18px;
-      border: 1px solid rgba(255, 215, 0, 0.16);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(245, 197, 66, 0.16);
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(0, 0, 0, 0.08));
       overflow: hidden;
     }
@@ -378,17 +378,17 @@
       gap: 12px;
       padding: 16px 18px;
       background: transparent;
-      color: #fff2be;
+      color: var(--bc-cream);
       border: 0;
-      font-family: 'm6x11Plus', monospace;
-      font-size: 16px;
+      font-family: var(--pixel-font);
+      font-size: var(--fs-md);
       text-align: left;
       cursor: pointer;
     }
 
     .faqIcon {
-      color: #ffd700;
-      font-size: 22px;
+      color: var(--bc-gold);
+      font-size: var(--fs-xl);
       line-height: 1;
     }
 
@@ -403,8 +403,8 @@
 
     .faqAnswer p {
       margin: 0;
-      color: #cfdbd5;
-      font-size: 15px;
+      color: var(--bc-text-soft);
+      font-size: var(--fs-md);
       line-height: 1.75;
     }
 
@@ -456,7 +456,7 @@
       .seedAnalyzerFeature p,
       .seedAnalyzerTimelineItem p,
       .seedAnalyzerCompareCard p {
-        font-size: 14px;
+        font-size: var(--fs-sm);
       }
     }
   </style>
@@ -501,12 +501,13 @@
         <a href="/" class="nav-link">calculator</a>
         <a href="/balatro-hand-levels" class="nav-link">hand levels</a>
         <a href="/balatro-seeds" class="nav-link">seeds</a>
+        <a href="/balatro-seed-analyzer" class="nav-link nav-link--active nav-link--proper-case">Seed Analyzer</a>
+        <a href="/balatro-save-editor" class="nav-link nav-link--proper-case">Save Editor</a>
+        <a href="/balatro-mod-manager" class="nav-link nav-link--proper-case">Mod Manager</a>
         <a href="/balatro-ai-assistant" class="nav-link nav-link--proper-case">AI Advisor</a>
-        <a href="/blog/" class="nav-link">blog</a>
-        <a href="/balatro-mod-manager" class="nav-link nav-link--proper-case">Balatro Mod Manager</a>
-        <a href="/balatro-save-editor" class="nav-link nav-link--proper-case">Balatro Save Editor</a>
+        <a href="/blog/" class="nav-link">guides</a>
         <a href="/support" class="nav-link">support</a>
-    <a href="/feedback/" class="nav-link nav-link--feedback">feedback</a>
+        <a href="/feedback/" class="nav-link nav-link--feedback">feedback</a>
       </nav>
     </div>
   </div>

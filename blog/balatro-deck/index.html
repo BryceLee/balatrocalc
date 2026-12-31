@@ -9,7 +9,7 @@
     crossorigin="anonymous"></script>
   <meta name="google-adsense-account" content="ca-pub-1275876891096923">
   <title>Balatro Deck Guide - All 15 Decks + Plasma Deck Tips</title>
-  <link rel="stylesheet" href="style.css?v=20261108-gsc-1">
+  <link rel="stylesheet" href="style.css?v=20261231-ui">
   <meta name="description"
     content="Balatro deck guide covering all 15 decks plus practical Plasma Deck tips, scoring logic, and build links.">
   <meta name="keywords"
@@ -36,21 +36,24 @@
   </script>
   <style>
     .deck-page-wrap {
-      max-width: 1420px;
-      padding-top: 120px;
+      box-sizing: border-box;
+      width: 100%;
+      min-width: 0;
+      max-width: 1120px;
+      padding-top: var(--page-top);
       padding-bottom: 42px;
     }
 
     .deck-card-wrap {
-      background: rgba(0, 0, 0, 0.3);
-      border: 1px solid rgba(255, 215, 0, 0.28);
+      background: var(--bc-surface);
+      border: 1px solid rgba(245, 197, 66, 0.28);
       overflow: hidden;
     }
 
     .deck-table-scroller {
       overflow-x: auto;
       border: 1px solid rgba(148, 170, 178, 0.25);
-      border-radius: 8px;
+      border-radius: var(--radius-sm);
     }
 
     .deck-table {
@@ -71,7 +74,8 @@
     .deck-table th {
       background: rgba(1, 10, 16, 0.95);
       color: #e8edf4;
-      font-size: 38px;
+      font-family: var(--pixel-font);
+      font-size: var(--fs-lg);
       font-weight: normal;
       text-transform: none;
       letter-spacing: 0.4px;
@@ -97,7 +101,8 @@
 
     .cell-nr {
       text-align: center;
-      font-size: 38px;
+      font-family: var(--pixel-font);
+      font-size: var(--fs-xl);
       color: #ecf0f6;
     }
 
@@ -111,26 +116,27 @@
     .deck-sprite {
       width: 71px;
       height: 95px;
-      border-radius: 8px;
+      border-radius: var(--radius-sm);
       background-image: url('images/Enhancers.png');
       background-repeat: no-repeat;
       background-size: 497px 475px;
       border: 2px solid rgba(255, 255, 255, 0.45);
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+      box-shadow: var(--bc-drop);
       image-rendering: pixelated;
       display: inline-block;
     }
 
     .deck-name {
-      font-size: 42px;
-      color: #ffd700;
+      font-family: var(--pixel-font);
+      font-size: var(--fs-lg);
+      color: var(--bc-gold);
       line-height: 1.2;
       text-transform: none;
     }
 
     .cell-desc,
     .cell-unlock {
-      font-size: 40px;
+      font-size: var(--fs-md);
       line-height: 1.55;
       color: #e3e8ef;
     }
@@ -149,7 +155,7 @@
 
     @media (max-width: 900px) {
       .deck-page-wrap {
-        padding-top: 108px;
+        padding-top: var(--page-top);
       }
 
       .deck-table {
@@ -159,10 +165,8 @@
       .deck-table th,
       .deck-table td,
       .cell-desc,
-      .cell-unlock,
-      .deck-name,
-      .cell-nr {
-        font-size: 28px;
+      .cell-unlock {
+        font-size: var(--fs-sm);
       }
     }
   </style>
@@ -172,7 +176,7 @@
   <canvas id="backgroundCanvas"></canvas>
 
   <div id="titleBar">
-    <h1>Balatro Deck Guide</h1>
+    <div class="titleBarBrand">balatrocalc</div>
     <span class="subtitle">balatro deck · all 15 decks</span>
   </div>
 
@@ -180,9 +184,13 @@
     <a href="/" class="nav-link">calculator</a>
     <a href="/balatro-hand-levels" class="nav-link">hand levels</a>
     <a href="/balatro-seeds" class="nav-link">seeds</a>
-    <a href="/balatro-seed-analyzer" class="nav-link">analyzer</a>
-    <a href="/blog/balatro-deck/" class="nav-link nav-link--active">decks</a>
-    <a href="/balatro-save-editor" class="nav-link nav-link--proper-case">Balatro Save Editor</a>
+    <a href="/balatro-seed-analyzer" class="nav-link nav-link--proper-case">Seed Analyzer</a>
+    <a href="/balatro-save-editor" class="nav-link nav-link--proper-case">Save Editor</a>
+    <a href="/balatro-mod-manager" class="nav-link nav-link--proper-case">Mod Manager</a>
+    <a href="/balatro-ai-assistant" class="nav-link nav-link--proper-case">AI Advisor</a>
+    <a href="/blog/" class="nav-link nav-link--active">guides</a>
+    <a href="/support" class="nav-link">support</a>
+    <a href="/feedback/" class="nav-link nav-link--feedback">feedback</a>
     <div class="language-switcher">
       <select id="langSelect" onchange="switchLanguage()">
         <option value="en" selected>EN</option>
@@ -193,6 +201,7 @@
 
   <div id="mainContainer">
     <div class="contentPageWrap deck-page-wrap">
+      <h1 class="pageTitle">Balatro Deck Guide</h1>
       <section class="contentCard deck-card-wrap">
         <h2 class="contentTitle">All 15 Balatro Decks</h2>
         <p class="contentLead">Deck effects and unlock conditions.</p>
