@@ -9,11 +9,11 @@ import { fileURLToPath } from 'node:url';
 import first from './joker-pages/content-a.mjs';
 import second from './joker-pages/content-b.mjs';
 import { UNLOCK, COUNTER } from './joker-pages/facts.mjs';
+import { stampAssets } from './version-assets.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 export const pages = [...first, ...second];
-const VERSION = '20261225-1';
 // Offered only when the run allows it, so the seed finder cannot search for them (seed-search.js).
 const RUN_DEPENDENT = new Set(['cavendish', 'steel-joker', 'glass-joker', 'lucky-cat']);
 const ORIGIN = 'https://balatrocalc.com';
@@ -89,9 +89,9 @@ export function build(page) {
   <meta name="google-adsense-account" content="ca-pub-1275876891096923">
   <meta name="robots" content="index, follow">
   <title>${escape(page.title)}</title>
-  <link rel="stylesheet" href="/style.css?v=20270101-font">
-  <link rel="stylesheet" href="/guide-page.css?v=20261231-ui">
-  <link rel="stylesheet" href="/jokers/jokers.css?v=20261231-ui">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/guide-page.css">
+  <link rel="stylesheet" href="/jokers/jokers.css">
   <meta name="description" content="${escape(page.meta)}">
   <meta property="og:title" content="${escape(page.title)}">
   <meta property="og:description" content="${escape(page.meta)}">
@@ -103,7 +103,7 @@ export function build(page) {
   <link rel="canonical" href="${url}">
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1.0" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="icon" type="image/png" href="/assets/favicon-96.png">
   <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>
   <!-- Privacy-friendly analytics by Plausible -->
   <script async src="https://plausible.io/js/pa-5I-hPovMBFFFKFKnPjJ_4.js"></script>
@@ -160,8 +160,8 @@ ${page.related.map(([slug, why]) => `        <li><a href="/jokers/${slug}/">${es
 
   <script defer src="/balatro-background.js"></script>
   <script defer src="/languageHandler.js"></script>
-  <script defer src="/jokers/joker-example.js?v=${VERSION}"></script>
-  <script defer src="/breakdown.js?v=${VERSION}"></script>
+  <script defer src="/jokers/joker-example.js"></script>
+  <script defer src="/breakdown.js"></script>
 ${footer}
 </body>
 
@@ -171,7 +171,7 @@ ${footer}
 
 function headArt(row, column) {
   const soul = { '8,3': 3, '8,4': 4, '8,5': 5, '8,6': 6, '8,7': 7, '12,4': 2 }[`${row},${column}`];
-  return `${soul === undefined ? '' : `url(/assets/Jokers.png) -${71 * soul}px -855px, `}url(/assets/Jokers.png) -${71 * column}px -${95 * row}px`;
+  return `${soul === undefined ? '' : `url(/assets/Jokers.webp) -${71 * soul}px -855px, `}url(/assets/Jokers.webp) -${71 * column}px -${95 * row}px`;
 }
 
 // The title bar, navigation and footer are those of the Jokers guide.
@@ -204,7 +204,10 @@ ${slugs.map((slug) => { const p = pages.find((q) => q.slug === slug); return `  
 }
 
 export function outputs() {
-  const files = new Map(pages.map((page) => [`jokers/${page.slug}/index.html`, build(page)]));
+  const files = new Map(pages.map((page) => {
+    const file = `jokers/${page.slug}/index.html`;
+    return [file, stampAssets(build(page), file)];
+  }));
   const guide = read('balatro-jokers.html');
   files.set('balatro-jokers.html', guide.includes('JOKER_PAGES_START')
     ? guide.replace(/<!-- JOKER_PAGES_START -->[\s\S]*?<!-- JOKER_PAGES_END -->/, () => guideList())

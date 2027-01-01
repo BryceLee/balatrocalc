@@ -9,7 +9,7 @@
   <meta name="google-adsense-account" content="ca-pub-1275876891096923">
   <title>Balatro Calculator - 점수 계산 및 Joker 최적화</title>
     <base href="../">
-  <link rel="stylesheet" href="style.css?v=20270101-font">
+  <link rel="stylesheet" href="style.css?v=946e3f0e">
   <meta name="description" content="무료 Balatro 점수 계산기입니다. 카드, 조커, 핸드 레벨을 선택하면 점수를 바로 계산하고 칩, 배수, 조커의 발동 순서를 단계별로 확인할 수 있습니다. 강화, 에디션, 씰을 지원하며 조커 배치와 낼 카드 조합도 자동으로 최적화합니다. 설치 없이 브라우저에서 바로 사용하세요.">
   <meta name="keywords"
     content="Balatro calculator,joker,wiki, chips, score, seeds, tool, card, mods, balatulator, balatrolator,balatro 攻略">
@@ -37,7 +37,7 @@
 <!-- I18N_HREFLANG_END -->
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1.0" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="icon" type="image/png" href="assets/favicon-96.png">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -247,28 +247,28 @@
         <div id="jokerModifiers" style="text-align: center;">
           <div class="tooltip">
             <div class="jmodifierCard"
-              style="background: url(assets/Editions.png) -71px 0, url(assets/Enhancers.png) -71px 0px"
+              style="background: url(assets/Editions.webp) -71px 0, url(assets/Enhancers.webp) -71px 0px"
               onclick="jtoggleCardModifier('foil')" onmousemove='hoverCard(event)' onmouseout='noHoverCard(event)'>
             </div>
             <span class="tooltiptext"><span class="desc"><span class="descContent"><span style="color: #009dff">+50</span> 개의 칩</span></span><span class="modifierName"><span class="descContent">포일</span></span></span>
           </div>
           <div class="tooltip">
             <div class="jmodifierCard"
-              style="background: url(assets/Editions.png) -142px 0, url(assets/Enhancers.png) -71px 0px"
+              style="background: url(assets/Editions.webp) -142px 0, url(assets/Enhancers.webp) -71px 0px"
               onclick="jtoggleCardModifier('holographic')" onmousemove='hoverCard(event)'
               onmouseout='noHoverCard(event)'></div>
             <span class="tooltiptext"><span class="desc"><span class="descContent"><span style="color: #ff4d40">+10</span> 배수</span></span><span class="modifierName"><span class="descContent">홀로그래픽</span></span></span>
           </div>
           <div class="tooltip">
             <div class="jmodifierCard"
-              style="background: url(assets/Editions.png) -213px 0, url(assets/Enhancers.png) -71px 0px"
+              style="background: url(assets/Editions.webp) -213px 0, url(assets/Enhancers.webp) -71px 0px"
               onclick="jtoggleCardModifier('polychrome')" onmousemove='hoverCard(event)'
               onmouseout='noHoverCard(event)'></div>
             <span class="tooltiptext"><span class="desc"><span class="descContent"><span style="color: #fff; background-color: #ff4d40; border: solid #ff4d40; border-width: 0 2px 1px; border-radius: 3px;">X1.5</span> 배수</span></span><span class="modifierName"><span class="descContent">폴리크롬</span></span></span>
           </div>
           <div class="tooltip">
             <div class="jmodifierCard"
-              style="background: url(assets/Editions.png) 71px 0, url(assets/Enhancers.png) -71px 0px"
+              style="background: url(assets/Editions.webp) 71px 0, url(assets/Enhancers.webp) -71px 0px"
               onclick="jtoggleCardModifier('disabled')" onmousemove='hoverCard(event)' onmouseout='noHoverCard(event)'>
             </div>
             <span class="tooltiptext"><span class="desc"><span class="descContent">발동하지 않음</span></span><span class="modifierName"><span class="descContent">비활성화</span></span></span>
@@ -293,94 +293,94 @@
         <div id="handModifiers" style="text-align: center;width:100%;">
           <div class="tooltip">
             <div class="modifierCard"
-              style="background: url(assets/Editions.png) -71px 0, url(assets/Enhancers.png) -71px 0px"
+              style="background: url(assets/Editions.webp) -71px 0, url(assets/Enhancers.webp) -71px 0px"
               onclick="toggleCardModifier('foil')" onmousemove='hoverCard(event)' onmouseout='noHoverCard(event)'></div>
             <span class="tooltiptext"><span class="desc"><span class="descContent"><span style="color: #009dff">+50</span> 개의 칩</span></span><span class="modifierName"><span class="descContent">포일</span></span></span>
           </div>
           <div class="tooltip">
             <div class="modifierCard"
-              style="background: url(assets/Editions.png) -142px 0, url(assets/Enhancers.png) -71px 0px"
+              style="background: url(assets/Editions.webp) -142px 0, url(assets/Enhancers.webp) -71px 0px"
               onclick="toggleCardModifier('holographic')" onmousemove='hoverCard(event)'
               onmouseout='noHoverCard(event)'></div>
             <span class="tooltiptext"><span class="desc"><span class="descContent"><span style="color: #ff4d40">+10</span> 배수</span></span><span class="modifierName"><span class="descContent">홀로그래픽</span></span></span>
           </div>
           <div class="tooltip">
             <div class="modifierCard"
-              style="background: url(assets/Editions.png) -213px 0, url(assets/Enhancers.png) -71px 0px"
+              style="background: url(assets/Editions.webp) -213px 0, url(assets/Enhancers.webp) -71px 0px"
               onclick="toggleCardModifier('polychrome')" onmousemove='hoverCard(event)' onmouseout='noHoverCard(event)'>
             </div>
             <span class="tooltiptext"><span class="desc"><span class="descContent"><span style="color: #fff; background-color: #ff4d40; border: solid #ff4d40; border-width: 0 2px 1px; border-radius: 3px;">X1.5</span> 배수</span></span><span class="modifierName"><span class="descContent">폴리크롬</span></span></span>
           </div>
           <div class="tooltip">
             <div class="modifierCard"
-              style="background: url(assets/Enhancers.png) -71px -95px, url(assets/Jokers.png) 0px -855px"
+              style="background: url(assets/Enhancers.webp) -71px -95px, url(assets/Jokers.webp) 0px -855px"
               onclick="toggleCardModifier('increment')" onmousemove='hoverCard(event)' onmouseout='noHoverCard(event)'>
             </div>
             <span class="tooltiptext"><span class="desc"><span class="descContent"><span style="color: #009dff">+30</span> 개의 칩</span></span><span class="modifierName"><span class="descContent">보너스 카드</span></span></span>
           </div>
           <div class="tooltip">
             <div class="modifierCard"
-              style="background: url(assets/Enhancers.png) -142px -95px, url(assets/Jokers.png) 0px -855px"
+              style="background: url(assets/Enhancers.webp) -142px -95px, url(assets/Jokers.webp) 0px -855px"
               onclick="toggleCardModifier('mult')" onmousemove='hoverCard(event)' onmouseout='noHoverCard(event)'></div>
             <span class="tooltiptext"><span class="desc"><span class="descContent"><span style="color: #ff4d40">+4</span> 배수</span></span><span class="modifierName"><span class="descContent">배수 카드</span></span></span>
           </div>
           <div class="tooltip">
             <div class="modifierCard"
-              style="background: url(assets/Enhancers.png) -213px -95px, url(assets/Jokers.png) 0px -855px"
+              style="background: url(assets/Enhancers.webp) -213px -95px, url(assets/Jokers.webp) 0px -855px"
               onclick="toggleCardModifier('wild')" onmousemove='hoverCard(event)' onmouseout='noHoverCard(event)'></div>
             <span class="tooltiptext"><span class="desc"><span class="descContent">아무 수트에<br>사용할 수 있습니다</span></span><span class="modifierName"><span class="descContent">와일드 카드</span></span></span>
           </div>
           <div class="tooltip">
             <div class="modifierCard"
-              style="background: url(assets/Enhancers.png) -355px -95px, url(assets/Jokers.png) 0px -855px"
+              style="background: url(assets/Enhancers.webp) -355px -95px, url(assets/Jokers.webp) 0px -855px"
               onclick="toggleCardModifier('glass')" onmousemove='hoverCard(event)' onmouseout='noHoverCard(event)'>
             </div>
             <span class="tooltiptext"><span class="desc"><span class="descContent"><span style="color: #fff; background-color: #ff4d40; border: solid #ff4d40; border-width: 0 2px 1px; border-radius: 3px;">X2</span> 배수<br><span style="color: #35bd87">1 / 4</span> 의 확률로<br>카드를 파괴합니다</span></span><span class="modifierName"><span class="descContent">글래스 카드</span></span></span>
           </div>
           <div class="tooltip">
             <div class="modifierCard"
-              style="background: url(assets/Enhancers.png) -426px -95px, url(assets/Jokers.png) 0px -855px"
+              style="background: url(assets/Enhancers.webp) -426px -95px, url(assets/Jokers.webp) 0px -855px"
               onclick="toggleCardModifier('steel')" onmousemove='hoverCard(event)' onmouseout='noHoverCard(event)'>
             </div>
             <span class="tooltiptext"><span class="desc"><span class="descContent">핸드에<br>이 카드가 있는 동안<br><span style="color: #fff; background-color: #ff4d40; border: solid #ff4d40; border-width: 0 2px 1px; border-radius: 3px;">X1.5</span> 배수</span></span><span class="modifierName"><span class="descContent">스틸 카드</span></span></span>
           </div>
           <div class="tooltip">
             <div class="modifierCard"
-              style="background: url(assets/Enhancers.png) 142px 0, url(assets/Jokers.png) 0px -855px"
+              style="background: url(assets/Enhancers.webp) 142px 0, url(assets/Jokers.webp) 0px -855px"
               onclick="toggleCardModifier('stone')" onmousemove='hoverCard(event)' onmouseout='noHoverCard(event)'>
             </div>
             <span class="tooltiptext"><span class="desc"><span class="descContent"><span style="color: #009dff">+50</span> 개의 칩<br>랭크 또는 수트 없음</span></span><span class="modifierName"><span class="descContent">스톤 카드</span></span></span>
           </div>
           <div class="tooltip">
             <div class="modifierCard"
-              style="background: url(assets/Enhancers.png) 71px 0px, url(assets/Jokers.png) 0px -855px"
+              style="background: url(assets/Enhancers.webp) 71px 0px, url(assets/Jokers.webp) 0px -855px"
               onclick="toggleCardModifier('gold')" onmousemove='hoverCard(event)' onmouseout='noHoverCard(event)'></div>
             <span class="tooltiptext"><span class="desc"><span class="descContent">라운드가 끝날 때<br>핸드에 이 카드가 있으면<br><span style="color: #f5b143">$3</span></span></span><span class="modifierName"><span class="descContent">골드 카드</span></span></span>
           </div>
           <div class="tooltip">
             <div class="modifierCard"
-              style="background: url(assets/Enhancers.png) -284px -95px, url(assets/Jokers.png) 0px -855px"
+              style="background: url(assets/Enhancers.webp) -284px -95px, url(assets/Jokers.webp) 0px -855px"
               onclick="toggleCardModifier('chance')" onmousemove='hoverCard(event)' onmouseout='noHoverCard(event)'>
             </div>
             <span class="tooltiptext"><span class="desc"><span class="descContent"><span style="color: #35bd87">1 / 5</span> 의 확률로<br><span style="color: #ff4d40">+20</span> 배수<br><span style="color: #35bd87">1 / 15</span> 의 확률로<br><span style="color: #f5b143">$20 획득</span></span></span><span class="modifierName"><span class="descContent">럭키 카드</span></span></span>
           </div>
           <div class="tooltip">
             <div class="modifierCard"
-              style="background: url(assets/Enhancers.png) 142px 95px, url(assets/Enhancers.png) -71px 0px"
+              style="background: url(assets/Enhancers.webp) 142px 95px, url(assets/Enhancers.webp) -71px 0px"
               onclick="toggleCardModifier('double')" onmousemove='hoverCard(event)' onmouseout='noHoverCard(event)'>
             </div>
             <span class="tooltiptext"><span class="desc"><span class="descContent">이 카드를 <span style="color: #ff8f00">1</span>번<br>다시 트리거합니다</span></span><span class="modifierName"><span class="descContent">레드 봉인</span></span></span>
           </div>
           <div class="tooltip">
             <div class="modifierCard"
-              style="background: url(assets/Enhancers.png) -142px 0px, url(assets/Enhancers.png) -71px 0px"
+              style="background: url(assets/Enhancers.webp) -142px 0px, url(assets/Enhancers.webp) -71px 0px"
               onclick="toggleCardModifier('goldSeal')" onmousemove='hoverCard(event)' onmouseout='noHoverCard(event)'>
             </div>
             <span class="tooltiptext"><span class="desc"><span class="descContent">이 카드를 플레이해<br>점수를 내면<br><span style="color: #f5b143">$3</span>를 획득합니다</span></span><span class="modifierName"><span class="descContent">골드 봉인</span></span></span>
           </div>
           <div class="tooltip">
             <div class="modifierCard"
-              style="background: url(assets/Editions.png) 71px 0, url(assets/Enhancers.png) -71px 0px"
+              style="background: url(assets/Editions.webp) 71px 0, url(assets/Enhancers.webp) -71px 0px"
               onclick="toggleCardModifier('disabled')" onmousemove='hoverCard(event)' onmouseout='noHoverCard(event)'>
             </div>
             <span class="tooltiptext"><span class="desc"><span class="descContent">발동하지 않음</span></span><span class="modifierName"><span class="descContent">비활성화</span></span></span>
@@ -429,28 +429,28 @@
         <div id="modifyJokerModifiers" style="text-align: center;">
           <div class="tooltip">
             <div class="jmodifierCard"
-              style="background: url(assets/Editions.png) -71px 0, url(assets/Enhancers.png) -71px 0px"
+              style="background: url(assets/Editions.webp) -71px 0, url(assets/Enhancers.webp) -71px 0px"
               onclick="mjtoggleCardModifier('foil')" onmousemove='hoverCard(event)' onmouseout='noHoverCard(event)'>
             </div>
             <span class="tooltiptext"><span class="desc"><span class="descContent"><span style="color: #009dff">+50</span> 개의 칩</span></span><span class="modifierName"><span class="descContent">포일</span></span></span>
           </div>
           <div class="tooltip">
             <div class="jmodifierCard"
-              style="background: url(assets/Editions.png) -142px 0, url(assets/Enhancers.png) -71px 0px"
+              style="background: url(assets/Editions.webp) -142px 0, url(assets/Enhancers.webp) -71px 0px"
               onclick="mjtoggleCardModifier('holographic')" onmousemove='hoverCard(event)'
               onmouseout='noHoverCard(event)'></div>
             <span class="tooltiptext"><span class="desc"><span class="descContent"><span style="color: #ff4d40">+10</span> 배수</span></span><span class="modifierName"><span class="descContent">홀로그래픽</span></span></span>
           </div>
           <div class="tooltip">
             <div class="jmodifierCard"
-              style="background: url(assets/Editions.png) -213px 0, url(assets/Enhancers.png) -71px 0px"
+              style="background: url(assets/Editions.webp) -213px 0, url(assets/Enhancers.webp) -71px 0px"
               onclick="mjtoggleCardModifier('polychrome')" onmousemove='hoverCard(event)'
               onmouseout='noHoverCard(event)'></div>
             <span class="tooltiptext"><span class="desc"><span class="descContent"><span style="color: #fff; background-color: #ff4d40; border: solid #ff4d40; border-width: 0 2px 1px; border-radius: 3px;">X1.5</span> 배수</span></span><span class="modifierName"><span class="descContent">폴리크롬</span></span></span>
           </div>
           <div class="tooltip">
             <div class="jmodifierCard"
-              style="background: url(assets/Editions.png) 71px 0, url(assets/Enhancers.png) -71px 0px"
+              style="background: url(assets/Editions.webp) 71px 0, url(assets/Enhancers.webp) -71px 0px"
               onclick="mjtoggleCardModifier('disabled')" onmousemove='hoverCard(event)' onmouseout='noHoverCard(event)'>
             </div>
             <span class="tooltiptext"><span class="desc"><span class="descContent">발동하지 않음</span></span><span class="modifierName"><span class="descContent">비활성화</span></span></span>
@@ -559,8 +559,8 @@
 <!-- I18N_SEO_BLOCK_END -->
 
   <div id="footer">
-    <a href='https://www.playbalatro.com/' alt='Balatro Website'><img src='assets/Balatro logo-new.png'
-        alt='Balatro Game Logo' width='2000' height='800' style='height: 3em; width: auto;'></a><br>
+    <a href='https://www.playbalatro.com/' alt='Balatro Website'><img src='assets/balatro-logo.webp'
+        alt='Balatro Game Logo' width='360' height='144' loading='lazy' style='height: 3em; width: auto;'></a><br>
     <!-- <a href='https://www.github.com/EFHIII/balatro-calculator'>view code on GitHub</a> -->
     <div id="footerLinks">
       <a href="/contact/" lang="en">문의</a>
@@ -573,13 +573,13 @@
     <p class="siteTrustNotice" lang="en">BalatroCalc은 비공식 팬 도구이며 LocalThunk 또는 Playstack과 제휴하거나 승인을 받지 않았습니다. Balatro와 관련 게임 자산의 권리는 각 권리자에게 있습니다.</p>
   </div>
   <a class="kofiSupportBtn" href="https://ko-fi.com/imlzx" target="_blank" rel="noopener">후원하기</a>
-  <script type="text/javascript" src="assets/i18n/ui-ko.js"></script>
-  <script type="text/javascript" src="hoverCard.js"></script>
-  <script type="text/javascript" src="cards.js"></script>
-  <script type="text/javascript" src="breakdown.js"></script>
-  <script type="text/javascript" src="manageWorkers.js"></script>
-  <script type="text/javascript" src="main.js"></script>
-  <script type="text/javascript" src="hand-url.js"></script>
+  <script type="text/javascript" src="assets/i18n/ui-ko.js?v=0bd54163"></script>
+  <script type="text/javascript" src="hoverCard.js?v=64821e6f"></script>
+  <script type="text/javascript" src="cards.js?v=734f6599"></script>
+  <script type="text/javascript" src="breakdown.js?v=233a20fd"></script>
+  <script type="text/javascript" src="manageWorkers.js?v=3861d017"></script>
+  <script type="text/javascript" src="main.js?v=c7c1f7ea"></script>
+  <script type="text/javascript" src="hand-url.js?v=3e1769db"></script>
 
   <!-- Balatro Background Shader -->
   <script id="vertex-shader" type="x-shader/x-vertex">
@@ -649,9 +649,9 @@
       }
     </script>
 
-  <script type="text/javascript" src="balatro-background.js"></script>
+  <script type="text/javascript" src="balatro-background.js?v=4e5a6e1d"></script>
 
-  <script type="text/javascript" src="languageHandler.js"></script>
+  <script type="text/javascript" src="languageHandler.js?v=96c6b4b3"></script>
   <script>
     (function () {
       const howBtn = document.getElementById('seoTabHow');

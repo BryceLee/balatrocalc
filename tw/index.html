@@ -9,7 +9,7 @@
   <meta name="google-adsense-account" content="ca-pub-1275876891096923">
   <title>Balatro 計分器 - 手牌得分計算與 Joker 最佳化</title>
     <base href="../">
-  <link rel="stylesheet" href="style.css?v=20270101-font">
+  <link rel="stylesheet" href="style.css?v=946e3f0e">
   <meta name="description" content="免費線上 Balatro 計分器：選好撲克牌、小丑牌與牌型等級，立即算出任意手牌的得分，並逐步查看籌碼、倍率與小丑牌的觸發順序。支援增強、版本、封蠟，可自動最佳化小丑牌排列與出牌組合，也能模擬燧石、等離子牌組與天文台等特殊效果，幫你在出牌前確認這一手能不能過關。打開瀏覽器即可使用，無需下載安裝，手機和電腦都能用。">
   <meta name="keywords"
     content="Balatro calculator,joker,wiki, chips, score, seeds, tool, card, mods, balatulator, balatrolator,balatro 攻略">
@@ -37,7 +37,7 @@
 <!-- I18N_HREFLANG_END -->
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1.0" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="icon" type="image/png" href="assets/favicon-96.png">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -247,28 +247,28 @@
         <div id="jokerModifiers" style="text-align: center;">
           <div class="tooltip">
             <div class="jmodifierCard"
-              style="background: url(assets/Editions.png) -71px 0, url(assets/Enhancers.png) -71px 0px"
+              style="background: url(assets/Editions.webp) -71px 0, url(assets/Enhancers.webp) -71px 0px"
               onclick="jtoggleCardModifier('foil')" onmousemove='hoverCard(event)' onmouseout='noHoverCard(event)'>
             </div>
             <span class="tooltiptext"><span class="desc"><span class="descContent"><span style="color: #009dff">+50</span>籌碼</span></span><span class="modifierName"><span class="descContent">銀箔</span></span></span>
           </div>
           <div class="tooltip">
             <div class="jmodifierCard"
-              style="background: url(assets/Editions.png) -142px 0, url(assets/Enhancers.png) -71px 0px"
+              style="background: url(assets/Editions.webp) -142px 0, url(assets/Enhancers.webp) -71px 0px"
               onclick="jtoggleCardModifier('holographic')" onmousemove='hoverCard(event)'
               onmouseout='noHoverCard(event)'></div>
             <span class="tooltiptext"><span class="desc"><span class="descContent"><span style="color: #ff4d40">+10</span>倍數</span></span><span class="modifierName"><span class="descContent">全像攝影</span></span></span>
           </div>
           <div class="tooltip">
             <div class="jmodifierCard"
-              style="background: url(assets/Editions.png) -213px 0, url(assets/Enhancers.png) -71px 0px"
+              style="background: url(assets/Editions.webp) -213px 0, url(assets/Enhancers.webp) -71px 0px"
               onclick="jtoggleCardModifier('polychrome')" onmousemove='hoverCard(event)'
               onmouseout='noHoverCard(event)'></div>
             <span class="tooltiptext"><span class="desc"><span class="descContent"><span style="color: #fff; background-color: #ff4d40; border: solid #ff4d40; border-width: 0 2px 1px; border-radius: 3px;">X1.5</span>倍數</span></span><span class="modifierName"><span class="descContent">彩色</span></span></span>
           </div>
           <div class="tooltip">
             <div class="jmodifierCard"
-              style="background: url(assets/Editions.png) 71px 0, url(assets/Enhancers.png) -71px 0px"
+              style="background: url(assets/Editions.webp) 71px 0, url(assets/Enhancers.webp) -71px 0px"
               onclick="jtoggleCardModifier('disabled')" onmousemove='hoverCard(event)' onmouseout='noHoverCard(event)'>
             </div>
             <span class="tooltiptext"><span class="desc"><span class="descContent">不會觸發</span></span><span class="modifierName"><span class="descContent">已失效</span></span></span>
@@ -293,94 +293,94 @@
         <div id="handModifiers" style="text-align: center;width:100%;">
           <div class="tooltip">
             <div class="modifierCard"
-              style="background: url(assets/Editions.png) -71px 0, url(assets/Enhancers.png) -71px 0px"
+              style="background: url(assets/Editions.webp) -71px 0, url(assets/Enhancers.webp) -71px 0px"
               onclick="toggleCardModifier('foil')" onmousemove='hoverCard(event)' onmouseout='noHoverCard(event)'></div>
             <span class="tooltiptext"><span class="desc"><span class="descContent"><span style="color: #009dff">+50</span>籌碼</span></span><span class="modifierName"><span class="descContent">銀箔</span></span></span>
           </div>
           <div class="tooltip">
             <div class="modifierCard"
-              style="background: url(assets/Editions.png) -142px 0, url(assets/Enhancers.png) -71px 0px"
+              style="background: url(assets/Editions.webp) -142px 0, url(assets/Enhancers.webp) -71px 0px"
               onclick="toggleCardModifier('holographic')" onmousemove='hoverCard(event)'
               onmouseout='noHoverCard(event)'></div>
             <span class="tooltiptext"><span class="desc"><span class="descContent"><span style="color: #ff4d40">+10</span>倍數</span></span><span class="modifierName"><span class="descContent">全像攝影</span></span></span>
           </div>
           <div class="tooltip">
             <div class="modifierCard"
-              style="background: url(assets/Editions.png) -213px 0, url(assets/Enhancers.png) -71px 0px"
+              style="background: url(assets/Editions.webp) -213px 0, url(assets/Enhancers.webp) -71px 0px"
               onclick="toggleCardModifier('polychrome')" onmousemove='hoverCard(event)' onmouseout='noHoverCard(event)'>
             </div>
             <span class="tooltiptext"><span class="desc"><span class="descContent"><span style="color: #fff; background-color: #ff4d40; border: solid #ff4d40; border-width: 0 2px 1px; border-radius: 3px;">X1.5</span>倍數</span></span><span class="modifierName"><span class="descContent">彩色</span></span></span>
           </div>
           <div class="tooltip">
             <div class="modifierCard"
-              style="background: url(assets/Enhancers.png) -71px -95px, url(assets/Jokers.png) 0px -855px"
+              style="background: url(assets/Enhancers.webp) -71px -95px, url(assets/Jokers.webp) 0px -855px"
               onclick="toggleCardModifier('increment')" onmousemove='hoverCard(event)' onmouseout='noHoverCard(event)'>
             </div>
             <span class="tooltiptext"><span class="desc"><span class="descContent"><span style="color: #009dff">+30</span>籌碼</span></span><span class="modifierName"><span class="descContent">獎勵牌</span></span></span>
           </div>
           <div class="tooltip">
             <div class="modifierCard"
-              style="background: url(assets/Enhancers.png) -142px -95px, url(assets/Jokers.png) 0px -855px"
+              style="background: url(assets/Enhancers.webp) -142px -95px, url(assets/Jokers.webp) 0px -855px"
               onclick="toggleCardModifier('mult')" onmousemove='hoverCard(event)' onmouseout='noHoverCard(event)'></div>
             <span class="tooltiptext"><span class="desc"><span class="descContent"><span style="color: #ff4d40">+4</span>倍數</span></span><span class="modifierName"><span class="descContent">倍數牌</span></span></span>
           </div>
           <div class="tooltip">
             <div class="modifierCard"
-              style="background: url(assets/Enhancers.png) -213px -95px, url(assets/Jokers.png) 0px -855px"
+              style="background: url(assets/Enhancers.webp) -213px -95px, url(assets/Jokers.webp) 0px -855px"
               onclick="toggleCardModifier('wild')" onmousemove='hoverCard(event)' onmouseout='noHoverCard(event)'></div>
             <span class="tooltiptext"><span class="desc"><span class="descContent">可以用在<br>任何花色</span></span><span class="modifierName"><span class="descContent">萬能牌</span></span></span>
           </div>
           <div class="tooltip">
             <div class="modifierCard"
-              style="background: url(assets/Enhancers.png) -355px -95px, url(assets/Jokers.png) 0px -855px"
+              style="background: url(assets/Enhancers.webp) -355px -95px, url(assets/Jokers.webp) 0px -855px"
               onclick="toggleCardModifier('glass')" onmousemove='hoverCard(event)' onmouseout='noHoverCard(event)'>
             </div>
             <span class="tooltiptext"><span class="desc"><span class="descContent"><span style="color: #fff; background-color: #ff4d40; border: solid #ff4d40; border-width: 0 2px 1px; border-radius: 3px;">X2</span>倍數，<br>擁有<span style="color: #35bd87">1/4</span>的機率<br>摧毀牌卡</span></span><span class="modifierName"><span class="descContent">玻璃牌</span></span></span>
           </div>
           <div class="tooltip">
             <div class="modifierCard"
-              style="background: url(assets/Enhancers.png) -426px -95px, url(assets/Jokers.png) 0px -855px"
+              style="background: url(assets/Enhancers.webp) -426px -95px, url(assets/Jokers.webp) 0px -855px"
               onclick="toggleCardModifier('steel')" onmousemove='hoverCard(event)' onmouseout='noHoverCard(event)'>
             </div>
             <span class="tooltiptext"><span class="desc"><span class="descContent">當這張牌卡<br>在手上時<br><span style="color: #fff; background-color: #ff4d40; border: solid #ff4d40; border-width: 0 2px 1px; border-radius: 3px;">X1.5</span>倍數</span></span><span class="modifierName"><span class="descContent">鋼鐵牌</span></span></span>
           </div>
           <div class="tooltip">
             <div class="modifierCard"
-              style="background: url(assets/Enhancers.png) 142px 0, url(assets/Jokers.png) 0px -855px"
+              style="background: url(assets/Enhancers.webp) 142px 0, url(assets/Jokers.webp) 0px -855px"
               onclick="toggleCardModifier('stone')" onmousemove='hoverCard(event)' onmouseout='noHoverCard(event)'>
             </div>
             <span class="tooltiptext"><span class="desc"><span class="descContent"><span style="color: #009dff">+50</span>籌碼<br>無點數或花色</span></span><span class="modifierName"><span class="descContent">石頭牌</span></span></span>
           </div>
           <div class="tooltip">
             <div class="modifierCard"
-              style="background: url(assets/Enhancers.png) 71px 0px, url(assets/Jokers.png) 0px -855px"
+              style="background: url(assets/Enhancers.webp) 71px 0px, url(assets/Jokers.webp) 0px -855px"
               onclick="toggleCardModifier('gold')" onmousemove='hoverCard(event)' onmouseout='noHoverCard(event)'></div>
             <span class="tooltiptext"><span class="desc"><span class="descContent">在這回合結束時<br>如果這張牌卡還在手上，<br>金錢<span style="color: #f5b143">$3</span></span></span><span class="modifierName"><span class="descContent">黃金牌</span></span></span>
           </div>
           <div class="tooltip">
             <div class="modifierCard"
-              style="background: url(assets/Enhancers.png) -284px -95px, url(assets/Jokers.png) 0px -855px"
+              style="background: url(assets/Enhancers.webp) -284px -95px, url(assets/Jokers.webp) 0px -855px"
               onclick="toggleCardModifier('chance')" onmousemove='hoverCard(event)' onmouseout='noHoverCard(event)'>
             </div>
             <span class="tooltiptext"><span class="desc"><span class="descContent"><span style="color: #35bd87">1/5</span>的機率<br><span style="color: #ff4d40">+20</span>倍數<br><span style="color: #35bd87">1/15</span>的機率<br>獲得<span style="color: #f5b143">$20</span></span></span><span class="modifierName"><span class="descContent">幸運牌</span></span></span>
           </div>
           <div class="tooltip">
             <div class="modifierCard"
-              style="background: url(assets/Enhancers.png) 142px 95px, url(assets/Enhancers.png) -71px 0px"
+              style="background: url(assets/Enhancers.webp) 142px 95px, url(assets/Enhancers.webp) -71px 0px"
               onclick="toggleCardModifier('double')" onmousemove='hoverCard(event)' onmouseout='noHoverCard(event)'>
             </div>
             <span class="tooltiptext"><span class="desc"><span class="descContent">重新觸發<br><span style="color: #ff8f00">1</span>次這張牌</span></span><span class="modifierName"><span class="descContent">紅色封蠟章</span></span></span>
           </div>
           <div class="tooltip">
             <div class="modifierCard"
-              style="background: url(assets/Enhancers.png) -142px 0px, url(assets/Enhancers.png) -71px 0px"
+              style="background: url(assets/Enhancers.webp) -142px 0px, url(assets/Enhancers.webp) -71px 0px"
               onclick="toggleCardModifier('goldSeal')" onmousemove='hoverCard(event)' onmouseout='noHoverCard(event)'>
             </div>
             <span class="tooltiptext"><span class="desc"><span class="descContent">打出這張牌<br>且此牌計分，<br>獲得<span style="color: #f5b143">$3</span></span></span><span class="modifierName"><span class="descContent">金色封蠟章</span></span></span>
           </div>
           <div class="tooltip">
             <div class="modifierCard"
-              style="background: url(assets/Editions.png) 71px 0, url(assets/Enhancers.png) -71px 0px"
+              style="background: url(assets/Editions.webp) 71px 0, url(assets/Enhancers.webp) -71px 0px"
               onclick="toggleCardModifier('disabled')" onmousemove='hoverCard(event)' onmouseout='noHoverCard(event)'>
             </div>
             <span class="tooltiptext"><span class="desc"><span class="descContent">不會觸發</span></span><span class="modifierName"><span class="descContent">已失效</span></span></span>
@@ -429,28 +429,28 @@
         <div id="modifyJokerModifiers" style="text-align: center;">
           <div class="tooltip">
             <div class="jmodifierCard"
-              style="background: url(assets/Editions.png) -71px 0, url(assets/Enhancers.png) -71px 0px"
+              style="background: url(assets/Editions.webp) -71px 0, url(assets/Enhancers.webp) -71px 0px"
               onclick="mjtoggleCardModifier('foil')" onmousemove='hoverCard(event)' onmouseout='noHoverCard(event)'>
             </div>
             <span class="tooltiptext"><span class="desc"><span class="descContent"><span style="color: #009dff">+50</span>籌碼</span></span><span class="modifierName"><span class="descContent">銀箔</span></span></span>
           </div>
           <div class="tooltip">
             <div class="jmodifierCard"
-              style="background: url(assets/Editions.png) -142px 0, url(assets/Enhancers.png) -71px 0px"
+              style="background: url(assets/Editions.webp) -142px 0, url(assets/Enhancers.webp) -71px 0px"
               onclick="mjtoggleCardModifier('holographic')" onmousemove='hoverCard(event)'
               onmouseout='noHoverCard(event)'></div>
             <span class="tooltiptext"><span class="desc"><span class="descContent"><span style="color: #ff4d40">+10</span>倍數</span></span><span class="modifierName"><span class="descContent">全像攝影</span></span></span>
           </div>
           <div class="tooltip">
             <div class="jmodifierCard"
-              style="background: url(assets/Editions.png) -213px 0, url(assets/Enhancers.png) -71px 0px"
+              style="background: url(assets/Editions.webp) -213px 0, url(assets/Enhancers.webp) -71px 0px"
               onclick="mjtoggleCardModifier('polychrome')" onmousemove='hoverCard(event)'
               onmouseout='noHoverCard(event)'></div>
             <span class="tooltiptext"><span class="desc"><span class="descContent"><span style="color: #fff; background-color: #ff4d40; border: solid #ff4d40; border-width: 0 2px 1px; border-radius: 3px;">X1.5</span>倍數</span></span><span class="modifierName"><span class="descContent">彩色</span></span></span>
           </div>
           <div class="tooltip">
             <div class="jmodifierCard"
-              style="background: url(assets/Editions.png) 71px 0, url(assets/Enhancers.png) -71px 0px"
+              style="background: url(assets/Editions.webp) 71px 0, url(assets/Enhancers.webp) -71px 0px"
               onclick="mjtoggleCardModifier('disabled')" onmousemove='hoverCard(event)' onmouseout='noHoverCard(event)'>
             </div>
             <span class="tooltiptext"><span class="desc"><span class="descContent">不會觸發</span></span><span class="modifierName"><span class="descContent">已失效</span></span></span>
@@ -552,8 +552,8 @@
 <!-- I18N_SEO_BLOCK_END -->
 
   <div id="footer">
-    <a href='https://www.playbalatro.com/' alt='Balatro Website'><img src='assets/Balatro logo-new.png'
-        alt='Balatro Game Logo' width='2000' height='800' style='height: 3em; width: auto;'></a><br>
+    <a href='https://www.playbalatro.com/' alt='Balatro Website'><img src='assets/balatro-logo.webp'
+        alt='Balatro Game Logo' width='360' height='144' loading='lazy' style='height: 3em; width: auto;'></a><br>
     <!-- <a href='https://www.github.com/EFHIII/balatro-calculator'>view code on GitHub</a> -->
     <div id="footerLinks">
       <a href="/contact/" lang="en">聯絡我們</a>
@@ -566,13 +566,13 @@
     <p class="siteTrustNotice" lang="en">BalatroCalc 是非官方的粉絲工具，與 LocalThunk 或 Playstack 沒有關聯，也未獲其認可。Balatro 及相關遊戲素材歸各自權利人所有。</p>
   </div>
   <a class="kofiSupportBtn" href="https://ko-fi.com/imlzx" target="_blank" rel="noopener">支持我</a>
-  <script type="text/javascript" src="assets/i18n/ui-tw.js"></script>
-  <script type="text/javascript" src="hoverCard.js"></script>
-  <script type="text/javascript" src="cards.js"></script>
-  <script type="text/javascript" src="breakdown.js"></script>
-  <script type="text/javascript" src="manageWorkers.js"></script>
-  <script type="text/javascript" src="main.js"></script>
-  <script type="text/javascript" src="hand-url.js"></script>
+  <script type="text/javascript" src="assets/i18n/ui-tw.js?v=789840ea"></script>
+  <script type="text/javascript" src="hoverCard.js?v=64821e6f"></script>
+  <script type="text/javascript" src="cards.js?v=734f6599"></script>
+  <script type="text/javascript" src="breakdown.js?v=233a20fd"></script>
+  <script type="text/javascript" src="manageWorkers.js?v=3861d017"></script>
+  <script type="text/javascript" src="main.js?v=c7c1f7ea"></script>
+  <script type="text/javascript" src="hand-url.js?v=3e1769db"></script>
 
   <!-- Balatro Background Shader -->
   <script id="vertex-shader" type="x-shader/x-vertex">
@@ -642,9 +642,9 @@
       }
     </script>
 
-  <script type="text/javascript" src="balatro-background.js"></script>
+  <script type="text/javascript" src="balatro-background.js?v=4e5a6e1d"></script>
 
-  <script type="text/javascript" src="languageHandler.js"></script>
+  <script type="text/javascript" src="languageHandler.js?v=96c6b4b3"></script>
   <script>
     (function () {
       const howBtn = document.getElementById('seoTabHow');

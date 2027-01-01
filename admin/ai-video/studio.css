@@ -425,7 +425,7 @@ textarea {
 .joker-sprite {
   width: 71px;
   height: 95px;
-  background-image: url(/assets/Jokers.png);
+  background-image: url(/assets/Jokers.webp);
   background-size: 710px 1520px;
   image-rendering: pixelated;
   transform: scale(1.4);

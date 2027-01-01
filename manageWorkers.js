@@ -425,7 +425,7 @@ function workerMessage(msg) {
       if (globalThis.bcScorePending && bestHand.length) {
         globalThis.bcScorePending = false;
         globalThis.bcPvuv?.('calc_score_ready');
-        import('/feedback/satisfaction.mjs?v=20261230').then(m => m.recordSatisfactionUse('calculator')).catch(() => {});
+        import('/feedback/satisfaction.mjs?v=9a52a8f5').then(m => m.recordSatisfactionUse('calculator')).catch(() => {});
       }
       breakdownHand.jokers = tmpBestJokers;
       breakdownHand.cards = tmpBestCards;

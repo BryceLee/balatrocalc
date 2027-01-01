@@ -1,5 +1,5 @@
 // Tests random seeds until told to stop. Messages out: { checked, hit? }.
-importScripts('seed-search.js?v=20261225');
+importScripts('seed-search.js?v=16162668');
 
 self.onmessage = ({ data: options }) => {
   const { check, randomSeed } = self.SeedSearch;

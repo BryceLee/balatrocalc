@@ -51,9 +51,21 @@ window.bcPvuv = function (name, props) {
 };
 </script><script defer src="https://www.pvuv.ai/f.js" data-site="3XoK5rYY" data-api="https://in.pvuv.ai" data-ns="lqeijwbt"></script>`;
 
+// The URL changes whenever these files do: tools/version-assets.mjs stamps ?v= with a content
+// hash, and a changed .webp gets a new file name. Everything else keeps the default.
+function withLongCache(request, response) {
+  const { pathname, searchParams } = new URL(request.url);
+  const versioned = /\.(?:js|mjs|css)$/.test(pathname) && searchParams.has('v');
+  if (response.status !== 200 || !(versioned || /^\/assets\/.+\.webp$/.test(pathname))) return response;
+  if ((response.headers.get('content-type') || '').includes('text/html')) return response;
+  const headers = new Headers(response.headers);
+  headers.set('Cache-Control', 'public, max-age=2592000');
+  return new Response(response.body, { status: 200, statusText: response.statusText, headers });
+}
+
 // Keep preview and local traffic out of the production PVUV report.
 async function withBehaviorTracker(request, env, next) {
-  const response = await next();
+  const response = withLongCache(request, await next());
   if (typeof HTMLRewriter === 'undefined') return response;
   if (request.method !== 'GET' || response.status !== 200) return response;
   const type = response.headers.get('content-type') || '';

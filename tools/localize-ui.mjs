@@ -93,8 +93,8 @@ for (const lang of UI_LANGS) {
   const page = fs.readFileSync(pagePath, 'utf8');
   const left = [];
   let next = localize(page, dictionary, renamedStrings(runtimePath, dictionary.strings), left);
-  if (!next.includes(runtimeTag)) {
-    next = next.replace(/( *)<script type="text\/javascript" src="hoverCard\.js"><\/script>/, (tag, indent) => `${indent}${runtimeTag}\n${tag}`);
+  if (!next.includes(`src="assets/i18n/ui-${lang}.js`)) {
+    next = next.replace(/( *)<script type="text\/javascript" src="hoverCard\.js(?:\?v=\w+)?"><\/script>/, (tag, indent) => `${indent}${runtimeTag}\n${tag}`);
   }
 
   const outputs = [

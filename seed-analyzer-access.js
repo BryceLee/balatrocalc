@@ -164,7 +164,7 @@
       if (!pendingAnalysis) return;
       window.bcPvuv?.('seed_result_ready', pendingAnalysis);
       pendingAnalysis = null;
-      import('/feedback/satisfaction.mjs?v=20261230').then(m => m.recordSatisfactionUse('seed_analyzer')).catch(() => {});
+      import('/feedback/satisfaction.mjs?v=9a52a8f5').then(m => m.recordSatisfactionUse('seed_analyzer')).catch(() => {});
     });
     consumeSeedPageRedirect();
     setupPaywallActions();

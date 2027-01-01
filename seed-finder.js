@@ -190,7 +190,7 @@
     const count = Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2) - 1));
     let running = count;
     for (let i = 0; i < count; i += 1) {
-      const worker = new Worker('/seed-search-worker.js?v=20261225');
+      const worker = new Worker('/seed-search-worker.js?v=556e3e04');
       workers.push(worker);
       worker.onmessage = ({ data }) => {
         if (!workers.includes(worker)) return;

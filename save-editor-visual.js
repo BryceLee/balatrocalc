@@ -470,14 +470,14 @@
     const at = ([x, y]) => `${-71 * x}px ${-95 * y}px`;
     const overlay = { foil: 71, holo: 142, polychrome: 213 }[edition];
     const layers = [];
-    if (overlay) layers.push(`url(assets/Editions.png) -${overlay}px 0`);
-    if (def.soul) layers.push(`url(assets/Jokers.png) ${at(def.soul)}`);
-    layers.push(`url(assets/Jokers.png) ${at(def.pos)}`);
+    if (overlay) layers.push(`url(assets/Editions.webp) -${overlay}px 0`);
+    if (def.soul) layers.push(`url(assets/Jokers.webp) ${at(def.soul)}`);
+    layers.push(`url(assets/Jokers.webp) ${at(def.pos)}`);
     node.style.background = layers.join(', ');
     // Clip the edition overlay to the card art.
     if (overlay) {
-      node.style.webkitMask = `url(assets/Jokers.png) ${at(def.pos)}`;
-      node.style.mask = `url(assets/Jokers.png) ${at(def.pos)}`;
+      node.style.webkitMask = `url(assets/Jokers.webp) ${at(def.pos)}`;
+      node.style.mask = `url(assets/Jokers.webp) ${at(def.pos)}`;
     }
     return node;
   }
@@ -492,14 +492,14 @@
     const at = ([x, y]) => `${-71 * x}px ${-95 * y}px`;
     const layers = [];
     const overlay = { foil: 71, holo: 142, polychrome: 213 }[edition];
-    if (overlay) layers.push(`url(assets/Editions.png) -${overlay}px 0`);
-    if (SEALS[card.seal]) layers.push(`url(assets/Enhancers.png) ${at(SEALS[card.seal])}`);
+    if (overlay) layers.push(`url(assets/Editions.webp) -${overlay}px 0`);
+    if (SEALS[card.seal]) layers.push(`url(assets/Enhancers.webp) ${at(SEALS[card.seal])}`);
     if (SUITS[suit] && RANKS[rank] && centerOf(card) !== 'm_stone') {
-      layers.push(`url(assets/8BitDeck.png) ${at([RANKS[rank].id - 2, SUITS[suit].row])}`);
+      layers.push(`url(assets/8BitDeck.webp) ${at([RANKS[rank].id - 2, SUITS[suit].row])}`);
     }
-    layers.push(`url(assets/Enhancers.png) ${at(enhancement.pos)}`);
+    layers.push(`url(assets/Enhancers.webp) ${at(enhancement.pos)}`);
     node.style.background = layers.join(', ');
-    const shape = `url(assets/Enhancers.png) ${at(enhancement.pos)}`;
+    const shape = `url(assets/Enhancers.webp) ${at(enhancement.pos)}`;
     node.style.webkitMask = shape;
     node.style.mask = shape;
     return node;

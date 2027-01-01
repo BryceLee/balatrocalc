@@ -86,8 +86,8 @@ async function openSurvey(tool) {
     <div class="bc-survey-verification"></div><p role="status" class="bc-survey-status"></p>
     <div class="bc-survey-actions"><button type="button" data-dismiss>${copy[9]}</button><button type="submit" disabled>${copy[8]}</button></div></form>`;
     const style = document.createElement('link');
-    style.rel = 'stylesheet'; style.href = '/feedback/satisfaction.css?v=20261230';
-    if (!document.querySelector('link[href="/feedback/satisfaction.css?v=20261230"]')) {
+    style.rel = 'stylesheet'; style.href = '/feedback/satisfaction.css?v=257bedb0';
+    if (!document.querySelector('link[href="/feedback/satisfaction.css?v=257bedb0"]')) {
       const loaded = new Promise(resolve => { style.onload = style.onerror = resolve; setTimeout(resolve, 1500); });
       document.head.append(style);
       await loaded;

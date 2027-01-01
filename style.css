@@ -1790,8 +1790,8 @@ html {
   image-rendering: pixelated;
   cursor: pointer;
   z-index: 1;
-  mask-image: url(assets/Jokers.png);
-  -webkit-mask-image: url(assets/Jokers.png);
+  mask-image: url(assets/Jokers.webp);
+  -webkit-mask-image: url(assets/Jokers.webp);
 }
 
 .modifierCard:hover, .jmodifierCard:hover, .jokerCard:hover, .playingCard:hover, .playfieldCard:hover {
@@ -1809,7 +1809,7 @@ html {
   background: inherit;
   position: absolute;
 
-  mask-image: url(assets/Jokers.png);
+  mask-image: url(assets/Jokers.webp);
   mask-position: inherit;
   mask-mode: alpha;
 }
@@ -1867,7 +1867,7 @@ html {
   display: inline-block;
   width: 30px;
   height: 30px;
-  background: url(assets/chips.png) 0 0;
+  background: url(assets/chips.webp) 0 0;
   image-rendering: pixelated;
 }
 

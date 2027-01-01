@@ -143,7 +143,7 @@ assert.deepEqual(
 assert.match(homeHtml, /href="\/" class="nav-link nav-link--active">calculator<\/a>/);
 assert.match(html, /href="\/balatro-hand-levels" class="nav-link nav-link--active">hand levels<\/a>/);
 assert.match(html, /<select id="langSelect"[^>]*aria-label="Language">/);
-assert.match(html, /<script src="languageHandler\.js"><\/script>/);
+assert.match(html, /<script src="languageHandler\.js(?:\?v=\w+)?"><\/script>/);
 
 new vm.Script(script, { filename: 'hand-levels.js' });
 

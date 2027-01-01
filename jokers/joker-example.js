@@ -120,7 +120,7 @@ var JokerExample = (function () {
   function jokerHtml(joker, index, count) {
     const [row, column] = joker.id;
     const soul = SOUL_ART[`${row},${column}`];
-    const art = `${soul === undefined ? '' : `url(/assets/Jokers.png) -${71 * soul}px -855px, `}url(/assets/Jokers.png) -${71 * column}px -${95 * row}px`;
+    const art = `${soul === undefined ? '' : `url(/assets/Jokers.webp) -${71 * soul}px -855px, `}url(/assets/Jokers.webp) -${71 * column}px -${95 * row}px`;
     const value = valueText(joker);
     return `<li class="exTile"><span class="exArt exArt--joker" style="background:${art}" role="img" aria-label="${escape(joker.name)}"></span>` +
       `<span class="exName">${escape(joker.name)}</span><span class="exValue">${escape(value) || '&nbsp;'}</span><span class="exTools">` +
@@ -131,9 +131,9 @@ var JokerExample = (function () {
 
   function cardHtml(card, index, zone, count) {
     const name = `${rankNames[card.rank]} of ${suitNames[card.suit]}`;
-    const face = card.enh === 6 ? '' : `url(/assets/8BitDeck.png) -${71 * card.rank}px -${95 * card.suit}px, `;
+    const face = card.enh === 6 ? '' : `url(/assets/8BitDeck.webp) -${71 * card.rank}px -${95 * card.suit}px, `;
     const move = zone === 'played' ? 'hold' : 'play';
-    return `<li class="exTile"><button type="button" class="exArt" data-do="${move}" data-i="${index}" style="background:${face}url(/assets/Enhancers.png) ${ART[card.enh]}" aria-label="${ENHANCEMENTS[card.enh]} ${name}: ${zone === 'played' ? 'keep it in hand' : 'play it'}"></button>` +
+    return `<li class="exTile"><button type="button" class="exArt" data-do="${move}" data-i="${index}" style="background:${face}url(/assets/Enhancers.webp) ${ART[card.enh]}" aria-label="${ENHANCEMENTS[card.enh]} ${name}: ${zone === 'played' ? 'keep it in hand' : 'play it'}"></button>` +
       `<select data-do="${zone}-enh" data-i="${index}" aria-label="Enhancement of ${name}">${ENHANCEMENTS.map((e, i) => `<option value="${i}"${i === card.enh ? ' selected' : ''}>${e}</option>`).join('')}</select>` +
       `<span class="exTools">${button(`${zone}-left`, index, `Move ${name} left`, '&lt;', index === 0)}${button(`${zone}-right`, index, `Move ${name} right`, '&gt;', index === count - 1)}</span></li>`;
   }
